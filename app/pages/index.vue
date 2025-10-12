@@ -1,70 +1,76 @@
 <template>
   <div>
+    <UColorModeButton class="absolute top-4 end-4 z-1" />
     <UPageHero
-      title="Nuxt Starter Template"
-      description="A production-ready starter template powered by Nuxt UI. Build beautiful, accessible, and performant applications in minutes, not hours."
+      headline="Hi! We are Mustaka"
+      title="Education Management Platform"
+      description="A modular, real-time education management platform — attendance is the first powerful module. Built to serve schools, universities, and pesantrens with flexibility and scale."
       :links="[{
-        label: 'Get started',
-        to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
+        label: 'Try Cloud',
+        to: 'https://cloud.mustaka.id',
         target: '_blank',
         trailingIcon: 'i-lucide-arrow-right',
         size: 'xl'
       }, {
-        label: 'Use this template',
-        to: 'https://github.com/nuxt-ui-templates/starter',
-        target: '_blank',
+        label: 'Contact Us',
+        to: 'mailto:info@sekeco.id',
+        external: true,
         icon: 'i-simple-icons-github',
         size: 'xl',
         color: 'neutral',
         variant: 'subtle'
       }]"
-    />
+    >
+      <template #headline>
+        <AppLogo class="size-24 mx-auto" />
+      </template>
+    </UPageHero>
 
     <UPageSection
       id="features"
-      title="Everything you need to build modern Nuxt apps"
-      description="Start with a solid foundation. This template includes all the essentials for building production-ready applications with Nuxt UI's powerful component system."
+      title="Designed for modern educational institutions"
+      description="From attendance to academic workflows — Mustaka provides modular, policy-driven features that adapt to your institution's needs."
       :features="[{
-        icon: 'i-lucide-rocket',
-        title: 'Production-ready from day one',
-        description: 'Pre-configured with TypeScript, ESLint, Tailwind CSS, and all the best practices. Focus on building features, not setting up tooling.'
+        icon: 'i-lucide-clipboard-check',
+        title: 'Real-time attendance & scheduling',
+        description: 'Dynamic rules, bulk operations, and integrations that make attendance flexible and accurate across devices.'
       }, {
-        icon: 'i-lucide-palette',
-        title: 'Beautiful by default',
-        description: 'Leveraging Nuxt UI\'s design system with automatic dark mode, consistent spacing, and polished components that look great out of the box.'
+        icon: 'i-lucide-user-check',
+        title: 'Comprehensive student profiles',
+        description: 'Centralized IDs, academic history, and status tracking for every student across terms and campuses.'
       }, {
-        icon: 'i-lucide-zap',
-        title: 'Lightning fast',
-        description: 'Optimized for performance with SSR/SSG support, automatic code splitting, and edge-ready deployment. Your users will love the speed.'
+        icon: 'i-lucide-layers',
+        title: 'Multi-organization & campus support',
+        description: 'Manage multiple schools, campuses, or programs from a single installation with isolated data scopes.'
       }, {
-        icon: 'i-lucide-blocks',
-        title: '100+ components included',
-        description: 'Access Nuxt UI\'s comprehensive component library. From forms to navigation, everything is accessible, responsive, and customizable.'
-      }, {
-        icon: 'i-lucide-code-2',
-        title: 'Developer experience first',
-        description: 'Auto-imports, hot module replacement, and TypeScript support. Write less boilerplate and ship more features.'
+        icon: 'i-lucide-users',
+        title: 'Role-based access & team workflows',
+        description: 'Fine-grained permissions, team management, and approval flows for staff and administrators.'
       }, {
         icon: 'i-lucide-shield-check',
-        title: 'Built for scale',
-        description: 'Enterprise-ready architecture with proper error handling, SEO optimization, and security best practices built-in.'
+        title: 'Security & audit trails',
+        description: 'Encryption-ready design, audit logs, and compliance-friendly controls to keep institutional data safe.'
+      }, {
+        icon: 'i-lucide-pie-chart',
+        title: 'Extensible ecosystem',
+        description: 'Plug-in modules for grading, notifications, integrations, and analytics to grow with your needs.'
       }]"
     />
 
     <UPageSection>
       <UPageCTA
-        title="Ready to build your next Nuxt app?"
-        description="Join thousands of developers building with Nuxt and Nuxt UI. Get this template and start shipping today."
+        title="Ready to explore Mustaka?"
+        description="Discover the roadmap, join the community, or try our cloud offering."
         variant="subtle"
         :links="[{
-          label: 'Start building',
-          to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
+          label: 'Explore roadmap',
+          to: 'https://volta.net/usemustaka/mustaka',
           target: '_blank',
           trailingIcon: 'i-lucide-arrow-right',
           color: 'neutral'
         }, {
-          label: 'View on GitHub',
-          to: 'https://github.com/nuxt-ui-templates/starter',
+          label: 'View repositories',
+          to: 'https://github.com/usemustaka/mustaka',
           target: '_blank',
           icon: 'i-simple-icons-github',
           color: 'neutral',
@@ -72,5 +78,31 @@
         }]"
       />
     </UPageSection>
+    <UFooter>
+      <template #left>
+        <p class="text-muted text-sm">
+          Copyright © {{ new Date().getFullYear() }}
+        </p>
+      </template>
+      <span class="text-sm text-dimmed">PT Sarwa Kalyana Cara</span>
+      <template #right>
+        <UButton
+          icon="i-simple-icons-github"
+          color="neutral"
+          variant="ghost"
+          to="https://github.com/usemustaka/mustaka"
+          target="_blank"
+          aria-label="GitHub"
+        />
+        <UButton
+          icon="i-lucide-globe"
+          color="neutral"
+          variant="ghost"
+          to="https://sekeco.com"
+          target="_blank"
+          aria-label="GitHub"
+        />
+      </template>
+    </UFooter>
   </div>
 </template>

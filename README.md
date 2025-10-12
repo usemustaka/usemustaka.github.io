@@ -1,60 +1,63 @@
-# Nuxt Starter Template
+# Mustaka — Education Management Platform (Landing)
 
 [![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
 
-Use this template to get started with [Nuxt UI](https://ui.nuxt.com) quickly.
+Mustaka is an open-source, flexible, and extensible education management platform designed for schools, universities, and pesantrens. This repository serves as the landing page for the Mustaka project — the canonical place to learn what Mustaka is, why it exists, and where to find the full roadmap and project repositories.
 
-- [Live demo](https://starter-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
+This landing repository does not contain the full application code. For the main application, libraries, and implementation details, see the project organization and links below.
 
-<a href="https://starter-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png">
-    <img alt="Nuxt Starter Template" src="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png">
-  </picture>
-</a>
+## Vision
 
-> The starter template for Vue is on https://github.com/nuxt-ui-templates/starter-vue.
+Mustaka aims to modernize educational administration with a modular platform that adapts to institutions of any size — from primary schools to universities and pesantrens. The platform's attendance system is the first step in a broader, ambitious ecosystem: a dynamic, real-time, and policy-driven system for student data, academic workflows, and institutional operations.
 
-## Quick Start
+## Key Features (high level)
 
-```bash [Terminal]
-npm create nuxt@latest -- -t github:nuxt-ui-templates/starter
-```
+- Flexible attendance and scheduling engine (real-time & bulk operations)
+- Comprehensive student profile management (IDs, academic status, history)
+- Multi-organization support (manage multiple schools/campuses from one installation)
+- Role-based access control and team management
+- Audit trails, security-first design, and encryption-ready architecture
+- Extensible modules: grading, calendar, notifications, and integrations
 
-## Deploy your own
+## Roadmap
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=starter&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fstarter&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fstarter-dark.png&demo-url=https%3A%2F%2Fstarter-template.nuxt.dev%2F&demo-title=Nuxt%20Starter%20Template&demo-description=A%20minimal%20template%20to%20get%20started%20with%20Nuxt%20UI.)
+The full, evolving roadmap is tracked in a dedicated repository: https://github.com/usemustaka/mustaka
 
-## Setup
+High-level roadmap phases:
 
-Make sure to install the dependencies:
+- Foundation — Core modules (student management, attendance, multi-org, basic academic workflows).
+- Enhancement — Advanced modules (grading & reporting, mobile apps, analytics).
+- Integration — External systems (payment gateways, LMS integrations, parent portals).
+- Intelligence — Predictive analytics, personalized recommendations, and BI tooling.
 
-```bash
-pnpm install
-```
+For a detailed timeline, issue lists, and milestones, open the roadmap repo linked above.
 
-## Development Server
+## Open Source & Contribution
 
-Start the development server on `http://localhost:3000`:
+Mustaka is open-source. Everyone is welcome to contribute as long as they follow the project's code and contribution standards. Please read the coding guidelines and contribution notes in the respective repositories before opening issues or pull requests.
 
-```bash
-pnpm dev
-```
+Contributing principles:
 
-## Production
+- Follow the repository's code style and lint rules.
+- Write tests for new features and ensure existing tests pass.
+- Keep PRs focused and well-documented.
+- Respect the project's issues and PR templates.
 
-Build the application for production:
+If you want to help shape the roadmap, open discussions and PRs in https://github.com/usemustaka/mustaka.
 
-```bash
-pnpm build
-```
+## Branding & Assets
 
-Locally preview production build:
+This landing page references an Open Graph image at `/og-image.jpg`. If you maintain the site, place marketing images or screenshots under the `public/` directory so they can be used by meta tags and social previews.
 
-```bash
-pnpm preview
-```
+## License
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+This project is open-source. Unless specified per sub-repository, the default license is MIT. If you want a different license for a specific subproject, indicate it in that repository.
+
+## Contact
+
+- GitHub: https://github.com/usemustaka
+- Roadmap & main repos: https://github.com/usemustaka/mustaka
+
+---
+
+If you want a longer, developer-focused README with installation and quick-start instructions, tell me which repository (landing vs app) should receive it and I will create it there.
