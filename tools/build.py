@@ -1,12 +1,13 @@
-"""Build the Mustaka sub-pages and the English site from index.html and mustaka.md.
+"""Build the Mustaka sub-pages and the English site from content/index.html and mustaka.md.
 
-Run from the project root:  python tools/build.py
+Run from the project root:  bun run content   (or: python tools/build.py)
 
-- index.html (Indonesian) is the source of the shared head, header and footer.
-- fitur.html, preset-sekolah.html, preset-kepegawaian.html, keamanan.html are written in Indonesian at the root.
-- en/ gets the same five pages in English (index from TRANS below, the rest from the EN copy in mustaka.md).
+- content/index.html (Indonesian) is the source of the shared head, header and footer.
+- The sub-pages are written in Indonesian to content/, and content/en/ gets every page in English
+  (index from TRANS below, the rest from the EN copy in mustaka.md).
+- Next.js (app/) reads these files at build time and exports the static site; see lib/page.ts.
 - The feature catalogue is read from section 4 of mustaka.md, so no feature is typed by hand.
-Edit index.html or this file, then run it again; never edit the generated files by hand.
+Edit content/index.html or this file, then run it again; never edit the generated files by hand.
 """
 import json
 import os
@@ -15,19 +16,8 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def stamp_assets():
-    """Put a content hash on site.css and site.js in index.html, so browsers never keep an old copy."""
-    import hashlib
-    path = os.path.join(ROOT, 'index.html')
-    html = open(path, encoding='utf-8').read()
-    for name in ('site.css', 'site.js'):
-        h = hashlib.sha1(open(os.path.join(ROOT, 'assets', name), 'rb').read()).hexdigest()[:8]
-        html = re.sub(r'assets/' + re.escape(name) + r'(\?v=\w+)?"', f'assets/{name}?v={h}"', html)
-    open(path, 'w', encoding='utf-8', newline='\n').write(html)
-
-
-stamp_assets()
-SRC = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+CONTENT = os.path.join(ROOT, 'content')
+SRC = open(os.path.join(CONTENT, 'index.html'), encoding='utf-8').read()
 BRIEF = open(os.path.join(ROOT, 'mustaka.md'), encoding='utf-8').read()
 PAGES = ['index.html', 'fitur.html', 'preset-sekolah.html', 'preset-kepegawaian.html', 'untuk-pesantren.html', 'untuk-yayasan.html', 'keamanan.html']
 
@@ -288,10 +278,10 @@ def fix_paths(html):
 def write(lang, page, html):
     if lang == 'en':
         html = fix_paths(html)
-        os.makedirs(os.path.join(ROOT, 'en'), exist_ok=True)
-        path = os.path.join(ROOT, 'en', page)
+        os.makedirs(os.path.join(CONTENT, 'en'), exist_ok=True)
+        path = os.path.join(CONTENT, 'en', page)
     else:
-        path = os.path.join(ROOT, page)
+        path = os.path.join(CONTENT, page)
     open(path, 'w', encoding='utf-8', newline='\n').write(html)
     return path
 
