@@ -1,7 +1,16 @@
-node_modules
-dist
+# Local tooling, audits & QA screenshots
+.taste-skill/
+.impeccable/
+.claude/
+shots/
+
+# Python & build leftovers
+__pycache__/
+*.pyc
+node_modules/
+dist/
+
+# OS & logs
 .DS_Store
+Thumbs.db
 *.log
-shots
-.taste-skill/chrome-*
-.taste-skill/gate/
