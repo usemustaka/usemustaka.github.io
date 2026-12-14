@@ -457,7 +457,7 @@
   main > section.section:not(.hero) > .wrap { height: auto; }
   main > section.section.g2:not(.hero) > .wrap { row-gap: var(--s-7); }
   main > section.section:not(.hero) .fill { flex: none; }
-  #preset .preset-frame { height: auto; min-height: clamp(420px, 42vw, 560px); }
+  #preset .frame--dots.fill { height: clamp(420px, 42vw, 560px); }
   @media (max-width: 639px) { main > section.section:not(.hero) { padding-block: 72px; } }
   main > section.section.page-hero:not(.hero) { padding: calc(var(--nav) + 8px) 16px 0; }
   @media (max-width: 639px) { main > section.section.page-hero:not(.hero) { padding-inline: 8px; } }
@@ -606,15 +606,9 @@
     .preset-frame .mflow__br:last-child::before { top: -6px; bottom: 50%; height: auto; }
     .preset-frame .mflow__br:only-child::before { display: none; }
     .preset-frame .mflow__br::after { top: 50%; width: 32px; translate: 0 -1px; }
-    /* a branch with children: its chips sit to the right of it, joined by a short dashed tick */
-    .preset-frame .mflow__br:has(.mflow__kids) { display: flex; align-items: center; gap: 0; }
-    .preset-frame .mflow__br:has(.mflow__kids) .mflow__node { flex: none; min-width: 168px; }
-    .preset-frame .mflow__kids { margin: 0; padding: 0 0 0 28px; border: 0; position: relative; flex-wrap: nowrap; }
-    .preset-frame .mflow__kids::before { content: ""; position: absolute; left: 6px; top: 50%; width: 16px; border-top: 2px dashed var(--line); }
-    .preset-frame .mflow__list:has(.mflow__kids) { gap: 14px; }
   }
   @media (max-width: 639px) {
     .preset-frame:has(> .mflow) { min-height: 0; padding: 22px 18px 24px; place-items: start; }
+    #preset .frame--dots:has(.dg[data-diagram]) { display: none; }
+    #preset .mflow { display: block; }
   }
-  /* the home page frame spans the whole wrap: the flow reads at a larger size there */
-  @media (min-width: 1024px) { #preset .preset-frame > .mflow { zoom: 1.25; } }
