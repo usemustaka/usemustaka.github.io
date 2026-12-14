@@ -1,8 +1,7 @@
-import { Page } from '@/components/Shell';
-import { loadPage } from '@/lib/page';
+import { Page, pageMeta } from '@/components/pages';
 
-export const metadata = loadPage('en', 'index').metadata;
+export const metadata = pageMeta('en', 'index');
 
 export default function Home() {
-  return <Page lang="en" name="index" />;
+  return <Page lang="en" page="index" />;
 }

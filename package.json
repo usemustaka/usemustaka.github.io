@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "bun --bun next dev",
     "build": "bun --bun next build",
-    "start": "bunx serve out",
-    "content": "python tools/build.py"
+    "start": "bunx serve out"
   },
   "dependencies": {
     "next": "^16.5.1",
