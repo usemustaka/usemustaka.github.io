@@ -39,6 +39,8 @@
   .type .ch.is-cur { box-shadow: 3px 0 0 var(--action); }
   .hero-sub { max-width: 46ch; margin: 0; font-size: var(--t-lead); line-height: 1.5; color: var(--ink); }
   .hero--stage .btn-row { justify-content: center; margin-top: var(--s-2); }
+  .hero-points { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2) var(--s-5); max-width: 30rem; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted, #5b616b); }
+  .hero-points li::before { content: "\2713"; margin-right: 6px; color: var(--action); font-weight: 600; }
 
   .deco { position: absolute; z-index: 1; pointer-events: none; rotate: var(--r, 0deg); }
   /* four pieces, one inset from the card's edges, each scaled from its own corner */
@@ -109,7 +111,7 @@
   @media (max-width: 639px) {
     .stage-card { inset: calc(var(--nav) + 6px) 8px 8px; border-radius: 22px; }
     .deco { scale: .58; }
-    .deco--tr, .deco--bl { display: none; }
+    .deco--tr, .deco--bl, .deco--br { display: none; }   /* hero points take the bottom on phones */
     .stage-card { --inset: 12px; }
     .app-icon { width: 76px; height: 76px; border-radius: 22px; }
     .app-icon__mark { width: 46px; height: 26px; }
@@ -125,7 +127,7 @@
   .hero-anim .deco--bl { --dx: -140%; animation-delay: 1090ms; }
   .hero-anim .deco--tr { --dx: 140%; animation-delay: 1040ms; }
   .hero-anim .deco--br { --dx: 140%; animation-delay: 1130ms; }
-  .hero-anim .hero-sub, .hero-anim .hero--stage .btn-row { animation: rise 600ms cubic-bezier(.16, 1, .3, 1) 1300ms both; }
+  .hero-anim .hero-sub, .hero-anim .hero--stage .btn-row, .hero-anim .hero-points { animation: rise 600ms cubic-bezier(.16, 1, .3, 1) 1300ms both; }
   .hero-anim .type__line { visibility: hidden; animation: show 0s 4s forwards; }   /* script types it; shown anyway after 4 s */
   .hero-anim .type[data-typing] .type__line { visibility: visible; animation: none; }
   .type .ch { opacity: 0; }

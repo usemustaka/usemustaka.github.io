@@ -57,8 +57,8 @@ TRANS = [
     ('Kenapa Mustaka', 'Why Mustaka'),
     ('Aplikasinya ada, tapi bukan milik Anda', 'You run on software. It just isn’t yours'),
     ('Aplikasi vendor kaku.', 'Vendor apps are rigid.'),
-    ('Tiap formulir atau persetujuan baru jadi tiket, penawaran harga, dan satu kuartal menunggu.',
-     'Every new form, field, or approval becomes a ticket, a quote, and a quarter.'),
+    ('Tiap formulir atau persetujuan baru jadi tiket, penawaran harga, dan satu kuartal menunggu. Software custom mahal dibuat, lebih mahal lagi diubah.',
+     'Every new form, field, or approval becomes a ticket, a quote, and a quarter. Custom software is expensive to build and even more expensive to change.'),
     ('Akses tidak bisa dijelaskan.', 'Nobody can explain access.'),
     ('Semua punya akun, tapi tidak ada yang tahu siapa boleh melihat baris dan field mana.',
      'Everyone has a login, but nobody can say who may see which rows or which fields.'),
@@ -79,9 +79,16 @@ TRANS = [
     ('Ukur hasilnya tanpa SQL', 'Measure results without SQL'),
     ('Pilih entity dan ukurannya, dasbor menghitung angka untuk tiap pembaca, lalu drill sampai ke barisnya.',
      'Pick an entity and a measure; the dashboard computes the number for each reader and drills down to the rows.'),
-    ('Terhubung ke layanan yang sudah Anda pakai', 'Connect the services you already use'),
-    ('Kredensial terenkripsi untuk email dan HTTP. Rahasia tidak pernah kembali ke browser dan tidak pernah masuk ke data workflow.',
-     'Encrypted credentials for email and HTTP. Secrets never return to the browser and never appear in workflow data.'),
+    ('Terhubung lewat email, HTTP, dan webhook', 'Connected through email, HTTP, and webhooks'),
+    ('Panggil API layanan lain lewat HTTP Request, terima data lewat webhook dan formulir publik. Kredensial terenkripsi; rahasia tidak pernah kembali ke browser dan tidak pernah masuk ke data workflow.',
+     'Call other services’ APIs with HTTP Request; take data in through webhooks and public forms. Credentials are encrypted; secrets never return to the browser and never appear in workflow data.'),
+    ('</span>Formulir publik + QR<', '</span>Public forms + QR<'), ('</span>Jadwal<', '</span>Schedules<'),
+    ('</span>Impor &amp; ekspor CSV<', '</span>CSV import &amp; export<'), ('</span>Notifikasi<', '</span>Notifications<'),
+    ('Jelajahi fitur', 'Explore capabilities'),
+    ('<li>Untuk lembaga apa pun</li><li>Sistem sekolah termasuk sebagai Preset</li><li>Closed-source, dipasang di server Anda</li>',
+     '<li>Ready for any institution</li><li>School system included as a Preset</li><li>Closed-source, deployed on your server</li>'),
+    ('Perubahan struktur masuk ke satu Draf bersama, ditinjau dampaknya, lalu diterbitkan dengan migrasi yang tercatat. Tidak ada perubahan diam-diam ke data yang sedang dipakai.',
+     'Structure changes go into one shared draft, are reviewed for impact, then published with a recorded migration. Nothing silently changes the data people are using.'),
     ('Mustaka dibanding cara yang biasa dipakai', 'Mustaka against the usual ways'),
     ('Perbandingan kualitatif dari kebutuhan administrasi sehari-hari.', 'A qualitative comparison of everyday administrative needs.'),
     ('Lihat semua fitur', 'See all capabilities'),
@@ -169,8 +176,8 @@ TRANS = [
      'One installer and one setup page. With the School preset, the instance starts with data, roles, forms, and dashboards.'),
     ('Bagaimana dukungan?', 'How does support work?'),
     ('Lihat proses Anda berjalan di Mustaka', 'See your own process running in Mustaka'),
-    ('Ceritakan cara kerja lembaga Anda hari ini. Kami tunjukkan proses yang sama sebagai entity, persetujuan, dan dasbor.',
-     'Tell us how your institution works today. We will show you the same process as entities, approvals, and dashboards.'),
+    ('Ceritakan cara kerja lembaga Anda hari ini. Kami tunjukkan proses yang sama sebagai entity, persetujuan, dan dasbor, langsung.',
+     'Tell us how your institution works today. We will show you the same process as entities, approvals, and dashboards, live.'),
     ('Closed-source. Demo dan akses lewat info@sekeco.id.', 'Closed-source. Demo and access through info@sekeco.id.'),
     ('Kabar rilis Mustaka lewat email', 'Mustaka release news by email'),
     ('Tulis alamat email dengan @, misalnya tu@sekolah.sch.id.', 'Write an email address with an @, like office@school.example.'),
@@ -220,6 +227,9 @@ ATTRS = [
     ('"label":"Cuti"', '"label":"Leave"'), ('"label":"Absensi"', '"label":"Attendance"'), ('"label":"Pasien"', '"label":"Patients"'),
     ('"label":"Stok obat"', '"label":"Medicine stock"'), ('"label":"Donasi"', '"label":"Donations"'), ('"label":"Relawan"', '"label":"Volunteers"'),
     ('subject=Minta%20demo%20Mustaka', 'subject=Mustaka%20demo%20request'),
+    ('subject=Penawaran%20Mustaka%20server%20sendiri', 'subject=Mustaka%20quote%3A%20own%20server'),
+    ('subject=Penawaran%20Mustaka%20cloud%20terkelola', 'subject=Mustaka%20quote%3A%20managed%20cloud'),
+    ('subject=Pertanyaan%20tentang%20Mustaka', 'subject=Question%20about%20Mustaka'),
 ]
 
 
@@ -338,7 +348,7 @@ def catalogue():
             if not r.startswith('|') or r.startswith('| ---') or 'Fitur (ID)' in r:
                 continue
             c = [x.strip() for x in r.strip('|').split('|')]
-            rows.append((nodash(c[0]), nodash(c[1]), c[2]))
+            rows.append((nodash(c[0]).replace('`', ''), nodash(c[1]).replace('`', ''), c[2]))  # markdown code ticks are not page text
         out.append((f'g{i + 1}', title, GROUP_EN[i], rows))
     return out
 
@@ -496,14 +506,14 @@ SECTORS = {
                        ('Program', 'Program per unit di pohon organisasi, dengan data terpisah per unit dan akses induk ke anak.', 'g3'),
                        ('Donasi', 'Catatan donasi dengan impor CSV, rumus ala Excel, dan dasbor dengan target serta periode.', 'g7'),
                        ('Relawan', 'Pendaftaran relawan lewat formulir publik dengan tautan dan QR, langsung menjadi record atau Tugas.', 'g5'),
-                       ('Laporan donor', 'Dasbor dibagikan hanya-baca; berbagi tidak pernah membuka data di baliknya.', 'g7')]),
+                       ('Laporan donor', 'Dasbor dibagikan hanya-baca ke akun pengurus atau donor; berbagi tidak pernah membuka data di baliknya.', 'g7')]),
         en=dict(pill='For foundations and NGOs', name='Mustaka for foundations and NGOs', center='Foundation',
                 lead='Beneficiaries, programmes, donations, volunteers, and donor reports in one instance, across every unit you run.',
                 items=[('Beneficiaries', 'One record per person, with duplicate detection, merging, and change proposals.', 'g8'),
                        ('Programmes', 'Programmes per unit in the organisation tree, with data separated per unit and parent access to children.', 'g3'),
                        ('Donations', 'Donation records with CSV import, Excel-like formulas, and dashboards with targets and periods.', 'g7'),
                        ('Volunteers', 'Volunteer sign-up through a public form with its own link and QR, turned straight into a record or a Task.', 'g5'),
-                       ('Donor reports', 'Dashboards shared read-only; sharing never opens the data behind them.', 'g7')])),
+                       ('Donor reports', 'Dashboards shared read-only with board or donor accounts; sharing never opens the data behind them.', 'g7')])),
 }
 LANDS = [
     ('preset-sekolah.html', 'Preset Sekolah', 'School preset', 'Siap dipasang: siswa, kelas, mapel, izin siswa.', 'Ready to install: students, classes, subjects, leave.'),
