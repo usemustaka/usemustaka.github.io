@@ -1,0 +1,44 @@
+---
+title: Rumus
+description: Field yang nilainya dihitung dari field lain, misalnya umur atau masa kerja.
+---
+
+Field **Rumus** menghitung nilainya sendiri dan tidak bisa diisi. Pilih tipe hasilnya: teks, angka, tanggal, DateTime, atau Ya/Tidak.
+
+Contoh dari Preset Sekolah, *Masa kerja (tahun)*:
+
+```
+DATEDIF([Mulai bertugas], TODAY(), "Y")
+```
+
+## Cara menulis
+
+- Sebut field dengan namanya dalam kurung siku: `[Tanggal lahir]`. Key field juga diterima: `birth_date`.
+- Teks ditulis dalam tanda kutip ganda: `"Lulus"`.
+- Operator: `+ - * /`, `&` untuk menyambung teks, dan pembanding `= <> < <= > >=`.
+
+## Fungsi
+
+| Kelompok | Fungsi |
+|---|---|
+| Logika | `IF`, `AND`, `OR`, `NOT`, `ISBLANK`, `IFBLANK` |
+| Angka | `ROUND`, `ABS`, `MIN`, `MAX`, `VALUE` |
+| Teks | `CONCAT`, `TEXTJOIN`, `UPPER`, `LOWER`, `TRIM`, `LEN`, `LEFT`, `RIGHT` |
+| Tanggal | `TODAY`, `YEAR`, `MONTH`, `DAY`, `DATEDIF` (satuan `"Y"`, `"M"`, `"D"`) |
+| Pengaturan | `SETTING("entity.field")` membaca isian entity Pengaturan |
+
+## Contoh
+
+| Kebutuhan | Rumus |
+|---|---|
+| Umur | `DATEDIF([Tanggal lahir], TODAY(), "Y")` |
+| Nama lengkap | `[Nama depan] & " " & [Nama belakang]` |
+| Lama cuti (hari) | `DATEDIF([Dari], [Sampai], "D") + 1` |
+| Status kelulusan | `IF([Nilai] >= 75, "Lulus", "Remedial")` |
+| Tahun ajaran aktif | `SETTING("school_settings.academic_year")` |
+
+## Mencoba
+
+Klik **Coba pada data** untuk melihat hasil rumus pada record terbaru sebelum menerbitkan. Kesalahan penulisan langsung ditandai.
+
+Bahasa rumus yang sama dipakai di ekspresi [workflow](/docs/guide/workflows/expressions).

@@ -1,0 +1,55 @@
+---
+title: Preset Sekolah
+description: Siswa, pegawai, kelas, mata pelajaran, penempatan, penugasan mengajar, peran, dan workflow contoh.
+---
+
+Preset Sekolah ditujukan untuk sekolah menengah (Kelas 7–9). Awal tahun buku diatur ke **Juli**, mengikuti tahun ajaran.
+
+## Entity
+
+Menu dikelompokkan menjadi Akademik, Kepegawaian, Administrasi, dan Lainnya.
+
+| Entity | Field utama |
+|---|---|
+| **Siswa** | Data diri (Orang), NISN, NIS, Tahun masuk, Status (Calon, Aktif, Pindah, Lulus, Ditolak), Nama wali, Telepon wali |
+| **Kelas** | Nama kelas, Tingkat (Kelas 7, 8, 9), Tahun ajaran, Wali kelas, Ruang, Kapasitas |
+| **Penempatan kelas** | Nomor, Siswa, Kelas, Tahun ajaran, Semester, Tanggal masuk kelas, Status (Aktif, Pindah kelas, Selesai), Periode berjalan (rumus), Catatan |
+| **Mata pelajaran** | Kode, Nama, Kelompok (Umum, Muatan lokal), Jam per minggu |
+| **Penugasan mengajar** | Kelas, Mata pelajaran, Guru, Tahun ajaran, Semester |
+| **Izin siswa** | Nama siswa, Kelas, Mulai tanggal, Sampai tanggal, Alasan (Sakit, Keperluan keluarga, Lainnya), Keterangan, Status (Menunggu, Disetujui, Ditolak) |
+| **Pegawai** | Data diri, NIP, Jenis pegawai (Guru, Tenaga kependidikan), Jabatan, Status kepegawaian (PNS, PPPK, Pegawai tetap yayasan, Honorer), Mulai bertugas, Kontrak berakhir, Aktif, Masa kerja (rumus) |
+| **Pengaturan sekolah** | Nama sekolah, NPSN, Kepala sekolah, Tahun ajaran aktif, Semester aktif, Alamat, Telepon |
+
+Jenis hubungan keluarga: Ayah, Ibu, Wali, Kakek, Nenek, Saudara, Pasangan.
+
+## Peran
+
+| Peran | Akses |
+|---|---|
+| **Kepala sekolah** | Melihat seluruh data sekolah tanpa mengubah; menyetujui penempatan kelas |
+| **Staf Tata Usaha** | Mengurus siswa, penempatan kelas, dan izin; menjawab persetujuan pendaftaran |
+| **Admin Kepegawaian** | Mengurus data pegawai dan kontraknya |
+| **Wali kelas** | Melihat kelas dan siswa yang diwalinya; menjawab persetujuan izin siswa |
+| **Guru** | Hanya melihat kelas dan siswa yang diajarnya |
+| **Wali murid** | Melihat data anaknya sendiri, lewat hubungan keluarga |
+
+Batasan seperti "kelas yang saya ajar" dan "siswa di kelas yang saya wali" adalah **cakupan baris** yang dibawa Preset. Lihat [Peran dan izin](/docs/guide/access/roles-and-permissions).
+
+## Workflow dan formulir
+
+| Workflow | Dipicu oleh |
+|---|---|
+| Pendaftaran siswa baru | **Formulir PPDB** (data diri, nama dan telepon wali) |
+| Siswa aktif: tempatkan kelas dan sambut wali | Status siswa berubah menjadi Aktif |
+| Persetujuan izin siswa | **Formulir izin siswa** |
+| Persetujuan penempatan kelas | Penempatan kelas dibuat; Kepala sekolah menyetujui, yang ditolak diarsipkan |
+| Pengingat kontrak pegawai H-7 | Tanggal Kontrak berakhir |
+| Pembaruan data wali | **Formulir pembaruan data wali** (NISN wajib) |
+| Tutup data galat otomatis | Siswa aktif tanpa NISN; tugas Data galat ditutup sendiri setelah NISN terisi |
+
+Alurnya dijelaskan di [Contoh workflow](/docs/guide/workflows/examples). Jenis tugas tambahan: **Data galat** dan **Tiket**.
+
+## Dasbor
+
+- **Ringkasan sekolah** (halaman awal; dibagikan ke Kepala sekolah): Siswa aktif, Pegawai, Siswa yang masih aktif, Siswa per kelas, Jam mengajar per guru dan kategori mapel, Siswa per wali kelas, Status kepegawaian, Pegawai baru per tahun, Siswa terbaru. Filter dasbor: Kelas.
+- **Kepegawaian** (dibagikan ke Admin Kepegawaian dan Guru): Guru, Rata-rata masa kerja, Jenis × status kepegawaian.

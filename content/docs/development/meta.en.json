@@ -1,0 +1,12 @@
+{
+  "title": "Development",
+  "description": "Coding standards, migrations, web app",
+  "icon": "Code",
+  "root": true,
+  "pages": [
+    "index",
+    "coding-standards",
+    "migrations",
+    "web-app"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "pages": [
+    "table-and-layout",
+    "search-and-filter",
+    "saved-views",
+    "editing-records",
+    "record-panel",
+    "import-csv",
+    "export",
+    "archive"
+  ]
+}

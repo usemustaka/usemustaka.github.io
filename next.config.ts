@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { createMDX } from 'fumadocs-mdx/next';
 
 // GitHub Pages only serves files, so the site is rendered at build time and exported to out/.
 // ponytail: no basePath; the Pages site runs on its own domain (mustaka.id). Add basePath if it moves to /<repo>/.
@@ -9,4 +10,5 @@ const config: NextConfig = {
   images: { unoptimized: true },
 };
 
-export default config;
+// the docs under /docs are MDX read by Fumadocs
+export default createMDX()(config);

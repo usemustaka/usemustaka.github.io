@@ -1,0 +1,71 @@
+---
+title: Mengenal Preset
+description: Paket siap pakai berisi entity, peran, workflow, formulir, dan dasbor untuk satu bidang.
+---
+
+**Preset** adalah titik awal untuk satu bidang. Sekali pasang, instance langsung punya:
+
+- entity dan field
+- peran beserta izinnya
+- menu
+- jenis tugas
+- workflow
+- formulir
+- dasbor
+
+Setelah terpasang, semuanya menjadi milik Anda dan bisa diubah seperti hasil rakitan sendiri.
+
+| Preset | Untuk | Isi utama |
+|---|---|---|
+| [Sekolah](/docs/guide/presets/school) | Sekolah menengah | Siswa, Kelas, Penempatan kelas, Pegawai, Mata pelajaran, Izin siswa, 6 peran, 7 workflow |
+| [Kepegawaian](/docs/guide/presets/hr) | Lembaga apa pun | Pegawai, Pengajuan cuti, Absensi, 3 peran, 3 workflow |
+
+## Memasang
+
+Preset pertama dipilih saat [Setup pertama](/docs/guide/basics/first-setup). Preset lain bisa dipasang kapan saja lewat **Pengaturan › Preset** dengan tombol **Pasang**. Memasang butuh hak merakit dan menerbitkan.
+
+## Aturan pemasangan
+
+Preset hanya **menambah**, tidak pernah menimpa:
+
+- Entity, peran, workflow, formulir, atau dasbor yang **sudah ada** (dengan key yang sama) dilewati.
+- Entity yang sudah ada tetapi **kurang field** mendapat field yang kurang saja. Contoh: memasang Kepegawaian di atas Sekolah menambah field *Jatah cuti tahunan* ke entity Pegawai yang sudah ada.
+- Field Orang yang belum ada (Jenis kelamin, Tanggal lahir, Telepon, dan seterusnya) ikut ditambahkan.
+- Workflow selalu dipasang **Nonaktif**.
+- Seluruh Preset diperiksa dulu sebelum ada yang ditulis. Bila ada yang bertabrakan, pemasangan ditolak beserta daftar masalahnya, dan tidak ada yang berubah.
+
+Laporan hasil memisahkan **Ditambahkan** dan **Dilewati**. Memasang Preset yang sama dua kali tidak mengubah apa pun.
+
+## Setelah memasang
+
+<Steps>
+<Step>
+### Periksa peran
+
+Periksa peran di **Orang › Peran** dan sesuaikan izinnya dengan lembaga Anda.
+</Step>
+<Step>
+### Isi data induk
+
+Isi data induk, misalnya Pengaturan sekolah, Kelas, dan Mata pelajaran, atau [impor dari CSV](/docs/guide/records/import-csv).
+</Step>
+<Step>
+### Undang anggota
+
+[Undang anggota](/docs/guide/access/inviting-members) dan berikan perannya.
+</Step>
+<Step>
+### Aktifkan workflow
+
+Buka setiap workflow, sesuaikan, jalankan **Test workflow**, lalu **Aktifkan**.
+</Step>
+<Step>
+### Atur email sistem
+
+Atur [Email sistem](/docs/guide/more/settings#email-sistem) agar undangan dan notifikasi email terkirim.
+</Step>
+</Steps>
+
+<Callout type="info">
+  Mengubah entity hasil Preset sama dengan mengubah entity lain: lewat [Mode Developer dan Draf](/docs/guide/building/draft-and-publish). Memasang ulang Preset tidak mengembalikan perubahan Anda.
+</Callout>

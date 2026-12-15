@@ -1,0 +1,61 @@
+---
+title: Workflow examples
+description: The built-in workflows of the Sekolah and Kepegawaian Presets as patterns to copy.
+---
+
+All of these workflows are installed by a Preset in the **Nonaktif** (Inactive) state. Open, adjust, test, then activate them.
+
+## School Preset
+
+### New student registration
+
+**Formulir PPDB** (Admissions form) › **Buat Record** (Create Record) Siswa with prospective status › **Minta persetujuan** (Request approval) from the Staf Tata Usaha (administration staff) Role (*Terima calon siswa?* (Accept prospective student?), 3-day deadline, remind and escalate).
+
+- Disetujui (Approved) › **Ubah Record** (Update Record) sets the status to active.
+- Ditolak (Rejected) › **Ubah Record** sets the status to rejected.
+
+### Active student: assign a class and welcome the guardian
+
+**Record berubah** (Record changed) on Siswa (including changes from workflows) › **IF** the status changes to active › **Cari Record** (Find Record) › two **Buat tugas** (Create task).
+
+The tasks go to the Tata Usaha queue with a 7-day deadline, linked to the student.
+
+Pattern: the first workflow changes the status, the second workflow reacts to that change.
+
+### Student leave approval
+
+**Formulir izin siswa** (Student leave form) › save the leave request with pending status › **Minta persetujuan** from the Wali kelas (homeroom teacher) (2 days) › mark it approved or rejected.
+
+### Staff contract reminder 7 days ahead
+
+**Tanggal di field** (Date in field) Kontrak berakhir (Contract end), 7 days before, at 08:00 › **Filter** contract staff › **Buat tugas** with Tinggi (High) priority › **Notifikasi** (Notification) to the Admin Kepegawaian (staffing admin) Role.
+
+### Guardian data update
+
+Form › **Cari Record** for the student by NISN › **Minta persetujuan** from Tata Usaha › **Ubah Record**.
+
+The approval message compares the old and new data through `$('Formulir pembaruan data wali')`. If the NISN is not found, the workflow stops without an error.
+
+### Automatically close data errors
+
+1. Siswa saved › **IF** active but NISN empty › **Buat tugas** with Jenis (Kind) *Data galat* (Data error).
+2. **Wait** 3 days › **Cari Record** again.
+3. If the NISN is now filled, **Ubah tugas** (Update task) to status *Sudah diperbaiki* (Fixed) with a comment.
+
+## HR Preset
+
+### Leave request with manager approval (Kepegawaian) [#pengajuan-cuti-dengan-persetujuan-atasan-kepegawaian]
+
+1. Leave form › **Cari Record** for the employee by NIP.
+2. **IF** *Jatah kurang?* (Insufficient balance?): `IF(leave_type="annual", DATEDIF(from,to,"D")+1 > leave_quota, FALSE)`.
+   - Yes › **Buat Record** for the request with rejected status and the note *Ditolak otomatis: jatah cuti…* (Rejected automatically: leave balance…) › **Notifikasi** Admin Kepegawaian. The manager is never asked.
+   - No › save the request with pending status › **Minta persetujuan** from the Atasan (Manager) Role (2 days).
+3. Approved › mark approved › **Notifikasi** Admin › if it is annual leave, **Ubah Angka** (Change Number) the leave balance by minus the number of days, with **Tolak bila hasilnya di bawah nol** (Reject if the result is below zero).
+
+<Callout>
+  Approvals go to the Atasan Role's queue. Sending an approval to each employee's own direct manager is not supported yet.
+</Callout>
+
+### Absence follow-up (Kepegawaian)
+
+Attendance created › **IF** status is absent › **Buat tugas** to Admin Kepegawaian, 2-day deadline.

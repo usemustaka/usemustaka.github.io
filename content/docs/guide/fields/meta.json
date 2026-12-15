@@ -1,0 +1,21 @@
+{
+  "title": "Field",
+  "pages": [
+    "---Dasar---",
+    "text",
+    "number-and-rating",
+    "date",
+    "boolean",
+    "select",
+    "files",
+    "---Lanjutan---",
+    "relation",
+    "person",
+    "child-table",
+    "autonumber",
+    "formula",
+    "system-fields",
+    "---Umum---",
+    "field-rules"
+  ]
+}

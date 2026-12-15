@@ -1,0 +1,20 @@
+---
+title: Tabel anak
+description: Record berulang yang hidup di dalam satu record induk.
+---
+
+**Tabel anak** menyimpan daftar berulang milik satu record, misalnya riwayat pendidikan seorang pegawai atau rincian barang dalam satu peminjaman.
+
+Record anak hanya ada di dalam induknya dan tidak tampil sebagai entity sendiri di menu.
+
+## Membuat
+
+Tambah field bertipe **Tabel anak** lalu pilih **Buat tabel anak baru**. Field-field tabel anak diatur di halaman [Struktur](/docs/guide/building/structure).
+
+## Mengisi
+
+Di panel record induk, tabel anak tampil sebagai tabel kecil dengan **Tambah record** dan **Hapus record**.
+
+## Batas
+
+Tabel anak tidak bisa berisi field Tabel anak, Orang, Lookup Orang, atau Nomor otomatis, dan rumus di dalamnya tidak bisa memakai `SETTING`.

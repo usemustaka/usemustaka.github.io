@@ -1,0 +1,67 @@
+---
+title: Mencari, menyaring, mengurutkan
+description: Menemukan record yang tepat dengan pencarian, filter bersyarat, urutan, dan pengelompokan.
+---
+
+## Mencari
+
+
+Kotak **Cari** mencari di field pencarian entity, misalnya nama dan NISN. Untuk mencari di semua entity sekaligus, tekan **⌘K**.
+
+Field pencarian ditentukan perakit. Tipe yang bisa dicari:
+
+- Teks
+- Teks panjang
+- Orang
+- Nomor otomatis
+
+## Filter
+
+<Steps>
+<Step>
+### Tambah filter
+
+Klik **Filter** lalu **Tambah filter**.
+</Step>
+<Step>
+### Atur syarat
+
+Pilih field, operator, dan nilai. Contoh: *Status* **adalah** *Aktif*.
+</Step>
+<Step>
+### Tambah syarat lain
+
+Tambah syarat lain, atau **Tambah grup** untuk syarat bertingkat.
+</Step>
+</Steps>
+
+![Menambah filter pada tabel](/images/guide/filter.png)
+
+Gabungan syarat:
+
+- **Semua syarat berikut terpenuhi**
+- **Salah satu** terpenuhi
+- **Tidak semua** terpenuhi
+- **Tidak ada** yang terpenuhi
+
+Operator yang tersedia tergantung tipe field:
+
+- **mengandung**, **tidak mengandung**
+- **adalah**, **bukan**
+- **kurang dari**, **lebih dari**, **di antara**
+- **salah satu dari**, **bukan salah satu dari**
+- **kosong**, **tidak kosong**
+- Untuk tanggal juga **sebelum** dan **sesudah**
+- Untuk Pilihan ganda **memuat salah satu dari**
+
+Batas: 20 filter, grup bertingkat sampai 3 lapis. **Hapus semua** mengosongkan filter.
+
+## Urutkan
+
+Tanpa urutan, record tampil dari yang terbaru. Klik **Urutkan** › **Tambah urutan**, pilih field dan arah **Naik** atau **Turun**. Maksimal 3 tingkat urutan.
+
+## Kelompokkan
+
+**Kelompokkan menurut** satu field, misalnya Kelas, untuk menampilkan record per kelompok. Record tanpa nilai masuk kelompok **(kosong)**. Pilih **Tanpa kelompok** untuk kembali.
+
+Simpan kombinasi filter, urutan, dan kelompok sebagai [tampilan tersimpan](/docs/guide/records/saved-views).

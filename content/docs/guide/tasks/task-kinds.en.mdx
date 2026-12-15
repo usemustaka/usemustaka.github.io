@@ -1,0 +1,37 @@
+---
+title: Task kinds
+description: Build task templates with statuses, extra fields, reminders, and notifications.
+---
+
+A **Jenis tugas** (Task kind) is the template for a task. The platform ships **Persetujuan** (Approval) and **Tugas** (Task); the Sekolah (School) Preset adds **Data galat** (Data error) and **Tiket** (Ticket).
+
+| Kind | Statuses |
+|---|---|
+| **Persetujuan** | Menunggu jawaban, Disetujui, Ditolak, Perlu perbaikan (Awaiting answer, Approved, Rejected, Needs changes) |
+| **Tugas** | Baru, Dikerjakan, Selesai (New, In progress, Done) |
+| **Data galat** | Terbuka, Sedang diperbaiki, Sudah diperbaiki, Dibiarkan (Open, Being fixed, Fixed, Ignored) |
+| **Tiket** | Baru, Diproses, Menunggu pemohon, Selesai, Ditutup tanpa tindakan (New, Processing, Waiting on requester, Done, Closed without action) |
+
+## Configuring a kind
+
+Open **Tugas › Atur Jenis** (Tasks › Manage kinds).
+
+- **Status**: each status has a tone (Baru, Dikerjakan, Menunggu, or Selesai, i.e. New, In progress, Waiting, or Done) and a board lane.
+- **Isian tambahan** (Extra fields): Teks, Pilihan, or Record terkait (Text, Choice, or Related record), for example *Masalah* (Problem) on Data galat. **Isian jawaban** (Answer fields) are filled in when completing the task.
+- **Antrean bawaan** (Default queue): the Role that receives new tasks.
+- **Pemohon boleh orang luar, lewat Formulir** (Requester may be an outsider, via a Formulir): for tickets from parents, for example.
+- **Komentar boleh ditandai catatan internal** (Comments may be marked as internal notes).
+- **Anggota boleh membuat dari aplikasi** (Members may create from the app).
+- **Izin lihat semua tugas** (Permission to see all tasks).
+
+## Reminders and escalation
+
+**Ingatkan sebelum tenggat** (Remind before due date) a number of days ahead, then **Naikkan ke peran** (Escalate to role) another Role **Setelah terlambat** (After overdue) a number of days.
+
+## Automatic notifications [#notifikasi-otomatis]
+
+Choose which updates are sent: Ditugaskan kepada saya, Ada komentar baru, Status berubah, Tenggat besok, and Terlambat (Assigned to me, New comment, Status changed, Due tomorrow, and Overdue).
+
+## When a task is done
+
+**Jalankan saat tugas selesai** (Run when task is done) picks a workflow that runs as soon as a task of this kind is done. For other events, use the [Tugas berubah](/docs/guide/workflows/triggers#tugas-berubah) trigger.

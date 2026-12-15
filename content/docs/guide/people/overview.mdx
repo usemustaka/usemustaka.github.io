@@ -1,0 +1,43 @@
+---
+title: Mengenal Orang
+description: Satu manusia tercatat sekali untuk seluruh instance, dipakai oleh Siswa, Pegawai, wali, dan lainnya.
+---
+
+Di Mustaka, setiap manusia adalah satu **Orang** untuk seluruh instance. Seorang ibu yang juga guru dan juga wali murid tetap satu Orang.
+
+Siswa, Pegawai, dan entity lain hanya menautkan ke Orang itu lewat field bertipe **Orang**. Dengan begitu, nama atau telepon cukup diperbaiki di satu tempat.
+
+![Daftar Orang](/images/guide/people.png)
+
+Inti Orang hanya **nama**, **kunci**, **foto**, dan **tautan akun**. Isian lain (jenis kelamin, tanggal lahir, telepon, alamat) adalah field biasa yang dibawa Preset atau ditambah perakit di Struktur.
+
+## Modul Orang
+
+| Menu | Isi |
+|---|---|
+| **Orang** | Daftar semua orang, dengan saringan **Semua organisasi** |
+| **Peran** | [Peran dan izin](/docs/guide/access/roles-and-permissions) |
+| **Undangan** | [Undangan akun](/docs/guide/access/inviting-members) |
+| **Duplikat** | [Orang yang mungkin sama](/docs/guide/people/duplicates) |
+| **Berbagi** | Berbagi Orang antarorganisasi |
+
+Toolbar daftar berisi **Undang**, **Impor CSV**, dan **Tambah orang**.
+
+## Panel dan halaman orang
+
+Klik seseorang untuk membuka panel dengan tab **Ringkasan**, **Akun**, dan **Periksa akses**. Klik **Buka halaman lengkap** untuk melihat:
+
+- **Data orang**: isian Orang.
+- **Dipakai di**: record mana saja yang menautkan orang ini, misalnya sebagai Siswa dan sebagai wali.
+- **Keluarga**: [hubungan](/docs/guide/people/family-relations) dengan orang lain.
+- **Akun**: **Tautkan**, **Lepas tautan akun**, atau **Buat akun**.
+- **Siapa yang bisa melihat**: organisasi mana yang mencatat orang ini, lewat induk, atau lewat Berbagi.
+- **Riwayat** perubahan.
+
+## Berbagi Orang
+
+Secara bawaan, data Orang di sebuah organisasi tertutup dari organisasi lain. **Orang › Berbagi** (khusus pengelola organisasi teratas) membuka saklar **Berbagi Orang**.
+
+Saat menyala, field Orang bertanda **Dibagikan** terbaca oleh organisasi yang diberi berbagi; field **Tertutup** tetap tertutup. Tanda Dibagikan/Tertutup diatur per field di Struktur.
+
+Nama selalu terlihat, dan nomor kunci tidak pernah dibagikan.

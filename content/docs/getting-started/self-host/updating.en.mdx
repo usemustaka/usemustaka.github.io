@@ -1,0 +1,65 @@
+---
+title: Updating
+description: Updating to a new version safely.
+---
+
+Run these in the repository folder on the server:
+
+<Steps>
+<Step>
+### Back up first
+
+```bash
+docker compose exec worker bun --env-file=/storage/secrets/env apps/api/scripts/backup.ts
+```
+
+Don't update without a fresh backup.
+</Step>
+<Step>
+### Get the new version
+
+```bash
+git pull
+```
+
+Or `git checkout v0.2.0` for a specific version.
+</Step>
+<Step>
+### Rebuild and start
+
+```bash
+docker compose up -d --build
+```
+
+Migrations run automatically and only add. Compose restarts only the services that changed.
+</Step>
+<Step>
+### Check
+
+```bash
+curl -fsS https://sekolah.example.id/api/health
+```
+
+Make sure the response is `"status":"ok"` with the expected version.
+</Step>
+</Steps>
+
+Tested with an update rehearsal from 0.1.0 to 0.1.1 carrying one migration: the app did not answer for about 8 seconds, just while the containers were swapped. Building the image takes the longest (a few minutes), but the old version keeps serving meanwhile.
+
+## Maintenance mode
+
+Optional, so that only Super Admins can sign in during the update:
+
+```bash
+docker compose exec worker bun --env-file=/storage/secrets/env apps/api/scripts/maintenance.ts on "Sedang diperbarui"
+docker compose exec worker bun --env-file=/storage/secrets/env apps/api/scripts/maintenance.ts off
+```
+
+This mode can also be turned on from **Pengaturan › Umum** (Settings › General).
+
+## If it fails
+
+There is no automatic rollback. A failed migration is rolled back and the old version keeps running. If the API is unhealthy after the update:
+
+1. `git checkout <versi lama>` then `docker compose up -d --build`. Because migrations only add, the old code usually still runs.
+2. If the database is damaged, restore the backup from the first step. See [Backup and restore](/docs/operations/backup-and-restore).

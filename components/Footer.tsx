@@ -41,6 +41,14 @@ export function Footer({ lang }: { lang: Lang }) {
                     </a>
                   </li>
                   <li>
+                    <a href={href(lang, "docs/getting-started")}>
+                      <svg className="board-links__ar" viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      {L(lang, "Dokumentasi", "Documentation")}
+                    </a>
+                  </li>
+                  <li>
                     <a href={href(lang, "fitur")}>
                       <svg className="board-links__ar" viewBox="0 0 12 12" aria-hidden="true">
                         <path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />

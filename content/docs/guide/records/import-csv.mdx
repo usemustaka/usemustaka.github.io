@@ -1,0 +1,44 @@
+---
+title: Impor CSV
+description: Memasukkan atau memperbarui banyak record dari berkas CSV atau tempelan Excel.
+---
+
+Klik **Impor** di toolbar entity, atau **Impor CSV** di menu entity pada navigasi.
+
+![Jendela impor CSV](/images/guide/import-csv.png)
+
+<Steps>
+<Step>
+### Masukkan data
+
+Tarik berkas CSV ke kotak, klik **Pilih berkas**, atau **Tempel dari Excel**. Belum punya berkas? **Unduh templat CSV** berisi kolom yang tepat.
+</Step>
+<Step>
+### Atur pilihan
+
+- **Baris pertama berisi judul kolom**.
+- **Pemisah desimal**: Titik atau Koma.
+- **Record yang sudah ada**: **Selalu buat record baru**, atau **Perbarui jika** sebuah field sama (misalnya NISN), sehingga impor ulang memperbarui, bukan menggandakan.
+</Step>
+<Step>
+### Cocokkan kolom
+
+Pasangkan setiap **Kolom berkas** dengan **Field tujuan**, atau pilih **Lewati**.
+</Step>
+<Step>
+### Periksa
+
+Klik **Periksa**. Mustaka memeriksa setiap baris dengan aturan field yang sama seperti input biasa, lalu menampilkan **Siap diimpor** atau daftar record bermasalah (baris, field, dan masalahnya).
+</Step>
+<Step>
+### Impor
+
+Klik **Impor** untuk semua record, atau impor yang baik saja dan **lewati** yang bermasalah.
+</Step>
+</Steps>
+
+Bila ada baris gagal dan Anda tidak memilih melewatinya, tidak ada yang tersimpan. Impor bisa dibatalkan dengan **Urungkan**.
+
+## Batas
+
+Maksimal 5.000 baris dan 100 kolom per impor. Isian Orang yang berbeda dari data yang sudah ada menjadi [usulan perubahan](/docs/guide/people/change-requests), bukan menimpa.

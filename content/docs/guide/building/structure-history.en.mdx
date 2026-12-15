@@ -1,0 +1,20 @@
+---
+title: Structure history
+description: View earlier structure versions and restore them.
+---
+
+Every time the Draft is published, Mustaka records one **versi** (version). Open **Riwayat** (History) on the Structure page, or **Riwayat struktur** (Structure history) in an entity's menu.
+
+| Tab | Contents |
+|---|---|
+| **Versi** (Versions) | List of versions: who, when, and from where (**Draf**, **Preset**, **Sistem**, **Admin instance**; that is Draft, Preset, System, Instance admin) |
+| **Migrasi** (Migrations) | The SQL run for each version, with the status **Berhasil** (Succeeded) or **Gagal** (Failed); you can **Unduh SQL** (Download SQL) |
+
+## Going back to an old version
+
+Choose a version and click **Pulihkan sebagai Draf** (Restore as Draft). The old version is only loaded into the Draft, not applied directly, so you can still review it and then publish it.
+
+Requirements:
+
+- Developer Mode is on.
+- The entity has no unpublished Draft.

@@ -1,0 +1,47 @@
+---
+title: Eksekusi
+description: Membaca riwayat workflow yang berjalan dan memperbaiki yang gagal.
+---
+
+**Workflow › Eksekusi** berisi setiap kali workflow berjalan.
+
+![Riwayat eksekusi dengan jalur di kanvas dan data tiap node](/images/guide/executions.png)
+
+| Kolom | Isi |
+|---|---|
+| **Status** | Antre, Berjalan, Menunggu (misalnya menunggu persetujuan), Berhasil, Gagal |
+| **Dimulai oleh** | Manual, Pemicu, atau Penanganan gagal |
+| **Mulai**, **Lama** | Waktu dan durasi |
+
+Saring dengan **Semua**, **Berhasil**, **Gagal**, atau **Menunggu**.
+
+## Membaca eksekusi yang gagal
+
+<Steps>
+<Step>
+### Pilih eksekusi gagal
+
+Pilih eksekusi berstatus Gagal. Jalannya digambar di kanvas, dengan node yang gagal ditandai.
+</Step>
+<Step>
+### Baca ringkasan
+
+Baca ringkasan: pemicu, durasi, jumlah item diproses, dan pesan *Gagal di nama node: pesan galat*.
+</Step>
+<Step>
+### Periksa node gagal
+
+Klik node yang gagal dan bandingkan **Input** dengan **Output** node sebelumnya. Penyebab umum: ekspresi merujuk field yang kosong, peran **Jalankan sebagai** tidak punya izin, atau aturan field menolak nilai.
+</Step>
+<Step>
+### Perbaiki lalu coba lagi
+
+Perbaiki workflow, simpan, lalu klik **Coba lagi** di eksekusi tersebut. Workflow harus aktif.
+</Step>
+</Steps>
+
+Saat workflow gagal, pemiliknya mendapat notifikasi di lonceng yang tertaut langsung ke eksekusinya.
+
+## Yang disimpan
+
+Riwayat menyimpan 100 item pertama per node. Field yang disembunyikan dan nomor identitas disamarkan. Lama penyimpanan diatur di [Pengaturan workflow](/docs/guide/workflows/create-workflow#pengaturan-workflow).

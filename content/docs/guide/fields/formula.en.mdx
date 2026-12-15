@@ -1,0 +1,44 @@
+---
+title: Formula
+description: A field whose value is calculated from other fields, such as age or length of service.
+---
+
+A Formula (**Rumus**) field calculates its own value and cannot be filled in. Choose its result type: text, number, date, DateTime or Yes/No.
+
+Example from the Sekolah (School) Preset, *Masa kerja (tahun)* (Length of service (years)):
+
+```
+DATEDIF([Mulai bertugas], TODAY(), "Y")
+```
+
+## How to write
+
+- Refer to a field by its name in square brackets: `[Tanggal lahir]`. The field key is also accepted: `birth_date`.
+- Text is written in double quotes: `"Lulus"`.
+- Operators: `+ - * /`, `&` to join text, and the comparisons `= <> < <= > >=`.
+
+## Functions
+
+| Group | Functions |
+|---|---|
+| Logic | `IF`, `AND`, `OR`, `NOT`, `ISBLANK`, `IFBLANK` |
+| Number | `ROUND`, `ABS`, `MIN`, `MAX`, `VALUE` |
+| Text | `CONCAT`, `TEXTJOIN`, `UPPER`, `LOWER`, `TRIM`, `LEN`, `LEFT`, `RIGHT` |
+| Date | `TODAY`, `YEAR`, `MONTH`, `DAY`, `DATEDIF` (units `"Y"`, `"M"`, `"D"`) |
+| Settings | `SETTING("entity.field")` reads a value from a Settings entity |
+
+## Examples
+
+| Need | Formula |
+|---|---|
+| Age | `DATEDIF([Tanggal lahir], TODAY(), "Y")` |
+| Full name | `[Nama depan] & " " & [Nama belakang]` |
+| Leave length (days) | `DATEDIF([Dari], [Sampai], "D") + 1` |
+| Pass status | `IF([Nilai] >= 75, "Lulus", "Remedial")` |
+| Current academic year | `SETTING("school_settings.academic_year")` |
+
+## Trying it out
+
+Click **Coba pada data** (Try on data) to see the formula's result on the latest records before publishing. Syntax errors are flagged immediately.
+
+The same formula language is used in [workflow](/docs/guide/workflows/expressions) expressions.

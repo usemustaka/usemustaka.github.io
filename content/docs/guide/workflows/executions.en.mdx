@@ -1,0 +1,47 @@
+---
+title: Executions
+description: Read the history of workflow runs and fix the ones that failed.
+---
+
+**Workflow › Eksekusi** (Executions) lists every time a workflow ran.
+
+![Execution history with the path on the canvas and each node's data](/images/guide/executions.png)
+
+| Column | Contents |
+|---|---|
+| **Status** | Antre (Queued), Berjalan (Running), Menunggu (Waiting, for example for an approval), Berhasil (Succeeded), Gagal (Failed) |
+| **Dimulai oleh** (Started by) | Manual, Pemicu (Trigger), or Penanganan gagal (Error handling) |
+| **Mulai**, **Lama** (Started, Duration) | Time and duration |
+
+Filter with **Semua** (All), **Berhasil**, **Gagal**, or **Menunggu**.
+
+## Reading a failed execution
+
+<Steps>
+<Step>
+### Select the failed execution
+
+Select an execution with status Gagal. Its path is drawn on the canvas, with the failed node marked.
+</Step>
+<Step>
+### Read the summary
+
+Read the summary: trigger, duration, number of items processed, and the message *Gagal di nama node: pesan galat* (Failed at node name: error message).
+</Step>
+<Step>
+### Inspect the failed node
+
+Click the failed node and compare its **Input** with the **Output** of the node before it. Common causes: an expression refers to an empty field, the **Jalankan sebagai** (Run as) Role lacks permission, or a field rule rejects the value.
+</Step>
+<Step>
+### Fix and retry
+
+Fix the workflow, save, then click **Coba lagi** (Retry) on that execution. The workflow must be active.
+</Step>
+</Steps>
+
+When a workflow fails, its owner gets a notification in the bell that links straight to the execution.
+
+## What is kept
+
+The history keeps the first 100 items per node. Hidden fields and identity numbers are masked. The retention period is set in [Workflow settings](/docs/guide/workflows/create-workflow#pengaturan-workflow).

@@ -1,0 +1,55 @@
+---
+title: Organizations
+description: Arranging the organization tree (foundation, school, branch) and setting its data isolation.
+---
+
+One Mustaka instance holds an **organization tree**. At the top is the **Organisasi utama** (Main organization) created during setup; below it can be suborganizations as deep as you need, for example foundation › school › branch.
+
+Membership and roles flow downward: a member given a role in an organization also holds it in its suborganizations.
+
+![Organization settings](/images/guide/organizations.png)
+
+## Managing organizations
+
+Open **Pengaturan › Organisasi** (Settings › Organizations). This page requires the **Pengaturan: Organisasi** (Settings: Organizations) capability (or Super Admin).
+
+<Steps>
+<Step>
+### Add an organization
+
+Click **Tambah organisasi** (Add organization), or open an organization's menu in the **Pohon organisasi** (Organization tree) and choose **Tambah suborganisasi** (Add suborganization).
+</Step>
+<Step>
+### Fill in the details
+
+Fill in **Nama** (Name), choose the **Induk** (Parent), and set **Berbagi Orang** (Share People).
+</Step>
+<Step>
+### Save to draft
+
+Click **Simpan ke draf** (Save to draft). Once all your changes are collected, click **Simpan** (Save); Mustaka shows the impact before applying them.
+</Step>
+</Steps>
+
+Each organization's menu also has **Ubah nama** (Rename), **Ubah logo** (Change logo; PNG, JPEG, or WebP), **Pindah induk** (Move to another parent), and **Hapus** (Delete). The main organization's name is changed in **Pengaturan › Umum** (Settings › General).
+
+The organization logo appears in the organization picker and in the navigation; the main organization's logo also appears on the sign-in page. Organizations without a logo are shown with their name's initials.
+
+## When an organization cannot be deleted
+
+- The main organization cannot be deleted.
+- It still has suborganizations.
+- It still has people, accounts, or data in it.
+
+Move or archive its contents first.
+
+## Data isolation
+
+Each organization has a mode:
+
+| Mode | Meaning |
+|---|---|
+| **Terisolasi** (Isolated, default) | This organization's data is visible only to its own members and to parents that have been given permission |
+| **Dibagikan** (Shared) | Data is also open to the parent and to siblings under the same parent |
+
+Person data has its own setting, **Berbagi Orang**; see [People overview](/docs/guide/people/overview#berbagi-orang).

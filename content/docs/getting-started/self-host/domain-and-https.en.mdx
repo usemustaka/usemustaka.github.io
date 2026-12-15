@@ -1,0 +1,32 @@
+---
+title: Domain and HTTPS
+description: Setting up a domain and automatic HTTPS certificates.
+---
+
+Mustaka's web server (Caddy) issues its own HTTPS certificate from Let's Encrypt as soon as the domain points to the server.
+
+<Steps>
+<Step>
+### Create the DNS record
+
+Create an **A** record in DNS pointing to the server's IP, for example `sekolah.example.id`.
+</Step>
+<Step>
+### Set `APP_URL`
+
+Set `APP_URL=https://sekolah.example.id` in `.env` (no trailing slash).
+</Step>
+<Step>
+### Run Docker Compose
+
+Run `docker compose up -d`. The certificate is issued within a few seconds once DNS is correct.
+</Step>
+</Steps>
+
+**Client-owned domain:** the client adds a **CNAME** from their domain to your subdomain, and your subdomain holds the A record.
+
+An `APP_URL` with the `http` scheme (for example `http://192.0.2.10:3000`) serves plain HTTP. A server behind a load balancer that ends HTTPS is not supported by configuration yet: Caddy would ask for its own certificate.
+
+The server sends HSTS: once a domain has been opened over HTTPS, browsers refuse plain HTTP for it for a year, so make sure HTTPS works before sharing the address with users.
+
+Certificate status appears in **Pengaturan › Cadangan dan versi** (Settings › Backups and version).

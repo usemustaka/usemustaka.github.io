@@ -1,0 +1,63 @@
+---
+title: Setup pertama
+description: Menyiapkan instance Mustaka yang baru dipasang, dalam empat langkah.
+---
+
+Halaman **Siapkan Mustaka** hanya muncul sekali, saat instance belum punya satu akun pun. Di sebelah formulir ada **Pratinjau ruang kerja Anda** yang langsung berubah mengikuti isian.
+
+<Callout type="info">
+  Database dan server sudah disiapkan operator saat pemasangan ([Memasang](/docs/getting-started/self-host/install)). Setup ini hanya mengisi isi awalnya.
+</Callout>
+
+<Steps>
+<Step>
+
+### Organisasi
+
+Isi **Nama organisasi utama**, misalnya `SMP Cahaya Ilmu`. Nama ini menjadi nama instance sekaligus nama organisasi teratas di pohon organisasi. Klik **Lanjut**.
+
+</Step>
+<Step>
+
+### Titik awal
+
+Pilih **Preset**, yaitu paket entity, peran, workflow, formulir, dan dasbor siap pakai untuk satu bidang. Setiap kartu menunjukkan jumlah entity, isinya, dan peran yang dibawa.
+
+| Preset | Isi utama |
+|---|---|
+| **Sekolah** | Pegawai, Pengaturan sekolah, Mata pelajaran, Kelas, Siswa, Penempatan kelas, Penugasan mengajar, Izin siswa; peran Kepala sekolah, Staf Tata Usaha, Admin Kepegawaian, Wali kelas, Guru, Wali murid |
+| **Kepegawaian** | Pegawai, Pengajuan cuti, Absensi; peran Admin Kepegawaian, Atasan, Karyawan |
+| **Kosong** | Tanpa entity. Rakit semuanya sendiri. |
+
+Workflow bawaan Preset dipasang dalam keadaan **mati**, jadi tidak ada yang berjalan sebelum Anda menyalakannya. Preset lain bisa dipasang belakangan dari [Pengaturan › Preset](/docs/guide/more/settings#preset).
+
+</Step>
+<Step>
+
+### Kunci Orang
+
+**Kunci Orang** adalah satu isian yang menandai "orang yang sama" di seluruh instance, misalnya NIK. Pilih salah satu:
+
+- **Tentukan kunci**: isi **Nama kunci** (misalnya `NIK`), **Bentuk** (Bebas, Angka, Huruf dan angka, atau Email), serta **Panjang minimum** dan **Panjang maksimum**.
+- **Tanpa kunci**: Orang dikenali tanpa nomor pengenal. Cek identitas tidak berjalan.
+
+Kunci masih bisa diubah nanti selama belum ada Orang yang memakainya. Lihat [Kunci Orang dan Cek identitas](/docs/guide/people/person-key-and-identity-check).
+
+</Step>
+<Step>
+
+### Akun admin
+
+Isi **Nama**, **Email**, dan **Kata sandi** (minimal 8 karakter). Akun ini menjadi **Admin** dan **Super Admin** di organisasi utama.
+
+</Step>
+</Steps>
+
+Klik **Siapkan dan masuk**. Setelah muncul **Mustaka siap dipakai**, klik **Buka Mustaka**; Anda sudah masuk sebagai admin.
+
+## Setelah setup
+
+1. Undang staf lewat **Orang › Undang** ([Mengundang anggota](/docs/guide/access/inviting-members)).
+2. Atur **Email sistem** agar undangan dan lupa kata sandi terkirim otomatis ([Pengaturan](/docs/guide/more/settings#email-sistem)).
+3. Tambah suborganisasi bila lembaga Anda punya cabang ([Organisasi](/docs/guide/access/organizations)).
+4. Periksa workflow bawaan Preset dan nyalakan yang dibutuhkan ([Workflow](/docs/guide/workflows)).

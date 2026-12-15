@@ -1,0 +1,60 @@
+---
+title: How it works
+description: Mustaka's core concepts on one page.
+---
+
+```
+Instance
+└─ Organization (tree: foundation › school › branch)
+   ├─ Entity ── Field ── Record        data
+   ├─ Role ── permissions per entity   access
+   ├─ Workflow ── Node                 behaviour
+   ├─ Forms, Dashboards                faces
+   └─ Tasks                            human work
+```
+
+| Concept | Meaning | Read |
+|---|---|---|
+| **Instance** | One Mustaka installation on one server | [Self-host](/docs/getting-started/self-host/install) |
+| **Organization** (**Organisasi**) | An institution inside the instance, arranged as a tree | [Organizations](/docs/guide/access/organizations) |
+| **Entity** | One type of data and its table, for example Students | [Creating an entity](/docs/guide/building/create-entity) |
+| **Field** | One input on an entity, for example NISN | [Fields](/docs/guide/fields) |
+| **Record** | One entry of an entity, for example one student | [Records](/docs/guide/records/table-and-layout) |
+| **Person** (**Orang**) | One human being, shared by all entities | [People](/docs/guide/people/overview) |
+| **Role** (**Peran**) | A set of permissions given to members | [Roles and permissions](/docs/guide/access/roles-and-permissions) |
+| **Draft** (**Draf**) | Where structural changes wait before they are published | [Draft and Publish](/docs/guide/building/draft-and-publish) |
+| **Workflow** | A chain of nodes that runs automatically | [Workflows](/docs/guide/workflows) |
+| **Task** (**Tugas**) | Work or an approval waiting for someone | [Tasks](/docs/guide/tasks) |
+| **Preset** | A ready-made package for one domain | [Presets](/docs/guide/presets) |
+
+## First-time flow
+
+<Steps>
+<Step>
+### Install the instance
+
+The operator installs the instance on a server. See [Installing](/docs/getting-started/self-host/install).
+</Step>
+<Step>
+### Run the first setup
+
+The first person opens its address and completes the [First setup](/docs/guide/basics/first-setup): main organization, Preset, Person Key, and the Super Admin account.
+</Step>
+<Step>
+### Invite members
+
+The Super Admin invites members and assigns roles.
+</Step>
+<Step>
+### Build the system
+
+Builders adapt the entities, fields, and workflows from the Preset in Developer Mode.
+</Step>
+<Step>
+### Daily use
+
+Everyday users work with records, forms, tasks, and dashboards.
+</Step>
+</Steps>
+
+The full list of terms is in the [Glossary](/docs/reference/glossary).

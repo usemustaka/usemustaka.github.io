@@ -1,0 +1,32 @@
+---
+title: Mengenal workflow
+description: Rangkaian node di kanvas yang berjalan otomatis setelah sesuatu terjadi.
+---
+
+**Workflow** memegang semua perilaku otomatis di Mustaka: menyetujui pendaftaran, mengirim pengingat, membuat tugas, atau memanggil layanan luar. Workflow dirakit di kanvas dari **node** yang saling tersambung, mirip n8n, tanpa menulis kode.
+
+![Daftar workflow dengan pratinjau kanvas](/images/guide/workflow-list.png)
+
+- **Node**: satu langkah, berupa pemicu, aksi pada record, logika, persetujuan manusia, atau panggilan keluar.
+- **Item**: satu butir data yang mengalir antar-node. Setiap node berjalan sekali per item. Contoh: Cari Record yang menemukan 12 siswa menghasilkan 12 item, sehingga node Kirim email setelahnya mengirim 12 email.
+- **Eksekusi**: satu kali workflow berjalan, beserta data masuk dan keluar tiap node.
+
+Membuat workflow butuh kemampuan **Buat workflow**. Workflow milik orang lain bisa dibuka bila [dibagikan](/docs/guide/access/sharing) kepada Anda.
+
+## Menu modul Workflow
+
+| Menu | Isi |
+|---|---|
+| **Workflow** | Daftar workflow: status, pemicu, terakhir jalan, pemilik |
+| **Formulir** | [Formulir publik](/docs/guide/forms) |
+| **Dibagikan** | Workflow yang dibagikan kepada Anda |
+| **Folder** | Folder workflow, yang mewariskan Bagikan ke isinya |
+| **Eksekusi** | [Riwayat eksekusi](/docs/guide/workflows/executions); lencana merah menunjukkan yang gagal 24 jam terakhir |
+
+## Aman dicoba
+
+- Workflow baru dan workflow dari Preset selalu **Nonaktif** sampai Anda mengaktifkannya.
+- **Test workflow** menjalankan uji aman: node yang menulis hanya menjelaskan apa yang *akan* terjadi.
+- Setiap simpan menjadi satu versi, dan versi lama bisa dipulihkan.
+
+Mulai dari [Membuat workflow](/docs/guide/workflows/create-workflow), atau lihat [contoh](/docs/guide/workflows/examples).

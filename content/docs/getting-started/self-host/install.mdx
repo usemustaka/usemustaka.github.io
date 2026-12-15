@@ -1,0 +1,65 @@
+---
+title: Memasang
+description: Memasang Mustaka di server dengan satu perintah Docker Compose.
+---
+
+<Steps>
+<Step>
+### Ambil kode
+
+```bash
+git clone https://github.com/usemustaka/mustaka.git mustaka
+cd mustaka
+```
+</Step>
+<Step>
+### Atur alamat
+
+Salin `.env.example` menjadi `.env` dan isi alamat yang akan dibuka orang **sebelum** menyalakan. Domain berskema `https` menyalakan HTTPS otomatis:
+
+```bash
+APP_URL=https://sekolah.example.id
+```
+
+Tanpa `.env`, alamatnya `http://localhost:3000`, yang hanya terbuka dari mesin itu sendiri (cukup untuk mencoba di laptop). Lihat [Domain dan HTTPS](/docs/getting-started/self-host/domain-and-https).
+</Step>
+<Step>
+### Nyalakan
+
+```bash
+docker compose up -d
+```
+
+Urutannya otomatis: rahasia dibuat di `storage/secrets/`, database siap, migrasi berjalan, lalu API, worker, dan server web menyala.
+</Step>
+<Step>
+### Selesaikan setup
+
+Buka alamat server di browser. Halaman **Siapkan Mustaka** muncul; isi organisasi utama, pilih Preset, dan buat akun Super Admin. Lihat [Setup pertama](/docs/guide/basics/first-setup).
+
+<Callout type="warn">
+  Selesaikan setup segera setelah `up`. Sebelum itu, siapa pun yang membuka alamatnya bisa membuat Super Admin pertama.
+</Callout>
+</Step>
+<Step>
+### Simpan rahasia
+
+Salin folder `storage/secrets/` ke luar server (pengelola kata sandi atau penyimpanan terenkripsi). Folder ini **tidak** ikut cadangan harian, dan tanpa `app_secret` Kredensial di Integrations tidak bisa dibaca.
+</Step>
+</Steps>
+
+## Memeriksa
+
+```bash
+docker compose ps
+curl -fsS https://sekolah.example.id/api/health
+```
+
+`/api/health` menjawab `"status":"ok"` beserta versinya. Versi juga tampil di **Pengaturan › Cadangan dan versi**.
+
+## Setelah memasang
+
+- Beberapa klien dalam satu server? Satu instance memakai port 80, 443, 3000, dan 5432; susunan banyak klien ada di [Beberapa klien dalam satu server](/docs/getting-started/self-host/multiple-clients).
+- Atur [Email sistem](/docs/guide/more/settings#email-sistem) agar undangan dan lupa kata sandi bekerja.
+- Pastikan [cadangan](/docs/getting-started/self-host/backups) tersalin ke luar server.
+- Pelajari cara [memperbarui](/docs/getting-started/self-host/updating), termasuk bila pembaruan gagal.

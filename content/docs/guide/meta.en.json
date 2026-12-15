@@ -1,0 +1,32 @@
+{
+  "title": "Guide",
+  "description": "How to use and build with Mustaka",
+  "icon": "Compass",
+  "root": true,
+  "pages": [
+    "index",
+    "---Basics---",
+    "...basics",
+    "---Organizations and access---",
+    "...access",
+    "---People---",
+    "...people",
+    "---Building---",
+    "...building",
+    "fields",
+    "---Records---",
+    "...records",
+    "---Forms and Dashboards---",
+    "forms",
+    "dashboards",
+    "---Workflows and Tasks---",
+    "workflows",
+    "tasks",
+    "---Presets---",
+    "...presets",
+    "---More---",
+    "...more",
+    "---Help---",
+    "faq"
+  ]
+}

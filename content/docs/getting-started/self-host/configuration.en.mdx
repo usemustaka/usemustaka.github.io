@@ -1,0 +1,27 @@
+---
+title: Configuration
+description: .env variables for the server. All of them are optional.
+---
+
+Mustaka runs without a `.env`, but on a server set `APP_URL`. Set the rest only if you need it, in `.env` at the repository root (copy it from `.env.example`), then run `docker compose up -d` again.
+
+| Variable | Meaning |
+|---|---|
+| `APP_URL` | The address people open, with the scheme and no trailing slash. `https://domain` turns on automatic HTTPS. Default `http://localhost:3000` |
+| `DB_PORT` | Database port on `127.0.0.1`, default 5432. Change it if it clashes with another PostgreSQL |
+| `TZ` | Container time zone and the 02:00 backup time, default `Asia/Jakarta` |
+| `LOG_LEVEL` | Process log detail: `error`, `warn`, `info` (default), `debug` |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Sign in with Google |
+| `ANTHROPIC_API_KEY` | Model key for the [Assistant](/docs/guide/more/assistant) |
+
+## Secrets
+
+Secrets are created once in `storage/secrets/`: `app_secret`, `auth_secret`, `postgres_password`, `owner_password`, and `app_password`.
+
+To use your own values (for example when restoring on a new server), put the old `secrets` folder in `storage/` before `up`, or set `APP_SECRET`, `BETTER_AUTH_SECRET`, `POSTGRES_PASSWORD`, `MUSTAKA_OWNER_PASSWORD`, and `MUSTAKA_APP_PASSWORD` in `.env`. Values in `.env` take precedence over the files.
+
+<Callout type="warn">
+  `APP_SECRET` encrypts all Credentials. If it is lost, Credentials can no longer be read. Changing `POSTGRES_PASSWORD` after the database has been created does not change the existing database password.
+</Callout>
+
+User-facing settings (institution name, instance time zone, security, email) are managed in the app under [Settings](/docs/guide/more/settings) (**Pengaturan**), not in `.env`.

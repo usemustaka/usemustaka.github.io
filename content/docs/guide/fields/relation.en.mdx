@@ -1,0 +1,49 @@
+---
+title: Relation
+description: Link a record to records in another entity, for example Students to Classes.
+---
+
+A **Relasi** (Relation) field links a record to records in another entity. Example: Class placement links Students to Classes; Class links the Homeroom teacher to Employees.
+
+## Creating a relation
+
+<Steps>
+<Step>
+### Open Structure
+
+Open [Structure](/docs/guide/building/structure) in the **Kanvas** (Canvas) view (with Developer Mode on).
+</Step>
+<Step>
+### Drag the relation
+
+Drag from the ⊕ mark to the right of the source entity's title to the target entity.
+</Step>
+<Step>
+### Fill in the relation dialog
+
+In the relation dialog, fill in:
+
+- **Jenis relasi** (Relation type): **Many-to-one** (many students to one class) or **Many-to-many** (many students to many extracurriculars; the junction table is created automatically).
+- **Nama relasi** (Relation name).
+- **Wajib** (Required): every source record must have a target.
+</Step>
+<Step>
+### Add to Draft
+
+Click **Tambah ke Draf** (Add to Draft), then publish.
+</Step>
+</Steps>
+
+A relation can also be created from the **Field baru** (New field) dialog with the type **Relasi**.
+
+## When a target record is archived
+
+For Many-to-many only, choose the behavior:
+
+- **Relasi tetap tertaut** (Relation stays linked) (default).
+- **Cegah pengarsipan selama masih dirujuk** (Prevent archiving while still referenced).
+
+## Limits
+
+- Many-to-many is only for Record list entities and cannot be made unique.
+- The canvas can show the relation path between two entities (Shift+click), which is also used by role record scopes and dashboard widgets (at most 2 hops in dashboards).

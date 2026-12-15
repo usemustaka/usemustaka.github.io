@@ -1,0 +1,21 @@
+{
+  "title": "Field",
+  "pages": [
+    "---Basic---",
+    "text",
+    "number-and-rating",
+    "date",
+    "boolean",
+    "select",
+    "files",
+    "---Advanced---",
+    "relation",
+    "person",
+    "child-table",
+    "autonumber",
+    "formula",
+    "system-fields",
+    "---General---",
+    "field-rules"
+  ]
+}

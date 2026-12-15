@@ -1,0 +1,44 @@
+---
+title: Asisten AI
+description: Pembantu AI yang membaca, bernavigasi, dan menyiapkan usulan atas nama Anda.
+---
+
+**Asisten** adalah pembantu AI di layar yang bekerja dengan izin akun Anda sendiri dan hanya soal Mustaka. Mustaka tetap berjalan penuh tanpa Asisten; setiap hal yang bisa dilakukan Asisten juga bisa dilakukan secara manual.
+
+Memakai Asisten butuh kemampuan **Pakai Asisten**, dan admin harus menyalakannya di **Pengaturan › Asisten**.
+
+## Membuka
+
+Klik maskot Asisten, atau tekan **⌘K** lalu pilih **Tanya Asisten**. Buat **Sesi baru** untuk topik baru, atau **Perluas ke layar penuh**.
+
+## Yang bisa dilakukan
+
+- Membaca data lewat izin Anda (sampai 200 baris per langkah).
+- Membuka halaman dan menyorot tombol yang perlu diklik.
+- Mengatur filter tabel.
+- Menyiapkan draf isian formulir.
+- **Mengusulkan** struktur (masuk Draf), workflow (versi nonaktif), dan ubah record massal.
+
+## Yang tidak bisa
+
+Mengekspor, menghapus, mengaktifkan workflow, atau mengirim email. Untuk hal-hal itu Asisten hanya menyorot tombolnya, dan Anda yang menekan.
+
+## Usulan
+
+Perubahan selalu berupa kartu **Usulan** dengan tombol **Setujui** dan **Tolak**. Usulan kedaluwarsa setelah 24 jam atau bila record-nya berubah.
+
+- Usulan struktur masuk **Tinjau Draf**; Terbitkan tetap ditekan manusia.
+- Usulan workflow dan formulir dibuat dalam keadaan nonaktif.
+
+Semua langkah Asisten tercatat di Log atas nama Anda. Asisten tidak tersedia saat **Lihat sebagai**.
+
+## Pengaturan (admin)
+
+Di **Pengaturan › Asisten**:
+
+- **Asisten aktif**
+- **Model Asisten**
+- **Batas langkah per permintaan** (bawaan 20, maksimal 40)
+- pemakaian 30 hari
+
+Kunci API model disimpan operator di berkas `.env` server, bukan di layar.

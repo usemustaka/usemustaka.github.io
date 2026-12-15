@@ -1,0 +1,143 @@
+---
+title: Node
+description: Semua node yang bisa dipakai setelah pemicu.
+---
+
+## Data
+
+### Cari Record
+
+Mencari record sebuah **Entity** dengan **Filter** dan **Urutan**. **Batas jumlah** bawaan 50, maksimal 200. Centang **Jalankan sekali saja** agar pencarian dijalankan satu kali untuk semua item, bukan satu kali per item.
+
+### Buat Record
+
+Membuat record di **Entity** dengan **Isi field** dari ekspresi, misalnya Nama = `{{ nama }}`.
+
+### Ubah Record
+
+Mengubah record berdasarkan **Id record** (bawaan `{{ id }}`) dan **Isi field**.
+
+### Ubah Angka
+
+Menambah atau mengurangi field Angka dengan aman meski ada perubahan bersamaan.
+
+- **Angka yang diubah**
+- **Tambah sebesar**: angka negatif mengurangi, misalnya `-3`.
+- **Tolak bila hasilnya di bawah nol** (bawaan menyala): mencegah saldo minus, misalnya jatah cuti.
+
+### Arsipkan Record
+
+Mengarsipkan record berdasarkan **Id record**.
+
+### Cek identitas
+
+Mencocokkan **Kunci Orang** seperti saat input biasa ([Cek identitas](/docs/guide/people/person-key-and-identity-check)). Tiga output: **Tidak ada**, **Terlihat**, dan **Terpakai**.
+
+Untuk Tidak ada dan Terlihat, pilih **Langsung** atau **Menunggu cek identitas**. Terpakai selalu menunggu.
+
+## Logika
+
+### IF
+
+Membagi item ke output **Benar** atau **Salah** menurut **Syarat** (nilai yang dicek, jenis pembanding, dibandingkan dengan).
+
+Pembanding:
+
+- sama dengan, tidak sama dengan
+- mengandung, tidak mengandung
+- diawali, diakhiri
+- lebih dari, kurang dari
+- kosong, tidak kosong
+- benar, salah
+
+**Gabungkan syarat**: **Semua syarat cocok** atau **Salah satu cocok**.
+
+### Switch
+
+Seperti IF dengan banyak jalur. Setiap **Aturan** menjadi satu output. Item yang tidak cocok bisa **Dihapus** atau dikirim **Ke jalur tambahan** (**Lainnya**).
+
+### Merge
+
+Menggabungkan dua input: **Tambahkan semua item**, **Gabungkan menurut urutan**, atau **Gabungkan menurut field**.
+
+### Filter, Sort, Limit, Hapus duplikat
+
+Menyaring item, mengurutkan (Naik/Turun), mengambil sejumlah item dari awal atau akhir, dan membuang item kembar.
+
+### Edit Fields
+
+Menambah atau mengubah isian item. **Pertahankan field lain** menjaga isian yang tidak disebut.
+
+### Aggregate
+
+Meringkas item: **Kelompokkan menurut**, lalu **Perhitungan** Hitung, Jumlahkan, Rata-rata, Terkecil, Terbesar, Gabung teks, atau Kumpulkan jadi daftar.
+
+## Kontrol
+
+### Wait
+
+Menunggu sebelum lanjut: detik, menit, jam, atau hari, maksimal 30 hari.
+
+### Catatan
+
+Catatan tempel di kanvas. Tidak dijalankan.
+
+## Manusia
+
+### Minta persetujuan
+
+Membuat Tugas persetujuan dan **menunggu** jawabannya.
+
+| Isian | Pilihan |
+|---|---|
+| **Ditanyakan kepada** | Pemilik workflow, Semua pemegang sebuah peran, atau Satu akun |
+| **Judul permintaan**, **Pesan** | Boleh memakai ekspresi |
+| **Tenggat** | Dalam hari, maksimal 30 |
+| **Bila tidak dijawab** | **Ingatkan dan eskalasi** (bawaan), **Tolak otomatis setelah beberapa hari**, atau **Tidak melakukan apa-apa** |
+| **Boleh minta perbaikan** | Menambah jalur ketiga |
+
+Output: **Disetujui**, **Ditolak**, dan **Perlu perbaikan**. Item membawa `approval` berisi keputusan, siapa, catatan, dan waktunya. Orang yang memicu permintaan tidak bisa menyetujui permintaannya sendiri.
+
+### Buat tugas
+
+Membuat [Tugas](/docs/guide/tasks) tanpa menunggu. Isian:
+
+- **Jenis**
+- **Judul tugas**
+- **Uraian**
+- **Diberikan ke**: antrean bawaan Jenis, antrean sebuah peran, satu akun, atau pemilik workflow
+- **Tenggat**
+- **Prioritas**
+- **Pemohon**
+- **Tautkan ke record**
+
+### Ubah tugas
+
+Mengubah status, penerima, tenggat, atau prioritas tugas, dan menambah **Komentar**.
+
+## Keluar
+
+### HTTP Request
+
+Memanggil layanan luar. Isian:
+
+- **Metode**
+- **Alamat (URL)**
+- **Kredensial**
+- **Parameter alamat**
+- **Header**
+- **Isi (body)** untuk POST
+
+Batas waktu bawaan 30 detik (maksimal 120). Jawaban bukan 2xx dianggap gagal. Alamat jaringan privat ditolak.
+
+### Kirim email
+
+Mengirim email lewat akun SMTP atau Resend dari [Integrations](/docs/guide/more/integrations): **Kepada**, **Judul**, **Isi**, dan **Lampiran** (total maksimal 10 MB).
+
+### Notifikasi
+
+Mengirim kabar ke lonceng **Pemilik workflow** atau **Semua pemegang sebuah peran**. Tidak menunggu jawaban.
+
+<Callout>
+  **Loop** dan **Sub-workflow** tampil di daftar node dengan label *Segera hadir* dan belum bisa dipakai.
+</Callout>

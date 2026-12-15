@@ -1,0 +1,21 @@
+---
+title: Tanggal dan DateTime
+description: Isian tanggal saja, atau tanggal dengan jam.
+---
+
+| Tipe | Isi | Contoh |
+|---|---|---|
+| **Tanggal** | Tanggal saja | Tanggal lahir, tenggat |
+| **DateTime** | Tanggal dan jam | Waktu kejadian, jam masuk |
+
+Keduanya bisa dibuat **Tidak boleh sama**.
+
+## Zona waktu
+
+DateTime ditampilkan dan diisi menurut **Zona waktu** instance (bawaan Asia/Jakarta) di **Pengaturan › Umum**. Mengubah zona waktu menggeser tampilan semua DateTime; data yang tersimpan tidak berubah.
+
+## Dipakai di tempat lain
+
+- **Rumus**: `YEAR`, `MONTH`, `DAY`, `TODAY`, dan `DATEDIF` untuk menghitung umur atau masa kerja ([Rumus](/docs/guide/fields/formula)).
+- **Workflow**: pemicu [Tanggal di field](/docs/guide/workflows/triggers#tanggal-di-field) menjalankan workflow sekian hari sebelum tanggal tertentu, misalnya pengingat kontrak H-7.
+- **Dasbor**: kelompokkan per Hari, Minggu, Bulan, Kuartal, Tahun, atau Tahun buku.

@@ -1,0 +1,32 @@
+---
+title: Server requirements
+description: What to prepare before installing Mustaka.
+---
+
+Mustaka is installed as **one instance per institution**. One instance can hold many organizations (for example one foundation with several schools).
+
+| Requirement | Minimum |
+|---|---|
+| Operating system | Linux, Ubuntu LTS recommended |
+| Memory | 2 GB RAM; add swap if the first build feels tight |
+| Software | Docker and Docker Compose, plus Git |
+| Network | Ports 80 and 443 open |
+| Domain (optional) | An A record pointing to the server's IP, for automatic HTTPS |
+
+You don't need to install Bun, Node.js, or PostgreSQL on the server: everything runs inside containers. Images are built on the server from the code, so the first build takes a few minutes.
+
+## What runs
+
+| Service | Job |
+|---|---|
+| `caddy` | Web server: serves the app, forwards `/api`, and handles HTTPS certificates. The only one that opens ports to the outside |
+| `api` | The Mustaka API |
+| `worker` | Background jobs: workflows, task reminders, daily backups |
+| `db` | PostgreSQL, only open on `127.0.0.1` |
+| `init`, `prepare` | Run once on every `up`: create secrets and database roles, and run migrations |
+
+## Several clients on one server
+
+One idle client uses about 220 MB (API 70, worker 70, database 45 to 65, web server 15), and the shared front door about 20 MB. These are figures without users. With 150 people using the app at once (a load test on a laptop, demo data), the API is about 145 MB, the database 120 MB and the web server 80 MB, and an answer takes 8 milliseconds on average (95% under 20 milliseconds). The database works hardest: about 85% of one CPU core for 150 people. Real data is bigger than the demo data, so take this as a lower bound of the load, not a guarantee. A working rule for now: a 2 vCPU, 2 GB VPS is enough for one client with about 100 active people, or two small clients; 4 GB is roomier for three. Building an image takes memory for a moment, so build clients one at a time. How: [Several clients on one server](/docs/getting-started/self-host/multiple-clients).
+
+Continue to [Installing](/docs/getting-started/self-host/install).

@@ -1,0 +1,68 @@
+---
+title: Widget
+description: Jenis widget dan cara mengatur data, perhitungan, dan tampilannya.
+---
+
+Setiap **widget** membaca satu entity. Widget diatur lewat formulir, bukan rumus atau SQL.
+
+## Jenis widget
+
+| Jenis | Menampilkan |
+|---|---|
+| **Angka** | Satu angka, misalnya jumlah siswa aktif |
+| **Grafik** | Batang, Mendatar, Garis, Area, atau Donat |
+| **Tabel** | Daftar ringkas hasil kelompok |
+| **Tabel silang** | Dua kelompok bersilangan, misalnya kelas × status |
+| **Persentase** | Bagian dari keseluruhan, dengan target |
+| **Daftar** | Record terbaru atau teratas |
+| **Aktivitas** | Perubahan terakhir |
+| **Teks** | Catatan atau judul bagian |
+
+## Mengatur data
+
+<Steps>
+<Step>
+### Pilih sumber data
+
+**Sumber data**: pilih entity.
+</Step>
+<Step>
+### Tambah syarat penyaring
+
+**Hanya record yang…**: syarat penyaring, misalnya Status adalah Aktif.
+</Step>
+<Step>
+### Pilih cara menghitung
+
+**Hitung**: Jumlah record, Persentase, Jumlah unik, Total, Rata-rata, Terkecil, atau Terbesar (dua yang terakhir untuk field Angka).
+</Step>
+<Step>
+### Kelompokkan data
+
+**Kelompokkan menurut** sebuah field, termasuk field di entity lain lewat relasi (maksimal 2 lompatan). Untuk tanggal, pilih **Per** Hari, Minggu, Bulan, Kuartal, Tahun, Kuartal tahun buku, atau Tahun buku.
+</Step>
+<Step>
+### Atur opsi tambahan
+
+Opsional: **Rincian**, **Urutan**, **Batas** (sekian teratas).
+</Step>
+</Steps>
+
+## Mengatur tampilan
+
+**Ditumpuk**, **Tampilkan angka di grafik**, **Tampilkan legenda**, **Target**, **Bandingkan dengan 30 hari sebelumnya**, dan **Lebar** (1/3, 1/2, atau Penuh).
+
+## Menelusuri angka
+
+Klik sebuah nilai di widget:
+
+- **Filter dasbor ke nilai ini**: semua widget dari entity yang sama ikut tersaring.
+- **Lihat datanya**: daftar record di balik angka itu, dengan **Unduh CSV** dan **Buka di tabel**.
+
+## Batas
+
+24 widget per dasbor, 500 kelompok per widget, dan 10 detik waktu hitung per widget.
+
+<Callout>
+  **Tahun buku** dimulai dari bulan yang diatur di **Pengaturan › Umum › Awal tahun buku**. Preset Sekolah mengaturnya ke Juli.
+</Callout>

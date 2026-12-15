@@ -1,0 +1,48 @@
+---
+title: Integrations
+description: Store email and HTTP credentials for workflows and forms to use.
+---
+
+**Integrations** stores **credentials**: passwords or tokens for signing in to outside services. Credentials are used by the Kirim email (Send email), HTTP Request, and Webhook nodes, by Email terverifikasi (verified email) forms, and by the system email. Opening it requires the **Buat workflow** (Create workflow) or **Mode Developer** (Developer Mode) capability.
+
+## Account types
+
+| Category | Type | Fields |
+|---|---|---|
+| Email | **SMTP** | Server, Port, Pakai TLS, Nama akun, Kata sandi, Alamat pengirim (Server, Port, Use TLS, Account name, Password, Sender address) |
+| Email | **Resend** | Kunci API (API key) |
+| HTTP | **Bearer token** | Token |
+| HTTP | **Custom header** | Nama header, Nilai (Header name, Value) |
+| HTTP | **Basic auth** | Nama, Kata sandi (Name, Password) |
+
+## Adding an account
+
+<Steps>
+<Step>
+### Add an account
+
+Click **Tambah akun** (Add account) and choose its type.
+</Step>
+<Step>
+### Fill in the connection details
+
+Fill in the connection details.
+</Step>
+<Step>
+### Test the connection
+
+Click **Uji koneksi** (Test connection). The status becomes **Terhubung** (Connected), **Gagal uji** (Test failed), or **Belum diuji** (Not tested).
+</Step>
+</Steps>
+
+## Managing
+
+**Bagikan…** (Share…) with other accounts or Roles so their workflows can use it, **Gandakan** (Duplicate; secrets are not copied), turn it on or off, **Dipakai di** (Used in) to see the workflows that use it, and **Hapus** (Delete).
+
+<Callout type="info">
+  Secrets are encrypted and never shown again after saving. If the server moves to a new machine, passwords and tokens must be entered again.
+</Callout>
+
+## System email [#email-sistem]
+
+One email account is chosen as the **Email sistem** (System email) in **Pengaturan › Email sistem** (Settings › System email) for invitations, forgotten passwords, and email notifications. Without a system email, links must be sent manually and self-registration is closed.

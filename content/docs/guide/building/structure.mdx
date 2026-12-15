@@ -1,0 +1,58 @@
+---
+title: Halaman Struktur
+description: Melihat dan mengubah semua entity, field, dan relasi di satu tempat.
+---
+
+**Struktur** menampilkan field setiap entity dan hubungan antar-entity. Buka lewat tautan **Struktur** di navigasi (Mode Developer harus menyala). Tanpa Mode Developer, halaman ini hanya bisa dilihat.
+
+![Kanvas Struktur dengan entity dan relasinya](/images/guide/structure-canvas.png)
+
+## Empat tampilan
+
+| Tampilan | Gunanya |
+|---|---|
+| **Kanvas** | Diagram entity dan relasinya. Klik entity untuk mengelola field-nya; klik dua kali untuk membuka record-nya. |
+| **Tabel** | Semua field semua entity dalam satu tabel, lengkap dengan aturan dan persentase **Terisi** |
+| **Tampilan teknis** | Nama tabel dan tipe SQL |
+| **Dokumentasi** | Kamus data dan diagram yang bisa diunduh |
+
+## Di kanvas
+
+- **Membuat relasi**: tarik dari tanda ⊕ di kanan judul entity ke entity lain. Lihat [Relasi](/docs/guide/fields/relation).
+- **Melihat jalur**: Shift+klik entity lain untuk melihat jalur relasi di antara keduanya.
+- **Fokus**: tampilkan hanya entity di sekitar satu entity, dengan jangkauan beberapa lompatan.
+- **Cari entity atau field…** di kotak pencarian.
+- **Rapikan** menata ulang letak kotak.
+
+## Di tampilan Tabel
+
+Saring field dengan **Semua**, **Wajib**, **Unik**, **Rumus**, **Relasi**, atau **Bermasalah**.
+
+- **Terisi**: berapa persen record sudah mengisi field itu.
+- **Dipakai**: rumus, tampilan, atau workflow yang memakainya.
+
+Tampilan ini berguna untuk menemukan field yang tidak pernah diisi sebelum mengarsipkannya.
+
+## Mengelola field
+
+Pilih entity, lalu gunakan:
+
+- **Tambah field**
+- **Ubah field**
+- **Sisipkan di bawah**
+- **Duplikat**
+- **Jadikan field judul**
+- **Naikkan**/**Turunkan**
+- **Arsipkan field**
+
+Setiap field bertanda **Baru di Draf**, **Berubah di Draf**, **Sudah terbit**, atau **Diarsipkan**.
+
+Panel kanan menunjukkan field atau entity yang **Mengacu ke** dan **Dipakai oleh** pilihan Anda.
+
+## Dokumentasi struktur
+
+Tampilan **Dokumentasi** dibuat dari struktur yang sedang berlaku (tanpa Draf). Unduh kamus data sebagai Markdown atau CSV, diagram relasi sebagai SVG atau PNG, atau SQL struktur.
+
+## Lihat sebagai organisasi
+
+Entity bisa berlaku hanya di organisasi tertentu (**Cakupan**). **Lihat sebagai organisasi** menampilkan struktur seperti yang dilihat satu organisasi.
