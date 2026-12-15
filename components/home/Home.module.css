@@ -1,6 +1,7 @@
 /* ---------- showcase and explanation */
 .about {
   padding-top: clamp(48px, 7vw, 88px);
+  overflow-x: clip; /* the laptop base is wider than the screen on narrow viewports */
 }
 
 .laptopWrap {
