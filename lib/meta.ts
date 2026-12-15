@@ -30,6 +30,10 @@ export const integrationsMeta = (lang: Lang) => meta(lang, 'integrations',
     'Send email, receive data from other apps, and connect Mustaka to the tools you already use.'));
 
 export const privacyMeta = (lang: Lang) => meta(lang, 'privacy',
+  L(lang, 'Privasi dan keamanan Mustaka', 'Mustaka privacy and security'),
+  L(lang, 'Di Mustaka Cloud, di server sendiri, atau untuk banyak unit: data tetap milik Anda, dan Anda yang menentukan siapa melihat apa.', 'On Mustaka Cloud, on your own server, or across many units: your data stays yours, and you decide who sees what.'));
+
+export const privacyPolicyMeta = (lang: Lang) => meta(lang, 'privacy-policy',
   L(lang, 'Kebijakan Privasi Mustaka', 'Mustaka Privacy Policy'),
   L(lang, 'Bagaimana Mustaka mengumpulkan, memakai, menyimpan, dan melindungi data Anda.', 'How Mustaka collects, uses, stores, and protects your data.'));
 
