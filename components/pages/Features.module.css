@@ -127,7 +127,7 @@
   padding: clamp(28px, 5vw, 56px);
   border: 1px solid var(--line);
   border-radius: 28px;
-  background: var(--dots), var(--surface);
+  background: var(--dots), var(--glow), var(--surface);
 }
 
 .visual > * {

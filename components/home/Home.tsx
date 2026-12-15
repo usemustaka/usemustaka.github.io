@@ -85,26 +85,26 @@ function Explain({ lang }: { lang: Lang }) {
   );
 }
 
-type Cell = { area: string; visual: ReactNode; t: string; d: string; accent?: boolean };
+type Cell = { area: string; tone: Tone; visual: ReactNode; t: string; d: string; accent?: boolean };
 
 function Bento({ lang }: { lang: Lang }) {
   // DOM order is the reading order (order-first); the grid areas only place the cards on wide screens
   const cells: Cell[] = [
-    { area: 'data', visual: <TableMock lang={lang} />, t: L(lang, 'Tabel yang terasa seperti spreadsheet', 'Tables that feel like a spreadsheet'), d: L(lang, 'Tempel dari Excel, ubah langsung di sel, tersimpan otomatis.', 'Paste from Excel, edit right in the cell, saved as you go.') },
-    { area: 'flow', visual: <FlowMock lang={lang} />, t: L(lang, 'Persetujuan yang berjalan sendiri', 'Approvals that run themselves'), d: L(lang, 'Atur siapa menyetujui dan apa yang terjadi sesudahnya.', 'Set who approves and what happens next.') },
-    { area: 'chart', visual: <ChartMock lang={lang} />, t: L(lang, 'Angka yang selalu terbaru', 'Numbers that stay current'), d: L(lang, 'Grafik dan ringkasan tanpa rumus rumit.', 'Charts and summaries without complex formulas.') },
-    { area: 'ai', visual: <AssistantMock lang={lang} />, accent: true, t: L(lang, 'Asisten AI yang menunggu persetujuan Anda', 'An AI assistant that waits for your OK'), d: L(lang, 'Minta dibuatkan formulir atau alur. Tidak ada yang berubah sebelum Anda setuju.', 'Ask for a form or a flow. Nothing changes until you agree.') },
-    { area: 'inbox', visual: <InboxMock lang={lang} />, t: L(lang, 'Satu kotak masuk untuk semua permintaan', 'One inbox for every request'), d: L(lang, 'Lengkap dengan tenggat, komentar, dan riwayat.', 'With due dates, comments, and history.') },
-    { area: 'form', visual: <FormMock lang={lang} />, t: L(lang, 'Formulir dengan tautan dan QR', 'Forms with a link and a QR code'), d: L(lang, 'Jawaban langsung masuk ke tabel Anda.', 'Answers land straight in your table.') },
-    { area: 'access', visual: <AccessMock lang={lang} />, t: L(lang, 'Setiap orang melihat bagiannya saja', 'Everyone sees only their part'), d: L(lang, 'Atur akses sampai ke kolom tertentu.', 'Set access down to a single column.') },
-    { area: 'log', visual: <LogMock lang={lang} />, t: L(lang, 'Semua perubahan tercatat', 'Every change on record'), d: L(lang, 'Siapa mengubah apa dan kapan, bisa dicari kapan saja.', 'Who changed what and when, searchable any time.') },
+    { area: 'data', tone: 'blue', visual: <TableMock lang={lang} />, t: L(lang, 'Tabel yang terasa seperti spreadsheet', 'Tables that feel like a spreadsheet'), d: L(lang, 'Tempel dari Excel, ubah langsung di sel, tersimpan otomatis.', 'Paste from Excel, edit right in the cell, saved as you go.') },
+    { area: 'flow', tone: 'violet', visual: <FlowMock lang={lang} />, t: L(lang, 'Persetujuan yang berjalan sendiri', 'Approvals that run themselves'), d: L(lang, 'Atur siapa menyetujui dan apa yang terjadi sesudahnya.', 'Set who approves and what happens next.') },
+    { area: 'chart', tone: 'pink', visual: <ChartMock lang={lang} />, t: L(lang, 'Angka yang selalu terbaru', 'Numbers that stay current'), d: L(lang, 'Grafik dan ringkasan tanpa rumus rumit.', 'Charts and summaries without complex formulas.') },
+    { area: 'ai', tone: 'indigo', visual: <AssistantMock lang={lang} />, accent: true, t: L(lang, 'Asisten AI yang menunggu persetujuan Anda', 'An AI assistant that waits for your OK'), d: L(lang, 'Minta dibuatkan formulir atau alur. Tidak ada yang berubah sebelum Anda setuju.', 'Ask for a form or a flow. Nothing changes until you agree.') },
+    { area: 'inbox', tone: 'green', visual: <InboxMock lang={lang} />, t: L(lang, 'Satu kotak masuk untuk semua permintaan', 'One inbox for every request'), d: L(lang, 'Lengkap dengan tenggat, komentar, dan riwayat.', 'With due dates, comments, and history.') },
+    { area: 'form', tone: 'amber', visual: <FormMock lang={lang} />, t: L(lang, 'Formulir dengan tautan dan QR', 'Forms with a link and a QR code'), d: L(lang, 'Jawaban langsung masuk ke tabel Anda.', 'Answers land straight in your table.') },
+    { area: 'access', tone: 'teal', visual: <AccessMock lang={lang} />, t: L(lang, 'Setiap orang melihat bagiannya saja', 'Everyone sees only their part'), d: L(lang, 'Atur akses sampai ke kolom tertentu.', 'Set access down to a single column.') },
+    { area: 'log', tone: 'slate', visual: <LogMock lang={lang} />, t: L(lang, 'Semua perubahan tercatat', 'Every change on record'), d: L(lang, 'Siapa mengubah apa dan kapan, bisa dicari kapan saja.', 'Who changed what and when, searchable any time.') },
   ];
   return (
     <section className={`section section--soft ${s.bentoSection}`} aria-label={L(lang, 'Kemampuan Mustaka', 'What Mustaka can do')}>
       <div className={`container ${s.bento}`} data-stagger>
         {cells.map((c) => (
           <figure key={c.area} className={s.cell} style={{ gridArea: c.area } as CSSProperties}>
-            <div className={s.visual} data-accent={c.accent || undefined} data-tone={c.accent ? 'indigo' : undefined}>{c.visual}</div>
+            <div className={s.visual} data-accent={c.accent || undefined} data-tone={c.tone}>{c.visual}</div>
             <figcaption>
               <h3>{c.t}</h3>
               <p className="muted">{c.d}</p>
