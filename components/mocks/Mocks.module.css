@@ -9,7 +9,7 @@
   font-size: 0.8em;
   font-weight: 600;
   color: #1d2433;
-  background: #c9d7ff;
+  background: #e6dfcf;
 }
 
 .avatar[data-tone='2'] { background: #ffd8b5; }
@@ -579,6 +579,7 @@
 }
 
 .task {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -595,6 +596,8 @@
 }
 
 .task span {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -628,7 +631,8 @@
 .phone {
   display: grid;
   gap: 8px;
-  width: 170px;
+  flex: 0 1 180px;
+  min-width: 0;
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -669,8 +673,9 @@
 .qr {
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
+  flex: none;
+  width: 64px;
+  height: 64px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
