@@ -1,62 +1,11 @@
-/* ---------- hero */
-.hero {
-  position: relative;
-  padding-top: clamp(56px, 9vw, 112px);
-  overflow: hidden;
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 900px;
-  background: radial-gradient(60% 50% at 50% 0%, var(--brand-soft), transparent 70%);
-  pointer-events: none;
-}
-
-.heroText {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 22px;
-  max-width: 980px;
-  text-align: center;
-}
-
-.heroText .lead {
-  max-width: 680px;
-}
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.pill svg {
-  color: var(--brand);
-}
-
-.heroCtas {
-  justify-content: center;
-  margin-top: 6px;
-}
-
-.heroNote {
-  color: var(--muted);
-  font-size: 0.875rem;
+/* ---------- showcase and explanation */
+.about {
+  padding-top: clamp(48px, 7vw, 88px);
 }
 
 .laptopWrap {
   position: relative;
-  margin-top: clamp(48px, 7vw, 80px);
+  margin-bottom: clamp(64px, 9vw, 112px);
 }
 
 .laptop {
@@ -107,7 +56,6 @@
   background: rgb(0 0 0 / 0.14);
 }
 
-/* ---------- explanation */
 .explain {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
