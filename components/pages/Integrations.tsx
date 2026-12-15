@@ -3,6 +3,7 @@ import { L, type Lang } from '@/lib/i18n';
 import { CONNECTED, LINKS, type Tone } from '@/lib/site';
 import s from './Integrations.module.css';
 
+/** The integrations section of the Features page: built-in services, services reached through HTTP or Webhook, and how to connect. */
 export function Integrations({ lang }: { lang: Lang }) {
   const builtIn: { icon: IconName; tone?: Tone; name: string; d: string }[] = [
     { icon: 'solar:letter-bold-duotone', tone: 'blue', name: L(lang, 'Email (SMTP)', 'Email (SMTP)'), d: L(lang, 'Kirim email dari server email Anda sendiri, misalnya untuk kabar persetujuan.', 'Send email from your own mail server, for example to share approval news.') },
@@ -17,82 +18,67 @@ export function Integrations({ lang }: { lang: Lang }) {
   ];
 
   return (
-    <>
-      <section className={s.hero}>
-        <div className="container">
-          <div className="head head--center">
-            <span className="eyebrow">{L(lang, 'Integrasi', 'Integrations')}</span>
-            <h1 className="h-page">{L(lang, 'Terhubung dengan layanan yang sudah Anda pakai.', 'Connect to the tools you already use.')}</h1>
-            <p className="lead">{L(lang, 'Kirim email, terima data dari aplikasi lain, dan teruskan kabar ke tempat tim Anda bekerja.', 'Send email, take in data from other apps, and pass updates to wherever your team works.')}</p>
-          </div>
-          <div className={s.cloud} aria-hidden="true" data-stagger>
-            {CONNECTED.slice(0, 12).map((c) => (
-              <span key={c.name} className={s.tile}><Icon name={c.icon} size={30} /></span>
-            ))}
-          </div>
+    <section className="section section--soft" id="integrations">
+      <div className="container">
+        <div className="head head--center">
+          <span className="eyebrow" data-tone="blue"><Icon name="solar:plug-circle-bold-duotone" size={18} /> {L(lang, 'Integrasi', 'Integrations')}</span>
+          <h2 className="h-section">{L(lang, 'Terhubung dengan layanan yang sudah Anda pakai.', 'Connect to the tools you already use.')}</h2>
+          <p className="lead">{L(lang, 'Kirim email, terima data dari aplikasi lain, dan teruskan kabar ke tempat tim Anda bekerja.', 'Send email, take in data from other apps, and pass updates to wherever your team works.')}</p>
         </div>
-      </section>
-
-      <section className="section section--soft">
-        <div className="container">
-          <div className="head">
-            <span className="eyebrow">{L(lang, 'Bawaan', 'Built in')}</span>
-            <h2 className="h-section">{L(lang, 'Siap dipakai tanpa pemasangan.', 'Ready to use, nothing to install.')}</h2>
-          </div>
-          <div className={s.builtIn} data-stagger>
-            {builtIn.map((b) => (
-              <article key={b.name} className={s.card} data-tone={b.tone}>
-                <span className={s.logo}><Icon name={b.icon} size={28} /></span>
-                <h3>{b.name}</h3>
-                <p className="muted">{b.d}</p>
-              </article>
-            ))}
-          </div>
+        <div className={s.cloud} aria-hidden="true" data-stagger>
+          {CONNECTED.slice(0, 12).map((c) => (
+            <span key={c.name} className={s.tile}><Icon name={c.icon} size={30} /></span>
+          ))}
         </div>
-      </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="head">
-            <span className="eyebrow">{L(lang, 'Terhubung lewat HTTP atau Webhook', 'Connects through HTTP or Webhook')}</span>
-            <h2 className="h-section">{L(lang, 'Dan layanan lain yang punya akses data.', 'And other services that can share data.')}</h2>
-            <p className="lead">{L(lang, 'Layanan berikut bisa dihubungkan lewat langkah HTTP Request atau Webhook di alur kerja. Ini bukan integrasi bawaan.', 'These services can be connected with an HTTP Request or Webhook step in a flow. They are not built-in integrations.')}</p>
-          </div>
-          <ul className={s.grid} data-stagger>
-            {CONNECTED.map((c) => (
-              <li key={c.name}>
-                <span className={s.tile}><Icon name={c.icon} size={26} /></span>
-                {c.name}
-              </li>
-            ))}
-          </ul>
-          <p className={s.legal}>{L(lang, 'Nama dan logo adalah merek dagang pemiliknya masing-masing. Mustaka tidak berafiliasi dengan mereka.', 'Names and logos are trademarks of their owners. Mustaka is not affiliated with them.')}</p>
+        <div className={s.sub}>
+          <span className="eyebrow">{L(lang, 'Bawaan', 'Built in')}</span>
+          <h3>{L(lang, 'Siap dipakai tanpa pemasangan.', 'Ready to use, nothing to install.')}</h3>
         </div>
-      </section>
-
-      <section className="section section--soft">
-        <div className="container">
-          <div className="head">
-            <span className="eyebrow">{L(lang, 'Cara menghubungkan', 'How to connect')}</span>
-            <h2 className="h-section">{L(lang, 'Tiga langkah, tanpa menulis kode.', 'Three steps, no code to write.')}</h2>
-          </div>
-          <ol className={s.steps} data-stagger>
-            {steps.map((x, i) => (
-              <li key={x.t} data-tone={x.tone}>
-                <span className={s.stepNo}>{i + 1}</span>
-                <Icon name={x.icon} size={28} className={s.stepIcon} />
-                <h3>{x.t}</h3>
-                <p className="muted">{x.d}</p>
-              </li>
-            ))}
-          </ol>
-          <div className={s.foot}>
-            <p className="muted"><Icon name="solar:shield-check-bold-duotone" size={18} /> {L(lang, 'Mustaka otomatis menolak koneksi ke jaringan internal Anda, jadi alur kerja tidak bisa dipakai untuk mengintip sistem lain.', 'Mustaka automatically blocks connections to your internal network, so a flow cannot be used to peek into other systems.')}</p>
-            <a className="link" href={LINKS.docs}>{L(lang, 'Panduan lengkap di Docs', 'Full guide in the docs')} <Icon name="solar:arrow-right-up-linear" size={16} /></a>
-          </div>
+        <div className={s.builtIn} data-stagger>
+          {builtIn.map((b) => (
+            <article key={b.name} className={s.card} data-tone={b.tone}>
+              <span className={s.logo}><Icon name={b.icon} size={28} /></span>
+              <h4>{b.name}</h4>
+              <p className="muted">{b.d}</p>
+            </article>
+          ))}
         </div>
-      </section>
 
-    </>
+        <div className={s.sub}>
+          <span className="eyebrow">{L(lang, 'Terhubung lewat HTTP atau Webhook', 'Connects through HTTP or Webhook')}</span>
+          <h3>{L(lang, 'Dan layanan lain yang punya akses data.', 'And other services that can share data.')}</h3>
+          <p className="muted">{L(lang, 'Layanan berikut bisa dihubungkan lewat langkah HTTP Request atau Webhook di alur kerja. Ini bukan integrasi bawaan.', 'These services can be connected with an HTTP Request or Webhook step in a flow. They are not built-in integrations.')}</p>
+        </div>
+        <ul className={s.grid} data-stagger>
+          {CONNECTED.map((c) => (
+            <li key={c.name}>
+              <span className={s.tile}><Icon name={c.icon} size={26} /></span>
+              {c.name}
+            </li>
+          ))}
+        </ul>
+        <p className={s.legal}>{L(lang, 'Nama dan logo adalah merek dagang pemiliknya masing-masing. Mustaka tidak berafiliasi dengan mereka.', 'Names and logos are trademarks of their owners. Mustaka is not affiliated with them.')}</p>
+
+        <div className={s.sub}>
+          <span className="eyebrow">{L(lang, 'Cara menghubungkan', 'How to connect')}</span>
+          <h3>{L(lang, 'Tiga langkah, tanpa menulis kode.', 'Three steps, no code to write.')}</h3>
+        </div>
+        <ol className={s.steps} data-stagger>
+          {steps.map((x, i) => (
+            <li key={x.t} data-tone={x.tone}>
+              <span className={s.stepNo}>{i + 1}</span>
+              <Icon name={x.icon} size={28} className={s.stepIcon} />
+              <h4>{x.t}</h4>
+              <p className="muted">{x.d}</p>
+            </li>
+          ))}
+        </ol>
+        <div className={s.foot}>
+          <p className="muted"><Icon name="solar:shield-check-bold-duotone" size={18} /> {L(lang, 'Mustaka otomatis menolak koneksi ke jaringan internal Anda, jadi alur kerja tidak bisa dipakai untuk mengintip sistem lain.', 'Mustaka automatically blocks connections to your internal network, so a flow cannot be used to peek into other systems.')}</p>
+          <a className="link" href={LINKS.docs}>{L(lang, 'Panduan lengkap di Docs', 'Full guide in the docs')} <Icon name="solar:arrow-right-up-linear" size={16} /></a>
+        </div>
+      </div>
+    </section>
   );
 }

@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import { Icon } from '@/components/Icon';
 import { AccessMock, AssistantMock, ChartMock, FlowMock, FormMock, InboxMock, LogMock, PeopleMock, TableMock } from '@/components/mocks/Mocks';
-import { catalogue } from '@/lib/catalogue';
 import { L, type Lang } from '@/lib/i18n';
 import { LINKS, MODULES } from '@/lib/site';
 import s from './Features.module.css';
 import { Hub } from './Hub';
+import { Integrations } from './Integrations';
 
 type Preset = 'hr' | 'school';
 type Detail = { benefit: string; steps: string[]; mock: ReactNode; presets: Preset[] };
@@ -108,7 +108,6 @@ function details(lang: Lang): Record<string, Detail> {
 export function Features({ lang }: { lang: Lang }) {
   const d = details(lang);
   const presetName = { hr: L(lang, 'Preset Kepegawaian', 'HR preset'), school: L(lang, 'Preset Sekolah', 'School preset') };
-  const groups = catalogue();
 
   return (
     <>
@@ -123,6 +122,7 @@ export function Features({ lang }: { lang: Lang }) {
             {MODULES.map((m) => (
               <a key={m.slug} href={`#${m.slug}`} data-tone={m.tone}><Icon name={m.icon} size={18} />{L(lang, m.name.id, m.name.en)}</a>
             ))}
+            <a href="#integrations" data-tone="blue"><Icon name="solar:plug-circle-bold-duotone" size={18} />{L(lang, 'Integrasi', 'Integrations')}</a>
           </nav>
         </div>
       </section>
@@ -153,6 +153,8 @@ export function Features({ lang }: { lang: Lang }) {
         );
       })}
 
+      <Integrations lang={lang} />
+
       <section className="section" id="presets">
         <div className="container">
           <div className="head">
@@ -177,36 +179,6 @@ export function Features({ lang }: { lang: Lang }) {
               <h3>{L(lang, 'Susun sendiri', 'Build your own')}</h3>
               <p className="muted">{L(lang, 'Mulai dari kosong untuk kebutuhan apa pun: penjualan, stok, layanan pelanggan, kegiatan, dan lainnya.', 'Start from scratch for anything: sales, stock, customer service, events, and more.')}</p>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--soft" id="catalogue">
-        <div className="container">
-          <div className="head">
-            <span className="eyebrow">{L(lang, 'Katalog', 'Catalogue')}</span>
-            <h2 className="h-section">{L(lang, 'Katalog fitur lengkap.', 'The full feature catalogue.')}</h2>
-            <p className="lead">{L(lang, 'Sebagian fitur masih dalam rencana dan ditandai demikian.', 'Some items are on the roadmap; they are marked as such.')}</p>
-          </div>
-          <div className={s.catalogue} data-stagger>
-            {groups.map((g) => (
-              <details key={g.gid} className={s.group} data-tone={g.tone}>
-                <summary>
-                  <Icon name={g.icon} size={22} className={s.groupIcon} />
-                  <span>{L(lang, g.id, g.en)}</span>
-                  <small>{g.rows.length}</small>
-                  <Icon name="solar:alt-arrow-down-linear" size={18} className={s.groupChev} />
-                </summary>
-                <ul>
-                  {g.rows.map((r) => (
-                    <li key={r.id}>
-                      <span>{L(lang, r.id, r.en)}</span>
-                      {r.status === 'Menyusul' && <em>{L(lang, 'Menyusul', 'Planned')}</em>}
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ))}
           </div>
         </div>
       </section>

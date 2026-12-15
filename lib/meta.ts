@@ -20,14 +20,8 @@ export const homeMeta = (lang: Lang) => meta(lang, 'index',
 export const featuresMeta = (lang: Lang) => meta(lang, 'features',
   L(lang, 'Fitur Mustaka: data, workflow, formulir, tugas, dasbor, Asisten AI', 'Mustaka features: data, workflow, forms, tasks, dashboards, AI Assistant'),
   L(lang,
-    'Lihat cara kerja setiap bagian Mustaka, preset siap pakai, dan katalog fitur lengkap.',
-    'See how every part of Mustaka works, the ready-made presets, and the full feature catalogue.'));
-
-export const integrationsMeta = (lang: Lang) => meta(lang, 'integrations',
-  L(lang, 'Integrasi Mustaka: email, webhook, dan layanan yang Anda pakai', 'Mustaka integrations: email, webhooks, and the tools you use'),
-  L(lang,
-    'Kirim email, terima data dari aplikasi lain, dan hubungkan Mustaka dengan layanan yang sudah Anda pakai.',
-    'Send email, receive data from other apps, and connect Mustaka to the tools you already use.'));
+    'Lihat cara kerja setiap bagian Mustaka, integrasi dengan layanan lain, dan preset siap pakai.',
+    'See how every part of Mustaka works, how it connects to other services, and the ready-made presets.'));
 
 export const privacyMeta = (lang: Lang) => meta(lang, 'privacy',
   L(lang, 'Privasi dan keamanan Mustaka', 'Mustaka privacy and security'),
