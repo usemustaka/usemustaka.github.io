@@ -146,7 +146,7 @@ export function Features({ lang }: { lang: Lang }) {
                   <a className="link" href={LINKS.docs}>{L(lang, 'Baca di Docs', 'Read the docs')} <Icon name="solar:arrow-right-up-linear" size={16} /></a>
                 </div>
               </div>
-              <div className={s.visual}>{x.mock}</div>
+              <div className={s.visual} data-tone={m.tone}>{x.mock}</div>
             </div>
           </section>
         );

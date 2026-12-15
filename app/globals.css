@@ -34,6 +34,8 @@
   --section: clamp(72px, 10vw, 128px);
   --header-h: 64px;
   /* the dotted paper of the hero, the footer, and every product visual */
+  /* a soft light from the top-right corner, in the tone of whatever sits on it */
+  --glow: radial-gradient(85% 75% at 100% 0%, color-mix(in srgb, var(--ink) 8%, transparent), transparent 70%);
   --dots: radial-gradient(color-mix(in srgb, var(--ink) 11%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px;
 
   color-scheme: light;
@@ -404,6 +406,9 @@ html.reveal [data-reveal][data-in] {
 [data-tone='slate'] { --tone: #64748b; }
 
 [data-tone] {
+  /* redeclared here: a custom property resolves var() where it is declared, so the glow must be built on the
+     element that carries the tone */
+  --glow: radial-gradient(85% 75% at 100% 0%, color-mix(in srgb, var(--tone) 18%, transparent), transparent 70%);
   --tone-on: #ffffff; /* text on a solid tone */
   --tone-ink: var(--tone);
   --tone-bg: color-mix(in srgb, var(--tone) 13%, var(--surface));
