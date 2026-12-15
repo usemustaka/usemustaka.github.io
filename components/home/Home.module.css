@@ -148,7 +148,7 @@
 
 .visual[data-accent] {
   border-color: transparent;
-  background: var(--brand-soft);
+  background: var(--tone-bg, var(--brand-soft));
 }
 
 .cell figcaption {
@@ -409,5 +409,9 @@
 
 .listIcon,
 .privacyIcon {
+  color: var(--tone-ink, var(--brand));
+}
+
+.check {
   color: var(--tone-ink, var(--brand));
 }

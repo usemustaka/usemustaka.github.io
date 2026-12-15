@@ -141,7 +141,7 @@ export function Features({ lang }: { lang: Lang }) {
                 </ol>
                 <div className={s.meta}>
                   {x.presets.map((p) => (
-                    <a key={p} className={s.chip} href="#presets"><Icon name="solar:widget-add-bold-duotone" size={16} />{presetName[p]}</a>
+                    <a key={p} className={s.chip} href="#presets" data-tone={p === 'hr' ? 'orange' : 'blue'}><Icon name="solar:widget-add-bold-duotone" size={16} />{presetName[p]}</a>
                   ))}
                   <a className="link" href={LINKS.docs}>{L(lang, 'Baca di Docs', 'Read the docs')} <Icon name="solar:arrow-right-up-linear" size={16} /></a>
                 </div>

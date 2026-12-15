@@ -104,7 +104,7 @@ function Bento({ lang }: { lang: Lang }) {
       <div className={`container ${s.bento}`} data-stagger>
         {cells.map((c) => (
           <figure key={c.area} className={s.cell} style={{ gridArea: c.area } as CSSProperties}>
-            <div className={s.visual} data-accent={c.accent || undefined}>{c.visual}</div>
+            <div className={s.visual} data-accent={c.accent || undefined} data-tone={c.accent ? 'indigo' : undefined}>{c.visual}</div>
             <figcaption>
               <h3>{c.t}</h3>
               <p className="muted">{c.d}</p>
@@ -131,7 +131,7 @@ function Assistant({ lang }: { lang: Lang }) {
       <div className={`container ${s.split}`}>
         <div>
           <div className="head">
-            <span className="eyebrow"><Icon name="solar:magic-stick-3-bold-duotone" size={18} /> {L(lang, 'Asisten AI', 'AI Assistant')}</span>
+            <span className="eyebrow" data-tone="indigo"><Icon name="solar:magic-stick-3-bold-duotone" size={18} /> {L(lang, 'Asisten AI', 'AI Assistant')}</span>
             <h2 className="h-section">{L(lang, 'Asisten yang membantu, bukan mengambil alih.', 'An assistant that helps, not one that takes over.')}</h2>
           </div>
           <ul className={s.list}>
@@ -164,7 +164,7 @@ function Privacy({ lang }: { lang: Lang }) {
     <section className={`section ${s.privacy}`} id="privacy">
       <div className="container">
         <div className="head head--center">
-          <span className="eyebrow"><Icon name="solar:shield-keyhole-bold-duotone" size={18} /> {L(lang, 'Privasi', 'Privacy')}</span>
+          <span className="eyebrow" data-tone="teal"><Icon name="solar:shield-keyhole-bold-duotone" size={18} /> {L(lang, 'Privasi', 'Privacy')}</span>
           <h2 className="h-section">{L(lang, 'Data Anda, aturan Anda.', 'Your data, your rules.')}</h2>
           <p className="lead">{L(lang, 'Privasi bukan tambahan. Mustaka dibuat agar data tetap di tangan Anda.', 'Privacy is not an add-on. Mustaka is built so your data stays in your hands.')}</p>
         </div>
@@ -238,9 +238,9 @@ function Pricing({ lang }: { lang: Lang }) {
         </div>
         <div className={s.plans} data-stagger>
           {plans.map((p) => (
-            <article key={p.name} className={s.plan} data-featured={p.featured || undefined}>
+            <article key={p.name} className={s.plan} data-featured={p.featured || undefined} data-tone={p.tone}>
               {p.featured && <span className={s.badge}>{L(lang, 'Paling mudah', 'Easiest start')}</span>}
-              <span className={s.planIcon} data-tone={p.tone}><Icon name={p.icon} size={26} /></span>
+              <span className={s.planIcon}><Icon name={p.icon} size={26} /></span>
               <h3>{p.name}</h3>
               <p className="muted">{p.d}</p>
               <ul>
