@@ -185,6 +185,42 @@ export function AssistantMock({ lang }: { lang: Lang }) {
   );
 }
 
+/** Three small assistant characters peeking up from the bottom edge: drawn for Mustaka, purely decorative. */
+export function Crew() {
+  return (
+    <svg className={s.crew} viewBox="0 0 300 130" aria-hidden="true">
+      <g className={s.bean}>
+        <ellipse cx="72" cy="100" rx="38" ry="42" fill="#f472b6" />
+        <g className={s.eyes}>
+          <ellipse cx="60" cy="88" rx="7" ry="9" fill="#fff" />
+          <ellipse cx="84" cy="88" rx="7" ry="9" fill="#fff" />
+          <circle cx="62" cy="85" r="3.6" fill="#0b0c0e" />
+          <circle cx="86" cy="85" r="3.6" fill="#0b0c0e" />
+        </g>
+      </g>
+      <g className={s.dome}>
+        <path d="M150 32c34 0 58 26 58 62v46H92V94c0-36 24-62 58-62Z" fill="#6366f1" />
+        <path d="M150 32v-14" stroke="#6366f1" strokeWidth="4" strokeLinecap="round" />
+        <path className={s.spark} d="M150 2l3.4 8.6L162 14l-8.6 3.4L150 26l-3.4-8.6L138 14l8.6-3.4Z" fill="#fbbf24" />
+        <g className={s.eyes}>
+          <ellipse cx="134" cy="72" rx="9" ry="12" fill="#fff" />
+          <ellipse cx="166" cy="72" rx="9" ry="12" fill="#fff" />
+          <circle cx="137" cy="67" r="4.6" fill="#0b0c0e" />
+          <circle cx="169" cy="67" r="4.6" fill="#0b0c0e" />
+        </g>
+        <path d="M142 92q8 7 16 0" stroke="#fff" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+      </g>
+      <g className={s.cube}>
+        <rect x="222" y="70" width="58" height="76" rx="22" fill="#fbbf24" transform="rotate(8 251 108)" />
+        <g className={s.eyes}>
+          <rect x="236" y="88" width="9" height="15" rx="4.5" fill="#0b0c0e" transform="rotate(8 251 108)" />
+          <rect x="256" y="91" width="9" height="15" rx="4.5" fill="#0b0c0e" transform="rotate(8 251 108)" />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
 export function InboxMock({ lang }: { lang: Lang }) {
   const items = [
     { t: L(lang, 'Cuti 3 hari, Arif Rahman', '3 days leave, Arif Rahman'), d: L(lang, 'Hari ini', 'Today'), late: true },
