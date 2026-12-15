@@ -1,35 +1,37 @@
-# Mustaka — Brief Landing Page (EN/ID)
+# Mustaka: Brief Landing Page (EN/ID)
 
-> **Versi:** 2026-12-13 · **Status produk:** closed-source, siap dipakai (production-ready) · **Kontak:** [info@sekeco.id](mailto:info@sekeco.id)
-> **Sumber kebenaran:** ADR `docs/adr/0001–0024`, `GLOSSARY.md`, `PRODUCT.md`, preset Sekolah & Kepegawaian.
-> **Cara pakai brief:** dokumen ini adalah sumber konten, bukan aturan desain. Semua naskah di sini siap dipindahkan ke halaman; bagian 4 adalah katalog fitur yang harus muncul (boleh diringkas di halaman, tidak boleh dikarang).
+> **Versi:** 2026-12-15 (revisi dari rapat redesign) · **Status produk:** closed-source, siap dipakai · **Kontak:** [info@sekeco.id](mailto:info@sekeco.id)
+> **Sumber kebenaran:** ADR `docs/adr/0001–0024`, `GLOSSARY.md`, `PRODUCT.md`, preset Sekolah & Kepegawaian. Keputusan desain dan struktur ada di `REDESIGN.md`.
+> **Cara pakai brief:** dokumen ini adalah sumber konten. Naskah di bagian 3 dan 5 siap dipindahkan ke halaman. Bagian 4 adalah katalog fitur (fakta produk): boleh diringkas, tidak boleh dikarang.
 
 ---
 
 ## 1. Ringkasan Brief
 
-**Produk.** Mustaka adalah platform low-code untuk sistem administrasi. Semuanya berupa data yang dirakit di browser: entity, field, formulir, workflow, peran, dan dasbor. Tidak ada Extension, tidak ada kode kustom, tidak ada langkah "tunggu vendor". Sistem informasi sekolah dikirim sebagai Preset yang bisa dipasang, lalu dilepas dan diubah bebas.
+**Produk.** Mustaka adalah aplikasi untuk mengelola data dan pekerjaan dalam satu tempat: tabel data, formulir, persetujuan, tugas, laporan, dan Asisten AI. Semua bisa diatur sendiri lewat browser. Data tetap milik pengguna, di server sendiri atau di Mustaka Cloud.
 
-**Kategori yang ingin ditempel di kepala pembaca.** Bukan ERP jadi, bukan spreadsheet, bukan framework untuk developer. Ini **alat buat bikin sistem administrasi sendiri** — untuk sekolah, yayasan, klinik, toko, perusahaan, dan instansi apa pun yang punya proses administratif.
+**Kategori yang ingin ditempel di kepala pembaca.** Aplikasi produktivitas dan pengelolaan data yang umum, mudah, dan menjaga privasi. Bukan sekadar database, bukan alat otomasi untuk teknisi, bukan aplikasi khusus sekolah.
 
-**Status komersial.** Closed-source. Distribusi, demo, dan kerja sama lewat **[info@sekeco.id](mailto:info@sekeco.id)**. Produk sudah siap dipakai, bukan prototipe.
+**Status komersial.** Closed-source. Dua cara pakai: Mustaka Cloud (daftar dan masuk di `app.mustaka.id`) dan pasang sendiri (self-host). Demo dan penawaran lewat [info@sekeco.id](mailto:info@sekeco.id).
 
-**Audiens utama**
+**Audiens**
 
-| Prioritas | Siapa                                                      | Yang dia pedulikan                                            |
-| --------- | ---------------------------------------------------------- | ------------------------------------------------------------- |
-| 1         | Pimpinan lembaga (kepala sekolah, direktur, ketua yayasan) | Biaya, kecepatan, data milik sendiri, tidak tergantung vendor |
-| 2         | Admin / TU / operasional                                   | Bisa mengubah sendiri tanpa coding, aman salah pencet         |
-| 3         | IT internal / konsultan                                    | Keamanan, audit, on-premise, backup, kontrol akses            |
+| Prioritas | Siapa                                                  | Yang dia pedulikan                                    |
+| --------- | ------------------------------------------------------ | ----------------------------------------------------- |
+| 1         | Pemilik usaha, pimpinan tim atau organisasi            | Data rapi, keputusan cepat, data milik sendiri        |
+| 2         | Staf operasional, admin, profesional, individu         | Mudah dipakai, cepat, aman salah pencet               |
+| 3         | Tim IT atau konsultan                                  | Privasi, kontrol akses, pasang sendiri, cadangan      |
 
 **Tujuan halaman**
 
-1. Dalam 10 detik: paham ini apa dan untuk siapa.
-2. Dalam 60 detik: percaya bahwa sistemnya benar-benar lengkap (bukan formulir online biasa).
-3. Dalam 3 menit: menghubungi [info@sekeco.id](mailto:info@sekeco.id) untuk demo.
+1. Dalam 10 detik: paham ini apa dan apa manfaatnya.
+2. Dalam 60 detik: percaya produknya nyata dan lengkap (lewat tampilan produk, bukan klaim).
+3. Dalam 3 menit: mendaftar ke Mustaka Cloud atau meminta demo.
 
-**CTA utama:** `Minta demo` / `Request a demo` → [info@sekeco.id](mailto:info@sekeco.id)
-**CTA sekunder:** `Lihat semua fitur` / `See all capabilities` (anchor ke katalog fitur)
+**CTA utama:** `Mulai sekarang` / `Get started` → `https://app.mustaka.id/register`
+**CTA kedua:** `Minta demo` / `Request a demo` → [info@sekeco.id](mailto:info@sekeco.id)
+**Masuk:** `Masuk` / `Log in` → `https://app.mustaka.id/login`
+**Docs:** `https://app.mustaka.id/docs`
 
 ---
 
@@ -37,381 +39,135 @@
 
 ### 2.1 Satu kalimat positioning
 
-**ID:** Platform low-code untuk sistem administrasi: rakit, jalankan, dan ubah sendiri — tanpa koding.
-**EN:** The low-code platform for administrative systems you build, run, and change yourself — no code required.
+**ID:** Kelola data dan pekerjaan Anda di satu tempat, dan data tetap milik Anda.
+**EN:** Run your data and your work in one place, and keep your data yours.
 
 ### 2.2 Elevator pitch 30 detik
 
-**ID:** Mustaka memberi lembaga Anda sistem administrasi yang mengikuti cara kerja Anda, bukan sebaliknya. Tentukan datanya, atur siapa boleh melihat apa, susun persetujuan dan otomasinya di kanvas, lalu baca hasilnya di dasbor. Semua di browser, tanpa coding. Data tetap di server Anda. Sistem sekolah sudah tersedia sebagai Preset siap pakai, dan lembaga lain tinggal merakit miliknya sendiri.
+**ID:** Mustaka menyatukan yang biasanya tercecer: data di spreadsheet, persetujuan di chat, dan laporan yang dibuat ulang tiap akhir bulan. Buat tabel dan formulir sendiri, atur siapa boleh melihat apa, biarkan persetujuan berjalan otomatis, lalu lihat angkanya kapan saja. Asisten AI siap membantu kalau Anda mau. Data tetap milik Anda.
 
-**EN:** Mustaka gives your institution an admin system that follows the way you work — not the other way around. Define your data, decide who sees what, assemble approvals and automation on a canvas, then read the results on a dashboard. All in the browser, no code. Your data stays on your server. A complete school system ships as a ready-to-use Preset; every other institution assembles its own.
+**EN:** Mustaka brings together what usually ends up scattered: data in spreadsheets, approvals in chat, and reports rebuilt every month. Make your own tables and forms, decide who sees what, let approvals run on their own, and check the numbers whenever you like. An AI assistant is there when you want it. Your data stays yours.
 
 ### 2.3 Tiga pilar manfaat
 
-| Pilar                         | Janji                                           | Bukti fitur                                                                  |
-| ----------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------- |
-| **Rakit sendiri**             | Perubahan proses tidak lagi menunggu vendor     | Mode Developer, entity & field, Draf + Terbitkan, workflow, formulir, dasbor |
-| **Jalankan sehari-hari**      | Staf non-IT bisa kerja cepat dan aman           | Tabel ala spreadsheet, ubah di tempat, Tugas, realtime, impor/ekspor         |
-| **Tumbuh tanpa ganti sistem** | Satu instance untuk banyak unit, bertahun-tahun | Pohon organisasi + RLS, Orang tunggal, Bagikan, Log, backup & update         |
+| Pilar                       | Janji                                         | Bukti fitur                                                       |
+| --------------------------- | --------------------------------------------- | ----------------------------------------------------------------- |
+| **Atur sesuai cara kerja**  | Bentuk aplikasinya mengikuti Anda             | Tabel dan kolom sendiri, formulir, alur persetujuan, dasbor       |
+| **Kerja harian lebih cepat** | Semua orang bisa langsung bekerja             | Tabel ala spreadsheet, kotak masuk Tugas, realtime, impor/ekspor  |
+| **Privasi sejak awal**      | Data milik Anda, akses Anda yang tentukan     | Server sendiri atau cloud, akses per orang, log, cadangan harian  |
 
-### 2.4 Apa yang **bukan** Mustaka (biar jelas sejak awal)
+### 2.4 Apa yang bukan Mustaka
 
-- Bukan aplikasi jadi yang prosesnya dikunci. Semua yang dirakit bisa diubah.
-- Bukan spreadsheet. Ada relasi, izin per baris dan per field, audit, dan alur persetujuan.
-- Bukan platform untuk developer. Tidak ada node kode, tidak ada script di UI.
-- Bukan open source. Akses lewat [info@sekeco.id](mailto:info@sekeco.id).
+- Bukan aplikasi kaku. Semua bisa diubah.
+- Bukan sekadar spreadsheet atau database. Ada formulir, persetujuan, tugas, laporan, dan akses per orang.
+- Bukan alat khusus teknisi. Tidak perlu menulis kode.
+- Bukan open source.
+
+### 2.5 Aturan bahasa (wajib)
+
+- Bahasa awam. Pembaca bukan orang teknis. Jangan pakai istilah seperti low-code, no-code, RLS, SQL, AES, API, node, migrasi, entity di Beranda, Harga, dan Tanya jawab.
+- Pakai kata sehari-hari: "data", "tabel", "kolom", "baris", "alur persetujuan". Nama modul tetap: Dasbor, Workflow, Tugas, Orang, Log, Asisten.
+- Istilah teknis hanya boleh di katalog fitur (bagian 4) dan bila wajib di halaman Privasi atau Legal.
+- Jangan pakai tanda pisah panjang atau pendek, juga `--`. Pakai titik, koma, atau titik dua.
+- Jangan menonjolkan dunia pendidikan. Sekolah hanya salah satu contoh preset.
+- Jangan pakai kata "gratis", angka harga, jumlah pelanggan, atau persentase penghematan.
+- Kalimat pendek, berorientasi manfaat. Satu gagasan per kalimat.
 
 ---
 
 ## 3. Struktur Halaman & Naskah
 
-### Section 1 — Hero
+Situs punya tiga halaman utama ditambah dua halaman utilitas:
 
-**Tujuan:** menyatakan kategori + pembeda + CTA, tanpa jargon.
+| Halaman     | URL (ID / EN)                     | Isi                                                                 |
+| ----------- | --------------------------------- | ------------------------------------------------------------------- |
+| Beranda     | `/` · `/en/`                      | Hero, penjelasan, bento, Asisten, Privasi, Harga, Tanya jawab, CTA |
+| Fitur       | `/features/` · `/en/features/`    | Tiap modul: manfaat, cara kerja, tampilan, preset, docs; katalog    |
+| Integrasi   | `/integrations/` · `/en/integrations/` | Layanan bawaan dan layanan yang bisa dihubungkan              |
+| Privasi     | `/privacy/` · `/en/privacy/`      | Kebijakan Privasi                                                   |
+| Legal       | `/legal/` · `/en/legal/`          | Ketentuan Layanan, lisensi, kebijakan Asisten                       |
 
-**Headline opsi (EN)**
+### Beranda 1: Hero
 
-1. Your admin system, built by you — not by a vendor.
-2. Software that follows your process, not the other way around.
-3. The admin platform you can change yourself.
+**ID:** Data dan pekerjaan Anda, rapi di satu tempat.
+**EN:** Your data and your work, neatly in one place.
 
-**Headline opsi (ID)**
+**Sub (ID):** Catat, atur, dan pakai data Anda sendiri: tabel, formulir, persetujuan, tugas, dan laporan dalam satu aplikasi. Anda yang memegang datanya, Anda yang menentukan siapa boleh melihat.
+**Sub (EN):** Record, organise, and use your own data: tables, forms, approvals, tasks, and reports in one app. You hold the data, and you decide who gets to see it.
 
-1. Sistem administrasi lembaga Anda, dirakit sendiri — bukan oleh vendor.
-2. Aplikasi yang mengikuti cara kerja Anda, bukan sebaliknya.
-3. Platform administrasi yang bisa Anda ubah sendiri.
+**CTA:** `Mulai sekarang` · `Minta demo`
+**Visual:** tampilan aplikasi di dalam laptop.
 
-**Subheadline (EN)**
-Assemble entities, forms, approvals, automation, and dashboards in the browser. No code, no extensions, no waiting for a developer. One person's record, one organization tree, one audit trail — across every unit you run.
+### Beranda 2: Penjelasan lanjutan
 
-**Subheadline (ID)**
-Rakit data, formulir, persetujuan, otomasi, dan dasbor langsung di browser. Tanpa koding, tanpa Extension, tanpa menunggu developer. Satu data orang, satu pohon organisasi, satu jejak audit — untuk semua unit yang Anda kelola.
+**ID:** Satu aplikasi untuk semua yang biasanya tercecer.
+**EN:** One app for everything that usually ends up scattered.
 
-**Bullet pendek di bawah hero (EN/ID)**
+**ID:** Data di spreadsheet, persetujuan di chat, laporan dibuat ulang tiap bulan. Mustaka menyatukannya, dan Anda bisa mengubah bentuknya sendiri kapan pun.
+**EN:** Data in spreadsheets, approvals in chat, reports rebuilt every month. Mustaka brings it together, and you can reshape it yourself whenever you need.
 
-- Ready for any institution — school, foundation, clinic, retail, company. / Siap untuk lembaga apa pun — sekolah, yayasan, klinik, toko, perusahaan.
-- School system included as a Preset. / Sistem sekolah sudah termasuk sebagai Preset.
-- Closed-source, deployed on your server. / Closed-source, dipasang di server Anda.
+1. **Atur sesuai cara kerja Anda** / **Shaped around how you work**: Buat tabel, formulir, dan alur persetujuan sendiri, tanpa menunggu siapa pun. / Make your own tables, forms, and approval flows without waiting on anyone.
+2. **Kerja harian lebih cepat** / **Faster everyday work**: Ubah data seperti di spreadsheet, semua permintaan masuk ke satu kotak, angka terbaru selalu siap. / Edit like a spreadsheet, every request lands in one inbox, and the latest numbers are always ready.
+3. **Privasi sejak awal** / **Private from the start**: Pasang di server sendiri atau pakai Mustaka Cloud. Data tetap milik Anda. / Run it on your own server or use Mustaka Cloud. Your data stays yours.
 
-**CTA:** `Minta demo` / `Request a demo` · `Jelajahi fitur` / `Explore capabilities`
-**Catatan kecil:** "Untuk akses dan demo: [info@sekeco.id](mailto:info@sekeco.id)"
+### Beranda 3: Bento kemampuan (judul dan keterangan di bawah tiap kartu, tanpa judul section)
 
----
+| # | Judul (ID / EN) | Keterangan (ID / EN) |
+| - | --------------- | -------------------- |
+| 1 | Tabel yang terasa seperti spreadsheet / Tables that feel like a spreadsheet | Tempel dari Excel, ubah langsung di sel, tersimpan otomatis. / Paste from Excel, edit right in the cell, saved as you go. |
+| 2 | Persetujuan yang berjalan sendiri / Approvals that run themselves | Atur siapa menyetujui dan apa yang terjadi sesudahnya. / Set who approves and what happens next. |
+| 3 | Angka yang selalu terbaru / Numbers that stay current | Grafik dan ringkasan tanpa rumus rumit. / Charts and summaries without complex formulas. |
+| 4 | Asisten AI yang menunggu persetujuan Anda / An AI assistant that waits for your OK | Minta dibuatkan formulir atau alur. Tidak ada yang berubah sebelum Anda setuju. / Ask for a form or a flow. Nothing changes until you agree. |
+| 5 | Satu kotak masuk untuk semua permintaan / One inbox for every request | Lengkap dengan tenggat, komentar, dan riwayat. / With due dates, comments, and history. |
+| 6 | Formulir dengan tautan dan QR / Forms with a link and a QR code | Jawaban langsung masuk ke tabel Anda. / Answers land straight in your table. |
+| 7 | Setiap orang melihat bagiannya saja / Everyone sees only their part | Atur akses sampai ke kolom tertentu. / Set access down to a single column. |
+| 8 | Semua perubahan tercatat / Every change on record | Siapa mengubah apa dan kapan, bisa dicari kapan saja. / Who changed what and when, searchable any time. |
 
-### Section 2 — Masalah
+### Beranda 4: Asisten AI
 
-**Tujuan:** membuat pembaca mengenali rasa sakitnya.
+**ID:** Asisten yang membantu, bukan mengambil alih.
+**EN:** An assistant that helps, not one that takes over.
 
-**EN — headline:** Your institution already runs on software. It just isn't yours.
-**ID — headline:** Lembaga Anda sudah pakai aplikasi. Masalahnya, bukan milik Anda.
+- **Tanya dan diantar** / **Ask and be shown**: Tanyakan di mana sesuatu berada, Asisten membawa Anda ke sana. / Ask where something is and the assistant takes you there.
+- **Minta disiapkan** / **Ask for a draft**: Minta tabel, formulir, atau alur baru. Asisten menyiapkan drafnya. / Ask for a new table, form, or flow. The assistant prepares the draft.
+- **Anda yang memutuskan** / **You decide**: Tidak ada yang berubah sebelum Anda setuju. Asisten tidak bisa menghapus, mengirim, atau menerbitkan. / Nothing changes until you agree. It cannot delete, send, or publish.
+- **Opsional** / **Optional**: Mustaka berjalan penuh tanpa AI, dan admin bisa mematikannya. / Mustaka works fully without AI, and admins can switch it off.
 
-**Isi (EN)**
+### Beranda 5: Privasi
 
-- Your real process lives in spreadsheets, WhatsApp groups, and one heroic admin's memory.
-- Vendor apps are rigid: every new form, field, or approval becomes a ticket, a quote, and a quarter.
-- Custom software is expensive to build and even more expensive to change.
-- Everyone has a login, but nobody can explain who may see which rows or which fields.
-- When something changes, there is no record of who did it, when, or why.
+**ID:** Data Anda, aturan Anda.
+**EN:** Your data, your rules.
 
-**Isi (ID)**
+- **Pilih tempatnya** / **Choose where it lives**: Di server sendiri atau di Mustaka Cloud. / On your own server or on Mustaka Cloud.
+- **Anda yang memberi akses** / **You hand out access**: Setiap orang hanya melihat yang menjadi bagiannya. / Each person sees only what is theirs to see.
+- **Rahasia tetap terkunci** / **Secrets stay locked**: Kata sandi layanan disimpan terenkripsi dan tidak pernah ditampilkan lagi. / Service passwords are stored encrypted and never shown again.
+- **Selalu ada jejaknya** / **Always a trail**: Setiap perubahan tercatat. / Every change is recorded.
+- **Cadangan setiap hari** / **Backed up daily**: Data dicadangkan otomatis dan bisa dipulihkan. / Data is backed up automatically and can be restored.
+- **Akun terlindungi** / **Protected accounts**: Verifikasi dua langkah dan kendali perangkat yang masuk. / Two-step verification and control over signed-in devices.
 
-- Proses asli lembaga hidup di spreadsheet, grup WhatsApp, dan ingatan satu staf yang jadi pahlawan.
-- Aplikasi vendor kaku: tiap formulir, field, atau persetujuan baru jadi tiket, penawaran, dan satu kuartal.
-- Software custom mahal dibuat, lebih mahal lagi diubah.
-- Semua punya akun, tapi tidak ada yang bisa menjelaskan siapa boleh melihat baris dan field mana.
-- Saat data berubah, tidak ada catatan siapa, kapan, dan kenapa.
+### Beranda 6: Harga (tanpa angka)
 
----
+| Paket | Untuk | CTA |
+| ----- | ----- | --- |
+| **Cloud** (disorot) | Mulai tanpa memasang apa pun. Kami urus server, pembaruan, dan cadangan. | Mulai sekarang |
+| **Self-host** | Pasang di server sendiri. Data tidak pernah keluar dari server Anda. | Minta penawaran |
+| **Enterprise** | Banyak unit dalam satu sistem dan kebutuhan khusus. | Hubungi kami |
 
-### Section 3 — Cara Kerja (4 langkah)
+Catatan di bawah: Harga menyesuaikan kebutuhan. Hubungi info@sekeco.id untuk penawaran.
 
-**Tujuan:** menunjukkan bahwa produknya punya alur yang jelas, bukan kumpulan fitur.
+### Beranda 7: Tanya jawab (grid kartu, semua jawaban terlihat)
 
-| Langkah | EN           | ID              | Yang terlihat oleh pembaca                                             |
-| ------- | ------------ | --------------- | ---------------------------------------------------------------------- |
-| 1       | **Model**    | **Rakit**       | Entity, field, relasi, aturan wajib, rumus — dirakit di Mode Developer |
-| 2       | **Automate** | **Otomatiskan** | Workflow: pemicu, aksi, persetujuan, webhook, jadwal                   |
-| 3       | **Operate**  | **Jalankan**    | Tabel, formulir publik, Tugas, notifikasi, realtime                    |
-| 4       | **Measure**  | **Ukur**        | Dasbor tanpa SQL: angka, grafik, tabel silang, filter, drill           |
+Kelompok: Mulai, Data dan privasi, Asisten, Harga. Naskah final ada di komponen `components/home/Questions.tsx`; isinya harus mengikuti bagian 4 dan 6.
 
-**Penutup (ID):** Perubahan struktur masuk ke satu Draf bersama, ditinjau dampaknya, lalu diterbitkan dengan migrasi yang tercatat. Tidak ada perubahan diam-diam ke data yang sedang dipakai.
+### Beranda 8: CTA penutup
 
-**Penutup (EN):** Structure changes go into one shared draft, are reviewed for impact, then published with a recorded migration. Nothing silently changes the data people are using.
+**ID:** Mulai rapikan data Anda hari ini. / Daftar ke Mustaka Cloud, atau minta demo untuk kebutuhan Anda.
+**EN:** Start organising your data today. / Sign up for Mustaka Cloud, or request a demo for your needs.
 
----
+### Footer
 
-### Section 4 — Delapan Modul
+Sitemap: Produk (modul di halaman Fitur), Platform (Integrasi, Preset, Privasi dan keamanan, Harga), Sumber daya (Docs, Masuk, Daftar), Perusahaan (Kontak, Kebijakan Privasi, Ketentuan Layanan). Pilihan bahasa ID/EN.
 
-**Tujuan:** memperlihatkan kelengkapan produk dalam satu pandangan.
-
-| #   | Modul            | EN           | ID           | Isi utama                                      |
-| --- | ---------------- | ------------ | ------------ | ---------------------------------------------- |
-| 1   | **Dasbor**       | Dashboards   | Dasbor       | Banyak dasbor, widget, filter, drill, bagikan  |
-| 2   | **Entity**       | Data         | Entity       | Semua data: tabel, daftar, papan, impor/ekspor |
-| 3   | **Workflow**     | Workflow     | Workflow     | Otomasi & persetujuan di kanvas, formulir      |
-| 4   | **Tugas**        | Tasks        | Tugas        | Satu wadah untuk semua yang butuh manusia      |
-| 5   | **Orang**        | People       | Orang        | Satu orang, satu catatan, seluruh instance     |
-| 6   | **Integrations** | Integrations | Integrations | Kredensial terenkripsi, email, HTTP            |
-| 7   | **Log**          | Log          | Log          | Semua peristiwa, satu tabel, bisa dicari       |
-| 8   | **Pengaturan**   | Settings     | Pengaturan   | Organisasi, keamanan, retensi, preset, backup  |
-
-**Copy modul (EN)**
-
-- **Dashboards** — Ask a question, get a number. No SQL, no dataset setup. Widgets, periods, targets, cross-filters, and drill-down to the rows behind every figure.
-- **Data** — Every entity you assemble, with relations, formulas, validation, a spreadsheet-grade grid, saved views, bulk edits, and CSV in and out.
-- **Workflow** — Triggers, record actions, logic, approvals, email, and HTTP requests on a canvas. Versioned, testable, and safe by default.
-- **Tasks** — Approvals, delegations, help tickets, and data fixes in one inbox, with queues, deadlines, comments, and history.
-- **People** — One person is one record for the whole instance, with a flexible identity key, family relations, duplicate merging, and change proposals.
-- **Integrations** — Encrypted credentials for email and HTTP. Secrets never return to the browser and never appear in workflow data.
-- **Log** — One append-only event table with nine categories, retention policies, faceted search, and monthly archives.
-- **Settings** — The organization tree, security policy, retention, presets, health, and backups — with per-section rights.
-
-**Copy modul (ID)**
-
-- **Dasbor** — Tanya, langsung dapat angka. Tanpa SQL, tanpa menyiapkan dataset. Widget, periode, target, filter silang, dan drill sampai baris di balik setiap angka.
-- **Entity** — Setiap entity yang Anda rakit, dengan relasi, rumus, validasi, tabel ala spreadsheet, tampilan tersimpan, ubah massal, serta impor dan ekspor CSV.
-- **Workflow** — Pemicu, aksi pada data, logika, persetujuan, email, dan HTTP request di kanvas. Berversi, bisa diuji, dan aman secara bawaan.
-- **Tugas** — Persetujuan, delegasi, tiket bantuan, dan perbaikan data dalam satu kotak masuk, dengan antrean, tenggat, komentar, dan riwayat.
-- **Orang** — Satu orang adalah satu catatan untuk seluruh instance, dengan kunci identitas fleksibel, hubungan keluarga, penggabungan duplikat, dan usulan perubahan.
-- **Integrations** — Kredensial terenkripsi untuk email dan HTTP. Rahasia tidak pernah kembali ke browser dan tidak pernah masuk ke data workflow.
-- **Log** — Satu tabel peristiwa yang hanya bisa ditambah, dengan sembilan kategori, kebijakan retensi, pencarian berfacet, dan arsip bulanan.
-- **Pengaturan** — Pohon organisasi, kebijakan keamanan, retensi, preset, kesehatan, dan cadangan — dengan hak per bagian.
-
----
-
-### Section 5 — Kemampuan Platform (kelompok)
-
-**Tujuan:** menjawab "benar-benar lengkap?" tanpa harus membaca 80 baris fitur.
-
-**Struktur & perubahan aman (EN/ID)**
-
-- Draft together, publish once, with recorded migrations and an impact review. / Draf bersama, terbitkan sekali, dengan migrasi tercatat dan tinjauan dampak.
-- Archive instead of delete; permanent deletion only by Super Admin, after 30 days. / Arsip, bukan hapus; hapus permanen hanya oleh Super Admin, setelah 30 hari.
-- Field and entity rules checked in the browser and on the server. / Aturan field dan entity diperiksa di browser dan di server.
-- Excel-like formulas; no scripts, no code nodes. / Rumus mirip Excel; tanpa script, tanpa node kode.
-
-**Data & pekerjaan harian (EN/ID)**
-
-- Spreadsheet grid with range selection, paste from Excel, and one-cell autosave with undo. / Tabel ala spreadsheet dengan pilih rentang, tempel dari Excel, dan simpan otomatis per sel dengan Urungkan.
-- Saved views, nested filters, column layouts, board view, and CSV import with templates. / Tampilan tersimpan, filter bersarang, susunan kolom, papan, dan impor CSV dengan templat.
-- A record panel that keeps the list visible while you edit, with history and related records. / Panel data yang menjaga daftar tetap terlihat saat mengubah, dengan riwayat dan data terkait.
-
-**Akses yang mengikuti kenyataan (EN/ID)**
-
-- Roles, row scopes, and field permissions enforced by PostgreSQL row-level security. / Peran, cakupan baris, dan izin field ditegakkan row-level security PostgreSQL.
-- Named scopes through relation paths: "classes I teach", "my family". / Cakupan bernama lewat jalur relasi: "kelas yang saya ajar", "keluarga saya".
-- Menus follow permissions; nothing appears that you cannot open. / Menu mengikuti hak akses; tidak ada yang tampil kalau tidak boleh dibuka.
-- "View as" and "Check access" explain exactly where a permission comes from. / "Lihat sebagai" dan "Periksa akses" menjelaskan persis dari mana sebuah izin berasal.
-
-**Otomasi & formulir (EN/ID)**
-
-- About 30 node types across triggers, records, logic, humans, and outbound calls. / Sekitar 30 jenis node: pemicu, data, logika, manusia, dan panggilan keluar.
-- Public forms with their own link and QR, password, deadline, quota, and respondent identity. / Formulir publik dengan tautan dan QR sendiri, sandi, batas waktu, kuota, dan identitas penjawab.
-- Every run is logged, retriable, and readable per node. / Setiap eksekusi tercatat, bisa diulang, dan bisa dibaca per node.
-
-**Angka & keputusan (EN/ID)**
-
-- Dashboards with periods, fiscal year, targets, cross-filtering, and drill-to-data. / Dasbor dengan periode, tahun buku, target, filter silang, dan drill ke data.
-- Numbers are computed for the reader, so two people can see different totals on the same dashboard. / Angka dihitung untuk pembacanya, jadi dua orang bisa melihat total berbeda di dasbor yang sama.
-- Share a dashboard read-only, and sharing never opens the underlying data. / Bagikan dasbor hanya-baca, dan berbagi tidak pernah membuka datanya.
-
-**Kepercayaan & kepemilikan (EN/ID)**
-
-- One audit table, nine categories, append-only, with retention and archives. / Satu tabel audit, sembilan kategori, hanya bisa ditambah, dengan retensi dan arsip.
-- Encrypted credentials, blocked private network calls, and no secrets in workflow logs. / Kredensial terenkripsi, panggilan ke jaringan privat diblokir, dan tidak ada rahasia di log workflow.
-- Two-factor authentication, per-device sessions, and invitations. / Verifikasi dua langkah, sesi per perangkat, dan undangan.
-- Daily backups with a tested restore, and updates that roll back on failure. / Cadangan harian dengan pemulihan teruji, dan pembaruan yang kembali ke versi lama bila gagal.
-
----
-
-### Section 6 — Preset Siap Pakai
-
-**Tujuan:** memperlihatkan bahwa "siap dipakai" itu konkret, bukan klaim.
-
-**EN**
-Start from a working system, not an empty screen. Presets bring entities, roles, permissions, menus, example workflows, forms, dashboards, and settings — checked in full before anything is written, installable twice without duplicates, and fully editable afterwards.
-
-- **School** — Students, employees, classes, enrollments, subjects, teaching assignments, school settings, student leave. Roles from principal to guardian. Seven example workflows, three forms, two dashboards. Academic year starts in July.
-- **HR** — Employees, leave requests, attendance. Roles for HR, managers, and staff. Three example workflows, a leave form, and a workforce dashboard.
-- Presets compose: install HR on top of School, and shared entities gain fields and permissions instead of being overwritten.
-
-**ID**
-Mulai dari sistem yang sudah jalan, bukan layar kosong. Preset membawa entity, peran, izin, menu, contoh workflow, formulir, dasbor, dan setelan — diperiksa penuh sebelum ada yang ditulis, aman dipasang dua kali, dan bebas diubah setelahnya.
-
-- **Sekolah** — Siswa, Pegawai, Kelas, Penempatan, Mapel, Penugasan mengajar, Pengaturan sekolah, Izin siswa. Peran dari kepala sekolah sampai wali murid. Tujuh contoh workflow, tiga formulir, dua dasbor. Tahun ajaran mulai Juli.
-- **Kepegawaian** — Pegawai, Pengajuan cuti, Absensi. Peran Admin Kepegawaian, Atasan, dan Karyawan. Tiga contoh workflow, formulir cuti, dan dasbor kepegawaian.
-- Preset bisa digabung: pasang Kepegawaian di atas Sekolah, dan entity bersama bertambah field serta izin — tidak pernah ditimpa.
-
-**Kalimat penutup:** Setelah dipasang, semuanya jadi rakitan biasa milik Anda. / Once installed, everything becomes your own assembly.
-
----
-
-### Section 7 — Untuk Siapa
-
-**Tujuan:** semua orang merasa "ini bisa dipakai di tempat gue".
-
-| Sektor                       | Contoh nyata yang bisa langsung dirakit                                     |
-| ---------------------------- | --------------------------------------------------------------------------- |
-| **Sekolah & yayasan**        | PPDB, penempatan kelas, izin siswa, data wali, kepegawaian, dasbor per unit |
-| **Pesantren**                | Santri, halaqah, ustadz, perizinan pulang, keuangan santri                  |
-| **Klinik & praktik**         | Pendaftaran pasien, kunjungan per poli, stok obat, jadwal dokter            |
-| **Toko & retail**            | Kasir, transaksi per cabang, stok gudang, target harian                     |
-| **Perusahaan & HR**          | Data pegawai, cuti, absensi, kontrak, aset                                  |
-| **Yayasan & NGO**            | Penerima manfaat, program, donasi, relawan, laporan donor                   |
-| **Pemerintahan & komunitas** | Pendataan warga, layanan surat, pengaduan, jadwal kegiatan                  |
-
-**Kalimat penutup (ID):** Kalau prosesnya bisa ditulis di kertas, kemungkinan besar bisa dirakit di Mustaka.
-**EN:** If you can sketch the process on paper, you can probably assemble it in Mustaka.
-
----
-
-### Section 8 — Manfaat (versi "dahsyat")
-
-**Tujuan:** menjual hasil, bukan fitur. Satu kalimat hasil + satu kalimat penjelas.
-
-1. **Dari ide ke aplikasi dalam hitungan jam, bukan bulan.** / From idea to working app in hours, not months.
-   Tidak ada tiket, tidak ada tunggu vendor: perubahan langsung dirakit dan diterbitkan.
-2. **Proses Anda jadi sistem, bukan kerja rodi di spreadsheet.** / Your process becomes a system, not spreadsheet overtime.
-   Relasi, validasi, izin, dan persetujuan menggantikan file yang dikirim bolak-balik.
-3. **Satu orang, satu catatan, di seluruh lembaga.** / One person, one record, across the whole institution.
-   Siswa yang juga wali murid dan pegawai tidak lagi tercatat tiga kali.
-4. **Tidak ada lagi persetujuan hilang di chat.** / No more approvals lost in chat.
-   Setiap permintaan jadi Tugas dengan antrean, tenggat, komentar, dan jejak keputusan.
-5. **Keputusan dari angka hidup, bukan rekap akhir bulan.** / Decisions from live numbers, not last month's recap.
-   Dasbor tanpa SQL, dihitung untuk pembacanya, dengan drill sampai barisnya.
-6. **Data tetap milik Anda.** / Your data stays yours.
-   Server sendiri atau cloud terkelola, database Anda, cadangan harian, dan pemulihan yang pernah diuji.
-7. **Akses sesuai kenyataan organisasi.** / Access that matches how your organization really works.
-   Per unit, per peran, per field, bahkan per hubungan — bukan sekadar "admin" dan "user".
-8. **Aman untuk diubah.** / Safe to change.
-   Arsitektur berlapis: draf, tinjauan dampak, arsip bukan hapus, riwayat, dan Urungkan.
-9. **Satu instance untuk banyak unit.** / One instance, many units.
-   Pohon organisasi dengan isolasi data, peran yang turun ke anak, dan orang yang tetap satu.
-10. **Bertahun-tahun tanpa ganti sistem.** / Years of growth without replacing the system.
-    Tambah entity, field, workflow, dan unit kapan pun; tidak ada migrasi ke aplikasi lain.
-
----
-
-### Section 9 — Keamanan & Kendali
-
-**EN — headline:** Secure by structure, not by promise.
-**ID — headline:** Aman karena strukturnya, bukan karena janji.
-
-| Klaim                        | Dasar                                                                   |
-| ---------------------------- | ----------------------------------------------------------------------- |
-| Data terpisah per organisasi | Setiap baris membawa organisasi; PostgreSQL RLS menegakkan batasnya     |
-| Izin sampai level field      | Sembunyikan / hanya baca, dihitung di API; baris di database            |
-| Rahasia tidak pernah bocor   | Kredensial AES-256-GCM, tidak pernah dikirim balik, tidak masuk log     |
-| Panggilan keluar dibatasi    | Jaringan privat, loopback, dan alamat metadata cloud ditolak            |
-| Semua perubahan tercatat     | Satu tabel Log, tulis-saja, retensi per kategori, arsip bulanan         |
-| Akun terlindungi             | 2FA TOTP, kode pemulihan, perangkat tepercaya, sesi per perangkat       |
-| Bisa diaudit                 | Riwayat per data, per orang, per pengaturan — nilai sebelum dan sesudah |
-
-**Kalimat penutup (ID):** Anda bisa menjelaskan ke auditor siapa mengubah apa, kapan, dan dari mana.
-**EN:** You can tell an auditor who changed what, when, and from where.
-
----
-
-### Section 10 — Operasional & Kepemilikan
-
-**EN**
-
-- Runs on your own server or as a managed cloud instance.
-- One folder, one compose file, one `.env`; an installer that asks for your domain and admin account.
-- HTTPS automatic; your own domain if you want it.
-- Daily backups at 02:00 with 7 daily, 4 weekly, and 6 monthly copies; restores are tested.
-- One update script: maintenance mode, backup, pull, migrate, health check, back online — with rollback.
-- A live health panel: storage, workers, queue, backups, certificate, version, assistant usage.
-
-**ID**
-
-- Jalan di server Anda sendiri atau sebagai cloud terkelola.
-- Satu folder, satu compose, satu `.env`; installer yang menanyakan domain dan akun admin.
-- HTTPS otomatis; domain sendiri kalau mau.
-- Cadangan harian pukul 02:00 dengan 7 harian, 4 mingguan, dan 6 bulanan; pemulihannya diuji.
-- Satu skrip pembaruan: mode pemeliharaan, cadangan, tarik versi, migrasi, cek kesehatan, online lagi — dengan rollback.
-- Panel kesehatan langsung: penyimpanan, worker, antrean, cadangan, sertifikat, versi, pemakaian Asisten.
-
----
-
-### Section 11 — Kenapa Beda (perbandingan)
-
-| Kebutuhan                     | Spreadsheet           | Aplikasi vendor | Software custom    | **Mustaka** |
-| ----------------------------- | --------------------- | --------------- | ------------------ | ----------- |
-| Mengikuti proses sendiri      | Ya, sampai data besar | Tidak           | Ya, sampai berubah | **Ya**      |
-| Ubah tanpa coding             | Ya                    | Tidak           | Tidak              | **Ya**      |
-| Izin per baris & per field    | Tidak                 | Sebagian        | Ya, mahal          | **Ya**      |
-| Persetujuan & otomasi         | Tidak                 | Terbatas        | Ya, mahal          | **Ya**      |
-| Laporan tanpa SQL             | Manual                | Terbatas        | Ya, mahal          | **Ya**      |
-| Audit lengkap                 | Tidak                 | Sebagian        | Ya, mahal          | **Ya**      |
-| Data di server sendiri        | Kadang                | Jarang          | Ya                 | **Ya**      |
-| Banyak unit dalam satu sistem | Tidak                 | Kadang          | Ya                 | **Ya**      |
-
-**Catatan copy:** tabel ini kualitatif. Jangan menulis angka harga, jumlah pelanggan, atau persentase penghematan yang belum diukur.
-
----
-
-### Section 12 — FAQ
-
-**Apakah perlu coding?**
-Tidak. Semua dirakit di browser: entity, field, relasi, rumus, workflow, formulir, dan dasbor. Tidak ada Extension, tidak ada script.
-
-**Apakah ini ERP?**
-Bukan ERP siap pakai. Ini platform untuk merakit sistem administrasi Anda sendiri. Kalau butuh titik awal, pasang Preset Sekolah atau Kepegawaian lalu ubah.
-
-**Bisa untuk lembaga selain sekolah?**
-Bisa. Sekolah hanya Preset pertama. Klinik, toko, perusahaan, yayasan, dan instansi lain memakai mesin yang sama.
-
-**Di mana data disimpan?**
-Di database PostgreSQL dan folder penyimpanan pada server Anda, atau pada instance cloud terkelola. Cadangan harian disimpan di server yang sama; salinan keluar server adalah langkah tambahan yang disarankan.
-
-**Apakah open source?**
-Tidak. Mustaka closed-source. Untuk akses, demo, dan penawaran: [info@sekeco.id](mailto:info@sekeco.id).
-
-**Bisa impor data lama?**
-Bisa. Impor CSV/TSV/TXT per entity dengan templat yang bisa diunduh, pemetaan kolom, dan laporan baris yang gagal.
-
-**Bisa ubah struktur nanti?**
-Bisa. Perubahan masuk ke Draf, ditinjau dampaknya, lalu diterbitkan dengan migrasi tercatat. "Hapus" berarti arsip; hapus permanen hanya oleh Super Admin.
-
-**Bagaimana keamanan aksesnya?**
-Peran × entity × aksi, izin field, cakupan baris lewat jalur relasi, semuanya ditegakkan di database dengan row-level security. Ada 2FA, kontrol perangkat, dan Log.
-
-**Apakah wajib pakai AI?**
-Tidak. Sistem berjalan penuh tanpa AI. Asisten hanya pembantu: ia menuntun, menyorot, dan mengusulkan; perubahan tetap menunggu persetujuan manusia.
-
-**Apakah jalan di ponsel?**
-Ya. Antarmuka menyesuaikan layar kecil, dan tabel berubah menjadi daftar gaya kotak masuk.
-
-**Berapa lama pemasangan?**
-Satu installer dan satu halaman setup. Dengan Preset Sekolah, instance langsung punya data, peran, formulir, dan dasbor.
-
-**Bagaimana dukungan?**
-Lewat [info@sekeco.id](mailto:info@sekeco.id).
-
----
-
-### Section 13 — CTA Penutup
-
-**EN — headline:** See your own process running in Mustaka.
-**EN — body:** Tell us how your institution works today. We will show you the same process as entities, approvals, and dashboards — live.
-**EN — button:** Request a demo → [info@sekeco.id](mailto:info@sekeco.id)
-
-**ID — headline:** Lihat proses Anda sendiri berjalan di Mustaka.
-**ID — body:** Ceritakan cara kerja lembaga Anda hari ini. Kami tunjukkan proses yang sama sebagai entity, persetujuan, dan dasbor — langsung.
-**ID — button:** Minta demo → [info@sekeco.id](mailto:info@sekeco.id)
-
-**Catatan:** satu CTA. Jangan tambah "hubungi sales", "unduh brosur", dan "isi survei" sekaligus.
-
----
-
-### Section 14 — Footer
-
-- Produk: Dasbor · Entity · Workflow · Tugas · Orang · Integrations · Log · Pengaturan
-- Sumber daya: Katalog fitur · Preset Sekolah · Preset Kepegawaian · FAQ
-- Kontak: [info@sekeco.id](mailto:info@sekeco.id)
-- Status: Closed-source. Siap dipakai.
-- Baris kecil: "Mustaka adalah platform low-code untuk sistem administrasi. Nama dan tanda Mustaka adalah milik pemegang hak."
 
 ---
 
@@ -642,70 +398,45 @@ Lewat [info@sekeco.id](mailto:info@sekeco.id).
 
 ### 5.1 Headline
 
-| EN                                                               | ID                                                     |
-| ---------------------------------------------------------------- | ------------------------------------------------------ |
-| Your admin system, built by you.                                 | Sistem administrasi Anda, dirakit sendiri.             |
-| Software that follows your process.                              | Aplikasi yang mengikuti cara kerja Anda.               |
-| Build the system. Skip the vendor.                               | Bangun sistemnya. Lewati vendornya.                    |
-| One platform. Every process. Your data.                          | Satu platform. Semua proses. Data Anda.                |
-| From spreadsheet chaos to one source of truth.                   | Dari spreadsheet berantakan ke satu sumber kebenaran.  |
-| Approvals, data, and dashboards — without a single line of code. | Persetujuan, data, dan dasbor — tanpa satu baris kode. |
+| EN                                              | ID                                                   |
+| ----------------------------------------------- | ---------------------------------------------------- |
+| Your data and your work, neatly in one place.   | Data dan pekerjaan Anda, rapi di satu tempat.        |
+| Your data, your rules.                          | Data Anda, aturan Anda.                              |
+| From scattered spreadsheets to one tidy app.    | Dari spreadsheet yang tercecer ke satu aplikasi rapi. |
+| Approvals, data, and reports in one place.      | Persetujuan, data, dan laporan di satu tempat.       |
 
-### 5.2 Subheadline
+### 5.2 CTA
 
-| EN                                                                                                      | ID                                                                                                         |
-| ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Assemble entities, forms, approvals, and dashboards in the browser. No code, no extensions, no waiting. | Rakit entity, formulir, persetujuan, dan dasbor di browser. Tanpa koding, tanpa Extension, tanpa menunggu. |
-| Start from a working school or HR system, then make it yours.                                           | Mulai dari sistem sekolah atau kepegawaian yang sudah jalan, lalu jadikan milik Anda.                      |
-| One person, one record, one audit trail — across every unit.                                            | Satu orang, satu catatan, satu jejak audit — untuk semua unit.                                             |
+| EN              | ID              | Kapan dipakai                    |
+| --------------- | --------------- | -------------------------------- |
+| Get started     | Mulai sekarang  | Utama: navbar, hero, harga, CTA  |
+| Request a demo  | Minta demo      | Kedua: hero, CTA penutup         |
+| Log in          | Masuk           | Navbar                           |
+| Read the docs   | Baca di Docs    | Halaman Fitur dan Integrasi      |
+| Contact us      | Hubungi kami    | Paket Enterprise, Tanya jawab    |
 
-### 5.3 CTA
+### 5.3 Microcopy
 
-| EN                   | ID                | Kapan dipakai              |
-| -------------------- | ----------------- | -------------------------- |
-| Request a demo       | Minta demo        | Utama, di hero dan penutup |
-| Explore capabilities | Jelajahi fitur    | Sekunder, di hero          |
-| Talk to us           | Diskusi kebutuhan | Setelah use case           |
-| See the presets      | Lihat preset      | Setelah section Preset     |
-
-### 5.4 Bullet manfaat (pendek, untuk kartu)
-
-**EN:** No code · Own your data · Any institution · One person, one record · Approvals that don't get lost · Numbers without SQL · Safe to change · On your server · Audit everything · Grows with your units
-
-**ID:** Tanpa koding · Data milik Anda · Untuk lembaga apa pun · Satu orang, satu catatan · Persetujuan tak hilang · Angka tanpa SQL · Aman diubah · Di server Anda · Semua tercatat · Tumbuh bersama unit Anda
-
-### 5.5 Microcopy penting
-
-| Tempat                 | EN                                                                              | ID                                                                           |
-| ---------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Dekat CTA              | Closed-source. Demo and access through [info@sekeco.id](mailto:info@sekeco.id). | Closed-source. Demo dan akses lewat [info@sekeco.id](mailto:info@sekeco.id). |
-| Di bawah katalog fitur | Some items are on the roadmap; they are marked as such.                         | Sebagian fitur masih dalam rencana dan ditandai demikian.                    |
-| Dekat AI               | AI is optional. The platform works fully without it.                            | AI opsional. Platform berjalan penuh tanpa AI.                               |
-| Dekat keamanan         | Data stays on your server. Backups and restores are part of the product.        | Data tetap di server Anda. Cadangan dan pemulihan bagian dari produk.        |
+| Tempat          | EN                                                        | ID                                                          |
+| --------------- | --------------------------------------------------------- | ----------------------------------------------------------- |
+| Dekat CTA       | Closed-source. Demo and quotes through info@sekeco.id.    | Closed-source. Demo dan penawaran lewat info@sekeco.id.     |
+| Di bawah katalog | Some items are on the roadmap; they are marked as such.  | Sebagian fitur masih dalam rencana dan ditandai demikian.   |
+| Dekat AI        | AI is optional. Mustaka works fully without it.           | AI opsional. Mustaka berjalan penuh tanpa AI.               |
 
 ---
 
 ## 6. Klaim & Batasan
 
-**Boleh diklaim (sudah ada di produk):**
+**Boleh diklaim:** semua baris berstatus `Tersedia` di bagian 4; closed-source; pasang sendiri atau Mustaka Cloud; preset Sekolah dan Kepegawaian; realtime, log lengkap, akses per orang, verifikasi dua langkah, cadangan harian, pembaruan yang kembali ke versi lama bila gagal.
 
-- Semua baris berstatus `Tersedia` di bagian 4.
-- Closed-source, siap dipakai, dipasang di server sendiri atau cloud terkelola.
-- Preset Sekolah dan Kepegawaian lengkap dengan workflow, formulir, dan dasbor.
-- Realtime tanpa polling, audit lengkap, RLS, 2FA, backup harian, update dengan rollback.
+**Jangan diklaim:**
 
-**Jangan diklaim (belum ada):**
-
-- Rollup field, loop/sub-workflow, tampilan kalender & galeri, passkey, laporan dasbor terjadwal, histogram/sebar/peta, UI multi-bahasa, label per organisasi (Kamus), simpan sebagai preset, PWA.
-- Angka pelanggan, harga, ROI, atau persentase penghematan yang belum diukur.
-- "Open source", "gratis", atau "tanpa batas pengguna" — belum ada dasar.
-- "AI otomatis mengubah data" — Asisten hanya mengusulkan dan menunggu konfirmasi.
-- "Data disinkronkan ke cloud" — default-nya data tetap di server Anda.
-
-**Aturan bahasa**
-
-- Nama modul dan istilah produk memakai istilah baku: Entity, Record, Field, Workflow, Tugas, Orang, Dasbor, Preset, Mode Developer, Bagikan, Log. Jangan diterjemahkan jadi "tabel", "dokumen", "alur", "dashboard", "template".
-- Istilah teknis yang sudah dikenal pengguna akhir (Workflow, Entity, Field, CSV, PDF) tetap bahasa Inggris.
+- Fitur berstatus `Menyusul` sebagai fitur hari ini.
+- Angka pelanggan, harga, ROI, persentase penghematan.
+- "Open source", "gratis", "tanpa batas pengguna".
+- "AI otomatis mengubah data". Asisten hanya mengusulkan dan menunggu persetujuan.
+- Lokasi server cloud, sertifikasi, atau enkripsi saat disimpan di cloud, sampai ada fakta resmi.
+- Integrasi bawaan selain Email (SMTP, Resend), HTTP Request, dan Webhook. Layanan lain ditulis "terhubung lewat HTTP atau Webhook".
 
 ---
 
@@ -713,21 +444,15 @@ Lewat [info@sekeco.id](mailto:info@sekeco.id).
 
 **Title**
 
-- EN: Mustaka — Low-code platform for administrative systems
-- ID: Mustaka — Platform low-code untuk sistem administrasi
+- EN: Mustaka: your data and your work in one place
+- ID: Mustaka: data dan pekerjaan Anda di satu tempat
 
 **Meta description**
 
-- EN (≤155): Build, run, and change your institution's admin system in the browser. Entities, approvals, workflows, dashboards, audit. Closed-source, on your server.
-- ID (≤155): Rakit, jalankan, dan ubah sistem administrasi lembaga Anda di browser. Entity, persetujuan, workflow, dasbor, audit. Closed-source, di server Anda.
+- EN: Tables, forms, approvals, tasks, and reports in one app, with an optional AI assistant. Your data stays yours, on your server or Mustaka Cloud.
+- ID: Tabel, formulir, persetujuan, tugas, dan laporan dalam satu aplikasi, dengan Asisten AI opsional. Data tetap milik Anda, di server sendiri atau Mustaka Cloud.
 
-**Open Graph**
-
-- OG title: Mustaka — your admin system, built by you
-- OG description: Low-code platform for administrative systems. School system included as a Preset. Any institution, no code.
-- OG image: tangkapan layar tabel data + dasbor dalam satu komposisi
-
-**Kata kunci alami (jangan dijejalkan):** low-code administrasi, sistem informasi sekolah, aplikasi administrasi lembaga, workflow persetujuan, dasbor tanpa SQL, platform administrasi on-premise.
+**Kata kunci alami:** aplikasi pengelolaan data, aplikasi persetujuan, aplikasi produktivitas tim, dasbor bisnis, aplikasi data privat, self-host.
 
 ---
 
