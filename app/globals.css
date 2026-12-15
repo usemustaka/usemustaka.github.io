@@ -322,3 +322,24 @@ button {
   font-size: clamp(2.4rem, 5vw, 4rem);
   letter-spacing: -0.03em;
 }
+
+/* every section's blocks rise in as they scroll into view, once per pass; still under reduced motion.
+   Pieces with their own entrance (bento cards, feature visuals) keep theirs. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main section > .container > *,
+    main > .container > *,
+    footer .container:not([aria-hidden]) > * {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}

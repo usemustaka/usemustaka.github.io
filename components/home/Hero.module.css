@@ -334,6 +334,21 @@
   }
 }
 
+/* a status that changes during the loop: still, only the first shows */
+.swap {
+  display: inline-grid;
+  margin-left: auto;
+}
+
+.swap > * {
+  grid-area: 1 / 1;
+  justify-self: end;
+}
+
+.swap > :last-child {
+  visibility: hidden;
+}
+
 /* ---------- the entrance, once on load; nothing moves under reduced motion */
 @media (prefers-reduced-motion: no-preference) {
   .stage {
@@ -374,4 +389,130 @@
 @keyframes rise {
   from { translate: 0 16px; opacity: 0; }
   to { translate: 0 0; opacity: 1; }
+}
+
+/* ---------- after the entrance each card keeps working, the way the real screen would */
+@media (prefers-reduced-motion: no-preference) {
+  /* every card floats a little, each on its own beat */
+  .card {
+    animation: bob 7s ease-in-out infinite;
+  }
+
+  .tr .card { animation-delay: -1.8s; }
+  .bl .card { animation-delay: -3.6s; }
+  .br .card { animation-delay: -5.2s; }
+
+  /* customers: the highlight walks down the rows, Arif's review turns Active */
+  .rows span {
+    animation: row-focus 6s ease-in-out infinite;
+  }
+
+  .rows span:nth-child(2) { animation-delay: -4s; }
+  .rows span:nth-child(3) { animation-delay: -2s; }
+
+  .swap > :last-child {
+    visibility: visible;
+  }
+
+  .swap > :first-child { animation: swap-old 6s steps(1) infinite; }
+  .swap > :last-child { animation: swap-new 6s steps(1) infinite; }
+
+  .tileCheck {
+    animation: tile-pop 6s ease-in-out infinite;
+  }
+
+  /* approval: the clock ticks, the deadline glows, Approve gets pressed */
+  .tileClock svg {
+    animation: tick 2s steps(2) infinite;
+  }
+
+  .tr .chip {
+    animation: glow 3s ease-in-out infinite;
+  }
+
+  .tr .actions b,
+  .bl .actions b {
+    animation: press 5s ease-in-out infinite;
+  }
+
+  /* assistant: the request goes out, the draft comes back */
+  .ask,
+  .bl .inner {
+    animation: arrive 8s ease-in-out infinite both;
+  }
+
+  .bl .inner { animation-delay: 1.2s; }
+  .bl .actions b { animation-delay: 2.4s; }
+
+  /* dashboard: the bars move with the numbers, the shield breathes */
+  .bars i {
+    transform-origin: bottom;
+    animation: wave 2.4s ease-in-out infinite alternate;
+  }
+
+  .bars i:nth-child(2) { animation-delay: -0.4s; }
+  .bars i:nth-child(3) { animation-delay: -0.8s; }
+  .bars i:nth-child(4) { animation-delay: -1.2s; }
+  .bars i:nth-child(5) { animation-delay: -1.6s; }
+  .bars i:nth-child(6) { animation-delay: -2s; }
+
+  .tileLock {
+    animation: breathe 4s ease-in-out infinite;
+  }
+}
+
+@keyframes bob {
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes row-focus {
+  0%, 30% { background: var(--brand-soft); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  36%, 100% { background: var(--surface-2); box-shadow: none; }
+}
+
+@keyframes swap-old {
+  0% { opacity: 1; }
+  45% { opacity: 0; }
+  95% { opacity: 1; }
+}
+
+@keyframes swap-new {
+  0% { opacity: 0; }
+  45% { opacity: 1; }
+  95% { opacity: 0; }
+}
+
+@keyframes tile-pop {
+  0%, 40% { scale: 1; }
+  46% { scale: 1.14; }
+  52%, 100% { scale: 1; }
+}
+
+@keyframes tick {
+  to { rotate: 12deg; }
+}
+
+@keyframes glow {
+  50% { box-shadow: 0 0 0 4px var(--brand-soft); }
+}
+
+@keyframes press {
+  0%, 60% { scale: 1; }
+  65% { scale: 0.9; }
+  72%, 100% { scale: 1; }
+}
+
+@keyframes arrive {
+  0% { opacity: 0; translate: 0 8px; }
+  10%, 86% { opacity: 1; translate: 0 0; }
+  96%, 100% { opacity: 0; translate: 0 0; }
+}
+
+@keyframes wave {
+  from { transform: scaleY(0.72); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes breathe {
+  50% { scale: 1.06; }
 }
