@@ -17,7 +17,8 @@ Mustaka is a general productivity and data app: easy for anyone, private by defa
 ## Visual system
 
 - Fonts via `next/font/google`: **Bricolage Grotesque** for headings, **Figtree** for body, navigation, and UI.
-- Brand colour `#1a4be0` for primary buttons, links, highlights, and the featured pricing plan; a lighter blue in dark mode.
+- Light mode: brand blue `#1a4be0` for primary buttons, links, highlights, and the featured pricing plan.
+- Dark mode takes its colours from the logo: near-black `#0b0c0e` ground and light `#eef0f3` ink for buttons and accents, no blue. The logo mark stays the same, drawn in the light ink.
 - Light and dark themes with `next-themes` (follows the system by default, toggle in the navbar, no flash).
 - Minimal hover effects: colour and border changes only. The bento slide-in runs once on scroll and is off under reduced motion.
 - Styling: `app/globals.css` for tokens and base elements, CSS Modules per component. No Tailwind, no scripts in `public/`.
