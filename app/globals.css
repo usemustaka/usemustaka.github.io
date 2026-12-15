@@ -36,19 +36,20 @@
   color-scheme: light;
 }
 
+/* dark takes its colours from the logo: the mark's near-black ground and its light ink, no blue */
 [data-theme='dark'] {
-  --bg: #0a0c11;
-  --bg-soft: #10131a;
-  --surface: #151922;
-  --surface-2: #1a1f2a;
-  --line: #252b37;
-  --line-strong: #353d4c;
-  --ink: #eef1f6;
-  --muted: #9aa2b1;
-  --brand: #7194ff;
-  --brand-hover: #8ea9ff;
-  --brand-ink: #0a0c11;
-  --brand-soft: rgb(113 148 255 / 0.14);
+  --bg: #0b0c0e;
+  --bg-soft: #111215;
+  --surface: #16171a;
+  --surface-2: #1c1d21;
+  --line: #26282d;
+  --line-strong: #36383e;
+  --ink: #eef0f3;
+  --muted: #9a9ea6;
+  --brand: #eef0f3;
+  --brand-hover: #ffffff;
+  --brand-ink: #0b0c0e;
+  --brand-soft: rgb(238 240 243 / 0.08);
   --ok: #4cc38a;
   --ok-soft: rgb(76 195 138 / 0.14);
   --warn: #f0a04b;
