@@ -6,7 +6,7 @@ import type { Tone } from '@/lib/site';
 import s from './Hub.module.css';
 
 type Node = { id: string; en: string; icon: IconName; x: number; y: number };
-export type Branch = Node & { tone: Tone; kids: Node[]; tag?: { id: string; en: string } };
+export type Branch = Node & { tone: Tone; kids: Node[] };
 
 // positions on a 1000 x 600 board; the core sits at 500, 300
 const CORE = { x: 500, y: 300 };
@@ -37,33 +37,31 @@ const curve = (a: { x: number; y: number }, b: { x: number; y: number }) => {
 
 const at = (n: { x: number; y: number }) => ({ '--x': `${n.x / 10}%`, '--y': `${n.y / 6}%` }) as CSSProperties;
 
-// what Mustaka talks to: Email is built in, everything else goes through HTTP Request or Webhook
-const BUILT = { id: 'Bawaan', en: 'Built in' };
-const HTTP = { id: 'Lewat HTTP', en: 'Through HTTP' };
-export const INTEGRATION_MAP: Branch[] = [
-  { id: 'Email', en: 'Email', icon: 'solar:letter-bold-duotone', tone: 'blue', tag: BUILT, x: 330, y: 190, kids: [
-    { id: 'SMTP', en: 'SMTP', icon: 'solar:server-square-bold-duotone', x: 130, y: 130 },
-    { id: 'Resend', en: 'Resend', icon: 'logos:resend-icon', x: 130, y: 250 },
-  ] },
-  { id: 'Data masuk', en: 'Incoming data', icon: 'solar:inbox-in-bold-duotone', tone: 'violet', tag: { id: 'Lewat Webhook', en: 'Through Webhook' }, x: 330, y: 410, kids: [
-    { id: 'Shopify', en: 'Shopify', icon: 'logos:shopify', x: 130, y: 350 },
-    { id: 'GitHub', en: 'GitHub', icon: 'logos:github-icon', x: 130, y: 470 },
-  ] },
-  { id: 'Chat', en: 'Chat', icon: 'solar:chat-round-dots-bold-duotone', tone: 'green', tag: HTTP, x: 670, y: 190, kids: [
-    { id: 'Slack', en: 'Slack', icon: 'logos:slack-icon', x: 870, y: 130 },
-    { id: 'WhatsApp', en: 'WhatsApp', icon: 'logos:whatsapp-icon', x: 870, y: 250 },
-  ] },
-  { id: 'Dokumen', en: 'Documents', icon: 'solar:document-text-bold-duotone', tone: 'amber', tag: HTTP, x: 670, y: 410, kids: [
-    { id: 'Google Drive', en: 'Google Drive', icon: 'logos:google-drive', x: 870, y: 350 },
-    { id: 'Notion', en: 'Notion', icon: 'logos:notion-icon', x: 870, y: 470 },
-  ] },
+// the apps Mustaka reaches through HTTP Request or Webhook, spaced round the core on an ellipse
+const APPS: [IconName, string, Tone][] = [
+  ['logos:google-gmail', 'Gmail', 'pink'],
+  ['logos:google-drive', 'Google Drive', 'amber'],
+  ['logos:google-calendar', 'Google Calendar', 'blue'],
+  ['logos:google-meet', 'Google Meet', 'green'],
+  ['logos:slack-icon', 'Slack', 'violet'],
+  ['logos:whatsapp-icon', 'WhatsApp', 'green'],
+  ['logos:telegram', 'Telegram', 'blue'],
+  ['logos:microsoft-teams', 'Microsoft Teams', 'indigo'],
+  ['logos:notion-icon', 'Notion', 'slate'],
+  ['logos:shopify', 'Shopify', 'green'],
+  ['logos:zoom-icon', 'Zoom', 'blue'],
+  ['logos:github-icon', 'GitHub', 'slate'],
 ];
+export const INTEGRATION_MAP: Branch[] = APPS.map(([icon, name, tone], i) => {
+  const a = ((-75 + i * 30) * Math.PI) / 180;
+  return { id: name, en: name, icon, tone, x: Math.round(500 + 390 * Math.cos(a)), y: Math.round(300 + 235 * Math.sin(a)), kids: [] };
+});
 
-/** Mustaka in the centre, four branches round it, each with two leaves: the presets map or the integrations map. */
+/** Mustaka in the centre, branches round it: four kinds of organisation with their data, or the apps it connects to. */
 export function Hub({ lang, branches, caption }: { lang: Lang; branches: Branch[]; caption: string }) {
   return (
     <figure className={s.hub} data-tone="violet">
-      <div className={s.board}>
+      <div className={s.board} data-flat={branches.every((b) => !b.kids.length) || undefined}>
         <svg className={s.lines} viewBox="0 0 1000 600" aria-hidden="true">
           {branches.map((b, i) => (
             <g key={b.id} data-tone={b.tone} style={{ '--d': `${i * -0.7}s` } as CSSProperties}>
@@ -83,7 +81,7 @@ export function Hub({ lang, branches, caption }: { lang: Lang; branches: Branch[
 
         {branches.map((b) => (
           <div key={b.id} className={s.branch} data-tone={b.tone}>
-            <span className={`${s.node} ${s.spoke}`} style={at(b)}><Icon name={b.icon} size={20} />{L(lang, b.id, b.en)}{b.tag && <small className={s.tag}>{L(lang, b.tag.id, b.tag.en)}</small>}</span>
+            <span className={b.kids.length ? `${s.node} ${s.spoke}` : s.node} style={at(b)}><Icon name={b.icon} size={20} />{L(lang, b.id, b.en)}</span>
             <div className={s.kids}>
               {b.kids.map((k) => (
                 <span key={k.id} className={s.node} style={at(k)}><Icon name={k.icon} size={18} />{L(lang, k.id, k.en)}</span>
