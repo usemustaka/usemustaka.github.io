@@ -185,7 +185,7 @@ function Privacy({ lang }: { lang: Lang }) {
           ))}
         </ul>
         <p className={s.privacyMore}>
-          <a className="link" href={href(lang, 'privacy')}>{L(lang, 'Baca Kebijakan Privasi', 'Read the Privacy Policy')} <Icon name="solar:arrow-right-linear" size={18} /></a>
+          <a className="link" href={href(lang, 'privacy')}>{L(lang, 'Privasi dan keamanan', 'Privacy and security')} <Icon name="solar:arrow-right-linear" size={18} /></a>
         </p>
       </div>
     </section>
