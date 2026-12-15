@@ -1189,7 +1189,7 @@
   color: var(--tone-ink, var(--ink));
 }
 
-/* ---------- the assistant's crew: three characters peeking up from the bottom edge */
+/* ---------- the assistant's crew: three bots peeking up from the bottom edge */
 .crew {
   position: absolute;
   right: 0;
@@ -1213,6 +1213,7 @@
 
 .eyes {
   transform-origin: center;
+  filter: drop-shadow(0 0 3px rgb(255 255 255 / 0.7));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1220,29 +1221,22 @@
   .dome { animation: crew-bob 4.2s ease-in-out -1.4s infinite; }
   .cube { animation: crew-bob 3.2s ease-in-out -0.8s infinite; }
 
-  /* each one blinks on its own beat */
-  .bean .eyes { animation: blink 5s ease-in-out -1s infinite; }
-  .dome .eyes { animation: blink 4s ease-in-out infinite; }
-  .cube .eyes { animation: blink 6s ease-in-out -3s infinite; }
-
-  .spark {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: spark 2.4s ease-in-out infinite;
-  }
+  /* the eyes glance about and blink, each bot on its own beat */
+  .bean .eyes { animation: look 6s ease-in-out -2s infinite; }
+  .dome .eyes { animation: look 5s ease-in-out infinite; }
+  .cube .eyes { animation: look 7s ease-in-out -4s infinite; }
 }
 
 @keyframes crew-bob {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-7px) rotate(-2deg); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
 }
 
-@keyframes blink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95% { transform: scaleY(0.1); }
-}
-
-@keyframes spark {
-  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
-  50% { transform: scale(0.7) rotate(45deg); opacity: 0.7; }
+@keyframes look {
+  0%, 20% { transform: translateX(0) scaleY(1); }
+  26%, 44% { transform: translateX(-3px) scaleY(1); }
+  50%, 70% { transform: translateX(3px) scaleY(1); }
+  76%, 88% { transform: translateX(0) scaleY(1); }
+  91% { transform: translateX(0) scaleY(0.1); }
+  94%, 100% { transform: translateX(0) scaleY(1); }
 }
