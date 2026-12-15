@@ -426,3 +426,26 @@ html.reveal [data-reveal][data-in] {
 .eyebrow svg {
   color: var(--tone-ink, currentColor);
 }
+
+/* ---------- theme switch: the new theme sweeps down from the top while icons rain ahead of it
+   (components/Theme.tsx). Only runs where view transitions exist and motion is welcome. */
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: theme-sweep 1.15s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+::view-transition-old(theme-rain) {
+  display: none;
+}
+
+::view-transition-new(theme-rain) {
+  animation: none;
+}
+
+@keyframes theme-sweep {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}

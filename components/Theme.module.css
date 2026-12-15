@@ -1,0 +1,39 @@
+/* the icons that fall while the theme changes; their own view-transition name keeps them live above the sweep */
+.rain {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: none;
+  view-transition-name: theme-rain;
+}
+
+.drop {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: 0 14px 28px -14px rgb(12 15 22 / 0.45);
+  color: var(--tone-ink, var(--brand));
+  scale: var(--z);
+  translate: -50% -80px;
+  animation: fall var(--t) cubic-bezier(0.3, 0, 0.7, 1) var(--d) forwards;
+}
+
+.drop > * {
+  display: grid;
+  color: var(--tone-ink, var(--brand));
+}
+
+@keyframes fall {
+  to {
+    translate: -50% calc(100vh + 80px);
+    rotate: var(--r);
+  }
+}
