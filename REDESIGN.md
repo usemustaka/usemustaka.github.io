@@ -24,7 +24,7 @@ Mustaka is a general productivity and data app: easy for anyone, private by defa
 - **Hero:** the headline holds an inline locked capsule (lock + running chevrons); the subtext highlights two words with chips (one pastel, one in the logo ink).
 - **Scroll reveal:** blocks start blurred and slightly low, then sharpen into place once, the first time they come into view (`components/Reveal.tsx`); groups marked `data-stagger` reveal their children one after another.
 - **Mega menu:** a full-width panel under the bar with every module (tone icons) on the left and an integrations card with a moving logo strip on the right; the page dims while it is open.
-- Light and dark themes with `next-themes` (follows the system by default, toggle in the navbar, no flash).
+- Light and dark themes with `next-themes` (follows the system by default, toggle in the navbar, no flash). Switching sweeps the new theme down from the top behind a rain of module icons (View Transitions, `components/Theme.tsx`); browsers without view transitions, and reduced motion, switch instantly.
 - Minimal hover effects: colour and border changes only. The bento slide-in runs once on scroll and is off under reduced motion.
 - Styling: `app/globals.css` for tokens and base elements, CSS Modules per component. No Tailwind, no scripts in `public/`.
 - No logo in the hero (it is already in the navbar). No folder imagery.

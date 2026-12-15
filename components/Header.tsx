@@ -37,6 +37,11 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
       label={L(lang, 'Ganti tema terang atau gelap', 'Switch light or dark theme')}
       sun={<Icon name="solar:sun-2-linear" size={20} />}
       moon={<Icon name="solar:moon-linear" size={20} />}
+      rain={[
+        ...MODULES.map((m) => <span key={m.slug} data-tone={m.tone}><Icon name={m.icon} size={24} /></span>),
+        <span key="sun" data-tone="amber"><Icon name="solar:sun-2-bold-duotone" size={24} /></span>,
+        <span key="moon" data-tone="indigo"><Icon name="solar:moon-stars-bold-duotone" size={24} /></span>,
+      ]}
     />
   );
 
