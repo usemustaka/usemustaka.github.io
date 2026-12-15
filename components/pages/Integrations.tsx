@@ -1,6 +1,7 @@
 import { Icon, type IconName } from '@/components/Icon';
 import { L, type Lang } from '@/lib/i18n';
 import { CONNECTED, LINKS, type Tone } from '@/lib/site';
+import { Hub, INTEGRATION_MAP } from './Hub';
 import s from './Integrations.module.css';
 
 /** The integrations section of the Features page: built-in services, services reached through HTTP or Webhook, and how to connect. */
@@ -25,11 +26,9 @@ export function Integrations({ lang }: { lang: Lang }) {
           <h2 className="h-section">{L(lang, 'Terhubung dengan layanan yang sudah Anda pakai.', 'Connect to the tools you already use.')}</h2>
           <p className="lead">{L(lang, 'Kirim email, terima data dari aplikasi lain, dan teruskan kabar ke tempat tim Anda bekerja.', 'Send email, take in data from other apps, and pass updates to wherever your team works.')}</p>
         </div>
-        <div className={s.cloud} aria-hidden="true" data-stagger>
-          {CONNECTED.slice(0, 12).map((c) => (
-            <span key={c.name} className={s.tile}><Icon name={c.icon} size={30} /></span>
-          ))}
-        </div>
+        <Hub lang={lang} branches={INTEGRATION_MAP} caption={L(lang,
+          'Email, HTTP Request, dan Webhook sudah bawaan. Layanan lain terhubung lewat HTTP Request atau Webhook, bukan integrasi bawaan.',
+          'Email, HTTP Request, and Webhook are built in. Other services connect through HTTP Request or Webhook; they are not built-in integrations.')} />
 
         <div className={s.sub}>
           <span className="eyebrow">{L(lang, 'Bawaan', 'Built in')}</span>

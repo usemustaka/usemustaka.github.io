@@ -121,6 +121,25 @@
   font-weight: 600;
 }
 
+/* brand logos keep their own colours, so on the dark board they sit on a small white plate */
+:global([data-theme='dark']) .node svg[data-logo] {
+  box-sizing: content-box;
+  padding: 3px;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.tag {
+  margin-left: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tone-bg);
+  color: var(--ink);
+  font-size: 0.72em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 /* on a phone the map becomes four cards: the branch on top, its data as chips */
 @media (max-width: 760px) {
   .board {

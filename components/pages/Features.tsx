@@ -4,7 +4,7 @@ import { AccessMock, AssistantMock, ChartMock, FlowMock, FormMock, InboxMock, Lo
 import { L, type Lang } from '@/lib/i18n';
 import { LINKS, MODULES } from '@/lib/site';
 import s from './Features.module.css';
-import { Hub } from './Hub';
+import { Hub, PRESET_MAP } from './Hub';
 import { Integrations } from './Integrations';
 
 type Preset = 'hr' | 'school';
@@ -162,7 +162,9 @@ export function Features({ lang }: { lang: Lang }) {
             <h2 className="h-section">{L(lang, 'Mulai dari contoh yang sudah jalan.', 'Start from an example that already works.')}</h2>
             <p className="lead">{L(lang, 'Preset membawa tabel, peran, alur, formulir, dan dasbor sekaligus. Setelah dipasang, semuanya bebas Anda ubah, dan preset bisa digabung.', 'A preset brings tables, roles, flows, forms, and dashboards in one go. Once installed, you can change everything, and presets can be combined.')}</p>
           </div>
-          <Hub lang={lang} />
+          <Hub lang={lang} branches={PRESET_MAP} caption={L(lang,
+            'Sekolah dan Kepegawaian adalah preset yang tersedia. Klinik dan Yayasan adalah contoh yang bisa Anda susun sendiri.',
+            'School and HR are the presets available. Clinic and Foundation are examples you can set up yourself.')} />
           <div className={s.presets} data-stagger>
             <article className={s.preset} data-tone="orange">
               <Icon name="solar:case-round-bold-duotone" size={32} className={s.presetIcon} />
