@@ -1,20 +1,38 @@
 import type { Metadata } from 'next';
-import { href, type Lang } from './i18n';
+import { href, L, type Lang } from './i18n';
 
-export function meta(page: string, title: string, description: string, og?: { title: string; description: string }): Metadata {
+export function meta(lang: Lang, page: string, title: string, description: string): Metadata {
   return {
     title,
     description,
-    openGraph: { type: 'website', title: og?.title ?? title, description: og?.description ?? description },
+    openGraph: { type: 'website', title, description, locale: L(lang, 'id_ID', 'en_GB') },
     twitter: { card: 'summary' },
-    alternates: { languages: { id: href('id', page), en: href('en', page) } },
+    alternates: { canonical: href(lang, page), languages: { id: href('id', page), en: href('en', page) } },
   };
 }
 
-export const homeMeta = (lang: Lang) => lang === 'en'
-  ? meta('index', 'Mustaka: the low-code platform for administrative systems',
-    "Build, run, and change your institution's admin system in the browser. Entities, approvals, workflows, dashboards, audit. Closed-source, on your server.",
-    { title: 'Mustaka: your admin system, built by you', description: 'Low-code platform for administrative systems. School system included as a Preset. Any institution, no code.' })
-  : meta('index', 'Mustaka: platform low-code untuk sistem administrasi lembaga',
-    'Rakit, jalankan, dan ubah sistem administrasi lembaga Anda di browser. Entity, persetujuan, workflow, dasbor, audit. Closed-source, di server Anda.',
-    { title: 'Mustaka: sistem administrasi yang Anda rakit sendiri', description: 'Platform low-code untuk sistem administrasi. Sistem sekolah tersedia sebagai Preset. Untuk lembaga apa pun, tanpa koding.' });
+export const homeMeta = (lang: Lang) => meta(lang, 'index',
+  L(lang, 'Mustaka: data dan pekerjaan Anda di satu tempat', 'Mustaka: your data and your work in one place'),
+  L(lang,
+    'Tabel, formulir, persetujuan, tugas, dan laporan dalam satu aplikasi, dengan Asisten AI opsional. Data tetap milik Anda, di server sendiri atau Mustaka Cloud.',
+    'Tables, forms, approvals, tasks, and reports in one app, with an optional AI assistant. Your data stays yours, on your server or Mustaka Cloud.'));
+
+export const featuresMeta = (lang: Lang) => meta(lang, 'features',
+  L(lang, 'Fitur Mustaka: data, workflow, formulir, tugas, dasbor, Asisten AI', 'Mustaka features: data, workflow, forms, tasks, dashboards, AI Assistant'),
+  L(lang,
+    'Lihat cara kerja setiap bagian Mustaka, preset siap pakai, dan katalog fitur lengkap.',
+    'See how every part of Mustaka works, the ready-made presets, and the full feature catalogue.'));
+
+export const integrationsMeta = (lang: Lang) => meta(lang, 'integrations',
+  L(lang, 'Integrasi Mustaka: email, webhook, dan layanan yang Anda pakai', 'Mustaka integrations: email, webhooks, and the tools you use'),
+  L(lang,
+    'Kirim email, terima data dari aplikasi lain, dan hubungkan Mustaka dengan layanan yang sudah Anda pakai.',
+    'Send email, receive data from other apps, and connect Mustaka to the tools you already use.'));
+
+export const privacyMeta = (lang: Lang) => meta(lang, 'privacy',
+  L(lang, 'Kebijakan Privasi Mustaka', 'Mustaka Privacy Policy'),
+  L(lang, 'Bagaimana Mustaka mengumpulkan, memakai, menyimpan, dan melindungi data Anda.', 'How Mustaka collects, uses, stores, and protects your data.'));
+
+export const legalMeta = (lang: Lang) => meta(lang, 'legal',
+  L(lang, 'Ketentuan Layanan Mustaka', 'Mustaka Terms of Service'),
+  L(lang, 'Ketentuan penggunaan Mustaka Cloud dan lisensi Mustaka Self-host.', 'The terms for using Mustaka Cloud and the Mustaka Self-host licence.'));

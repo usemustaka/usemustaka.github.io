@@ -1,0 +1,54 @@
+.wrap {
+  padding-block: 0 var(--section);
+}
+
+.card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: clamp(48px, 8vw, 96px) clamp(24px, 5vw, 64px);
+  overflow: hidden;
+  border-radius: 32px;
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgb(255 255 255 / 0.18), transparent 60%),
+    radial-gradient(60% 80% at 0% 100%, rgb(0 0 0 / 0.18), transparent 60%),
+    #1a4be0;
+  color: #fff;
+  text-align: center;
+}
+
+.card h2 {
+  max-width: 760px;
+}
+
+.card p {
+  max-width: 560px;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  opacity: 0.88;
+}
+
+.buttons {
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* on the brand ground both buttons stay readable in either theme */
+.primary {
+  background: #fff;
+  color: #1a4be0;
+}
+
+.primary:hover {
+  background: #e8eeff;
+}
+
+.secondary {
+  border-color: rgb(255 255 255 / 0.5);
+  color: #fff;
+}
+
+.secondary:hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.08);
+}
