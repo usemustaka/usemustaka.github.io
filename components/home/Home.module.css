@@ -7,17 +7,11 @@
 .laptopWrap {
   position: relative;
   margin-bottom: clamp(64px, 9vw, 112px);
-  perspective: 2200px;
 }
 
-/* Tilt sets --rx/--ry from the mouse; the lid opens as the laptop scrolls into view */
 .laptop {
   max-width: 1080px;
   margin-inline: auto;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
 }
 
 .lid {
@@ -33,33 +27,6 @@
   overflow: hidden;
   border-radius: clamp(4px, 0.8vw, 8px);
   container-type: inline-size;
-}
-
-/* a soft reflection that follows the mouse across the glass */
-.screen::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(40% 50% at var(--gx, 30%) var(--gy, 0%), rgb(255 255 255 / 0.16), transparent 70%);
-  pointer-events: none;
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .lid {
-      transform-origin: bottom;
-      animation: lid-open linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 45%;
-    }
-  }
-}
-
-@keyframes lid-open {
-  from {
-    transform: rotateX(-72deg);
-    filter: brightness(0.6);
-  }
 }
 
 /* the app mock is built in em; this makes it scale with the screen width */

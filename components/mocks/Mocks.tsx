@@ -40,7 +40,7 @@ export function AppWindow({ lang }: { lang: Lang }) {
           <span key={m.slug} className={s.sideItem} data-on={m.slug === 'data' || undefined}>
             <Icon name={m.icon} size={16} />
             {L(lang, m.name.id, m.name.en)}
-            {m.slug === 'tasks' && <em>5</em>}
+            {m.slug === 'tasks' && <em className={s.swap}><span>5</span><span>4</span></em>}
           </span>
         ))}
       </aside>
@@ -62,12 +62,17 @@ export function AppWindow({ lang }: { lang: Lang }) {
             <div key={c.name} className={s.trow} data-on={i === 0 || undefined}>
               <span className={s.who}><Avatar name={c.name} tone={c.tone} />{c.name}</span>
               <span>{c.city}</span>
-              <span><Status lang={lang} st={c.st} /></span>
-              <span className={s.num} data-edit={i === 1 || undefined}>{c.value}</span>
+              {i === 1
+                ? <span className={s.swap}><Status lang={lang} st={c.st} /><Status lang={lang} st="active" /></span>
+                : <span><Status lang={lang} st={c.st} /></span>}
+              {i === 0
+                ? <span className={`${s.num} ${s.editCell}`}><span className={s.swap}><span>{c.value}</span><span>13.150.000</span></span></span>
+                : <span className={s.num}>{c.value}</span>}
               <span className="muted">{c.at}</span>
             </div>
           ))}
         </div>
+        <span className={s.appToast}><Icon name="solar:check-circle-bold" size={14} />{L(lang, 'Tersimpan', 'Saved')}</span>
       </div>
       <div className={s.panel}>
         <div className={s.panelHead}>
@@ -82,11 +87,14 @@ export function AppWindow({ lang }: { lang: Lang }) {
           <dt>Status</dt><dd><Status lang={lang} st="active" /></dd>
         </dl>
         <ul className={s.history}>
+          <li className={s.newLog}><Icon name="solar:pen-new-square-bold-duotone" size={14} />{L(lang, 'Nilai diubah oleh Anda', 'Value changed by you')}<time>{L(lang, 'baru', 'now')}</time></li>
           <li><Icon name="solar:pen-new-square-bold-duotone" size={14} />{L(lang, 'Status diubah ke Aktif oleh Dedi', 'Status set to Active by Dedi')}<time>2m</time></li>
           <li><Icon name="solar:check-circle-bold" size={14} />{L(lang, 'Disetujui oleh Sari', 'Approved by Sari')}<time>1h</time></li>
           <li><Icon name="solar:clipboard-list-bold-duotone" size={14} />{L(lang, 'Masuk lewat formulir', 'Came in through a form')}<time>1d</time></li>
         </ul>
       </div>
+      {/* a pointer that works the screen: edits a value, saves it, approves a review */}
+      <span className={s.cursor} aria-hidden="true"><Icon name="solar:cursor-bold" size={22} /></span>
     </div>
   );
 }

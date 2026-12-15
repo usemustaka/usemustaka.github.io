@@ -6,7 +6,6 @@ import { LINKS } from '@/lib/site';
 import { Hero } from './Hero';
 import s from './Home.module.css';
 import { Questions } from './Questions';
-import { Tilt } from './Tilt';
 
 export function Home({ lang }: { lang: Lang }) {
   return (
@@ -26,12 +25,12 @@ export function Home({ lang }: { lang: Lang }) {
 function Showcase({ lang }: { lang: Lang }) {
   return (
     <div className={`container ${s.laptopWrap}`}>
-      <Tilt className={s.laptop}>
+      <div className={s.laptop}>
         <div className={s.lid}>
           <div className={s.screen}><AppWindow lang={lang} /></div>
         </div>
         <div className={s.base}><span /></div>
-      </Tilt>
+      </div>
     </div>
   );
 }
