@@ -1,9 +1,10 @@
+import type { ReactNode } from 'react';
 import { L, href, type Lang } from '@/lib/i18n';
 import { privacy, terms } from '@/lib/legal';
 import s from './LegalPage.module.css';
 
-/** The Privacy Policy or the Terms of Service: a table of contents beside the text. */
-export function LegalPage({ lang, doc }: { lang: Lang; doc: 'privacy' | 'terms' }) {
+/** The Privacy Policy or the Terms of Service: a table of contents beside the text. `head` replaces the plain title block. */
+export function LegalPage({ lang, doc, head }: { lang: Lang; doc: 'privacy' | 'terms'; head?: ReactNode }) {
   const d = (doc === 'privacy' ? privacy : terms)[lang];
   const other = doc === 'privacy'
     ? { label: L(lang, 'Ketentuan Layanan', 'Terms of Service'), url: href(lang, 'legal') }
@@ -11,12 +12,14 @@ export function LegalPage({ lang, doc }: { lang: Lang; doc: 'privacy' | 'terms' 
 
   return (
     <div className={`container ${s.page}`}>
-      <header className={s.head}>
-        <span className="eyebrow">{L(lang, 'Legal', 'Legal')}</span>
-        <h1 className="h-section">{d.title}</h1>
-        <p className="muted">{L(lang, 'Berlaku sejak', 'Effective')} {d.updated}</p>
-        <p className="lead">{d.intro}</p>
-      </header>
+      {head ?? (
+        <header className={s.head}>
+          <span className="eyebrow">{L(lang, 'Legal', 'Legal')}</span>
+          <h1 className="h-section">{d.title}</h1>
+          <p className="muted">{L(lang, 'Berlaku sejak', 'Effective')} {d.updated}</p>
+          <p className="lead">{d.intro}</p>
+        </header>
+      )}
       <div className={s.body}>
         <nav className={s.toc} aria-label={L(lang, 'Daftar isi', 'Contents')}>
           <p>{L(lang, 'Daftar isi', 'Contents')}</p>

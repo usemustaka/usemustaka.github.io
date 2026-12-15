@@ -42,10 +42,12 @@ Mustaka is a general productivity and data app: easy for anyone, private by defa
 
 Indonesian stays at `/`, English at `/en/` (switch in `lib/i18n.ts` if that changes).
 
-**Navbar:** left: Product (dropdown with every module), Integrations, Pricing. Right: Docs, language, theme toggle, Log in, Get started.
+**Navbar:** left: Product (dropdown with every module), Integrations, Pricing, Privacy. Right: Docs, language, theme toggle, Log in, Get started.
 **Footer:** sitemap with Product, Platform, Resources, Company columns and the language switch.
 
 **Home order:** Hero (headline, CTAs, laptop mockup) → explanation with three benefits → compact bento (8 cards, caption under each card, no section heading, order-first) → AI Assistant → Privacy → Pricing (Cloud featured, no numbers) → Questions (two-column card grid, every answer visible) → CTA → footer. No comparison section, no integrations on Home.
+
+**Privacy:** the policy page opens on the hero's dotted stage ("Your data, your rules." with the policy intro), then the six privacy promises from Home, each linking to the policy section that explains it, then the full policy beside a sticky table of contents. The footer's Platform column links it as "Privacy and security"; the Company column links the policy text (`#policy`).
 
 **Features:** each module has a benefit line, three "how it works" steps, a mock, related presets, and a "Read the docs" link; two preset cards; the full catalogue (from `mustaka.md` section 4) at the bottom.
 

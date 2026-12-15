@@ -35,6 +35,7 @@ export function Footer({ lang, page }: { lang: Lang; page: string }) {
         { label: L(lang, 'Preset siap pakai', 'Ready-made presets'), url: `${features}#presets` },
         { label: L(lang, 'Katalog fitur', 'Feature catalogue'), url: `${features}#catalogue` },
         { label: L(lang, 'Integrasi', 'Integrations'), url: href(lang, 'integrations') },
+        { label: L(lang, 'Privasi dan keamanan', 'Privacy and security'), url: href(lang, 'privacy') },
         { label: L(lang, 'Harga', 'Pricing'), url: href(lang, 'index', '#pricing') },
       ],
     },
@@ -52,7 +53,7 @@ export function Footer({ lang, page }: { lang: Lang; page: string }) {
       links: [
         { label: L(lang, 'Kontak', 'Contact'), url: `mailto:${LINKS.email}` },
         { label: L(lang, 'Minta demo', 'Request a demo'), url: LINKS.demo },
-        { label: L(lang, 'Kebijakan Privasi', 'Privacy Policy'), url: href(lang, 'privacy') },
+        { label: L(lang, 'Kebijakan Privasi', 'Privacy Policy'), url: href(lang, 'privacy', '#policy') },
         { label: L(lang, 'Ketentuan Layanan', 'Terms of Service'), url: href(lang, 'legal') },
       ],
     },

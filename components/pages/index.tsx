@@ -6,6 +6,7 @@ import { featuresMeta, homeMeta, integrationsMeta, legalMeta, privacyMeta } from
 import { Features } from './Features';
 import { Integrations } from './Integrations';
 import { LegalPage } from './LegalPage';
+import { Privacy } from './Privacy';
 
 export const SUBPAGES = ['features', 'integrations', 'privacy', 'legal'];
 
@@ -20,7 +21,7 @@ export function pageMeta(lang: Lang, page: string): Metadata {
 function Body({ lang, page }: { lang: Lang; page: string }) {
   if (page === 'features') return <Features lang={lang} />;
   if (page === 'integrations') return <Integrations lang={lang} />;
-  if (page === 'privacy') return <LegalPage lang={lang} doc="privacy" />;
+  if (page === 'privacy') return <Privacy lang={lang} />;
   if (page === 'legal') return <LegalPage lang={lang} doc="terms" />;
   return <Home lang={lang} />;
 }
