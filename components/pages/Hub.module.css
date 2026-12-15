@@ -112,6 +112,7 @@
 }
 
 .node svg {
+  flex: none; /* a node near the edge must not squeeze its icon away */
   color: var(--tone-ink, var(--brand));
 }
 
@@ -127,17 +128,6 @@
   padding: 3px;
   border-radius: 6px;
   background: #fff;
-}
-
-.tag {
-  margin-left: 2px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--tone-bg);
-  color: var(--ink);
-  font-size: 0.72em;
-  font-weight: 600;
-  white-space: nowrap;
 }
 
 /* on a phone the map becomes four cards: the branch on top, its data as chips */
@@ -187,5 +177,28 @@
   .kids .node {
     box-shadow: none;
     background: var(--surface-2);
+  }
+}
+
+/* a map of apps only: on a phone the core on top, the apps in two columns */
+@media (max-width: 760px) {
+  .board[data-flat] {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .board[data-flat] .core {
+    grid-column: 1 / -1;
+  }
+
+  .board[data-flat] .branch {
+    display: contents;
+  }
+
+  .board[data-flat] .kids {
+    display: none;
+  }
+
+  .board[data-flat] .node {
+    justify-content: flex-start;
   }
 }

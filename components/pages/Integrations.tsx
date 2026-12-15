@@ -27,8 +27,8 @@ export function Integrations({ lang }: { lang: Lang }) {
           <p className="lead">{L(lang, 'Kirim email, terima data dari aplikasi lain, dan teruskan kabar ke tempat tim Anda bekerja.', 'Send email, take in data from other apps, and pass updates to wherever your team works.')}</p>
         </div>
         <Hub lang={lang} branches={INTEGRATION_MAP} caption={L(lang,
-          'Email, HTTP Request, dan Webhook sudah bawaan. Layanan lain terhubung lewat HTTP Request atau Webhook, bukan integrasi bawaan.',
-          'Email, HTTP Request, and Webhook are built in. Other services connect through HTTP Request or Webhook; they are not built-in integrations.')} />
+          'Aplikasi di atas terhubung lewat HTTP Request atau Webhook, bukan integrasi bawaan.',
+          'These apps connect through HTTP Request or Webhook; they are not built-in integrations.')} />
 
         <div className={s.sub}>
           <span className="eyebrow">{L(lang, 'Bawaan', 'Built in')}</span>
