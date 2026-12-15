@@ -82,8 +82,9 @@ export function Hero({ lang }: { lang: Lang }) {
             </span>
           </h1>
           <p className={s.sub}>
-            <mark className={s.markSoft}>{L(lang, 'Tabel,', 'Tables,')}</mark>
-            {L(lang, ' formulir, persetujuan, tugas, dan ', ' forms, approvals, tasks, and ')}
+            {L(lang, 'Catat, atur, dan pakai data Anda sendiri: ', 'Record, organise, and use your own data: ')}
+            <mark className={s.markSoft}>{L(lang, 'tabel', 'tables')}</mark>
+            {L(lang, ', formulir, persetujuan, tugas, dan ', ', forms, approvals, tasks, and ')}
             <mark className={s.markDark}>{L(lang, 'laporan', 'reports')}</mark>
             {L(lang,
               ' dalam satu aplikasi. Anda yang memegang datanya, Anda yang menentukan siapa boleh melihat.',
