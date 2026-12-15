@@ -118,9 +118,9 @@ export function Features({ lang }: { lang: Lang }) {
             <h1 className="h-page">{L(lang, 'Semua yang Anda butuhkan untuk mengelola data dan pekerjaan.', 'Everything you need to run your data and your work.')}</h1>
             <p className="lead">{L(lang, 'Setiap bagian Mustaka, cara kerjanya, dan contoh siap pakai untuk memulai.', 'Every part of Mustaka, how it works, and ready-made examples to start from.')}</p>
           </div>
-          <nav className={s.jump} aria-label={L(lang, 'Lompat ke fitur', 'Jump to a feature')}>
+          <nav className={s.jump} data-stagger aria-label={L(lang, 'Lompat ke fitur', 'Jump to a feature')}>
             {MODULES.map((m) => (
-              <a key={m.slug} href={`#${m.slug}`}><Icon name={m.icon} size={18} />{L(lang, m.name.id, m.name.en)}</a>
+              <a key={m.slug} href={`#${m.slug}`} data-tone={m.tone}><Icon name={m.icon} size={18} />{L(lang, m.name.id, m.name.en)}</a>
             ))}
           </nav>
         </div>
@@ -132,7 +132,7 @@ export function Features({ lang }: { lang: Lang }) {
           <section key={m.slug} id={m.slug} className={`${s.feature} ${i % 2 ? 'section--soft' : ''}`}>
             <div className={`container ${s.row}`} data-flip={i % 2 || undefined}>
               <div className={s.text}>
-                <span className={s.name}><span className={s.nameIcon}><Icon name={m.icon} size={20} /></span>{L(lang, m.name.id, m.name.en)}</span>
+                <span className={s.name}><span className={s.nameIcon} data-tone={m.tone}><Icon name={m.icon} size={20} /></span>{L(lang, m.name.id, m.name.en)}</span>
                 <h2>{x.benefit}</h2>
                 <ol className={s.steps}>
                   {x.steps.map((step, n) => (
@@ -159,18 +159,18 @@ export function Features({ lang }: { lang: Lang }) {
             <h2 className="h-section">{L(lang, 'Mulai dari contoh yang sudah jalan.', 'Start from an example that already works.')}</h2>
             <p className="lead">{L(lang, 'Preset membawa tabel, peran, alur, formulir, dan dasbor sekaligus. Setelah dipasang, semuanya bebas Anda ubah, dan preset bisa digabung.', 'A preset brings tables, roles, flows, forms, and dashboards in one go. Once installed, you can change everything, and presets can be combined.')}</p>
           </div>
-          <div className={s.presets}>
-            <article className={s.preset}>
+          <div className={s.presets} data-stagger>
+            <article className={s.preset} data-tone="orange">
               <Icon name="solar:case-round-bold-duotone" size={32} className={s.presetIcon} />
               <h3>{presetName.hr}</h3>
               <p className="muted">{L(lang, 'Data karyawan, pengajuan cuti, dan absensi. Lengkap dengan peran Admin, Atasan, dan Karyawan, tiga alur contoh, formulir cuti, dan dasbor.', 'Employee records, leave requests, and attendance. Comes with Admin, Manager, and Employee roles, three example flows, a leave form, and a dashboard.')}</p>
             </article>
-            <article className={s.preset}>
+            <article className={s.preset} data-tone="blue">
               <Icon name="solar:square-academic-cap-bold-duotone" size={32} className={s.presetIcon} />
               <h3>{presetName.school}</h3>
               <p className="muted">{L(lang, 'Data siswa, pegawai, kelas, dan perizinan. Lengkap dengan peran, tujuh alur contoh, tiga formulir, dan dua dasbor.', 'Students, staff, classes, and permissions. Comes with roles, seven example flows, three forms, and two dashboards.')}</p>
             </article>
-            <article className={`${s.preset} ${s.presetOwn}`}>
+            <article className={`${s.preset} ${s.presetOwn}`} data-tone="violet">
               <Icon name="solar:widget-add-bold-duotone" size={32} className={s.presetIcon} />
               <h3>{L(lang, 'Susun sendiri', 'Build your own')}</h3>
               <p className="muted">{L(lang, 'Mulai dari kosong untuk kebutuhan apa pun: penjualan, stok, layanan pelanggan, kegiatan, dan lainnya.', 'Start from scratch for anything: sales, stock, customer service, events, and more.')}</p>
@@ -186,9 +186,9 @@ export function Features({ lang }: { lang: Lang }) {
             <h2 className="h-section">{L(lang, 'Katalog fitur lengkap.', 'The full feature catalogue.')}</h2>
             <p className="lead">{L(lang, 'Sebagian fitur masih dalam rencana dan ditandai demikian.', 'Some items are on the roadmap; they are marked as such.')}</p>
           </div>
-          <div className={s.catalogue}>
+          <div className={s.catalogue} data-stagger>
             {groups.map((g) => (
-              <details key={g.gid} className={s.group}>
+              <details key={g.gid} className={s.group} data-tone={g.tone}>
                 <summary>
                   <Icon name={g.icon} size={22} className={s.groupIcon} />
                   <span>{L(lang, g.id, g.en)}</span>

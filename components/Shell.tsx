@@ -5,6 +5,7 @@ import '@/app/globals.css';
 import type { Lang } from '@/lib/i18n';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { Reveal } from './Reveal';
 import { ThemeProvider } from './Theme';
 
 const heading = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' });
@@ -28,6 +29,10 @@ export const siteMetadata: Metadata = {
 export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
     <html lang={lang} className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        {/* turns the scroll reveal on before the first paint (see globals.css); no JS, no reveal, nothing hidden */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('reveal')" }} />
+      </head>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
@@ -42,6 +47,7 @@ export function SitePage({ lang, page, children }: { lang: Lang; page: string; c
       <Header lang={lang} page={page} />
       <main id="main">{children}</main>
       <Footer lang={lang} page={page} />
+      <Reveal />
     </>
   );
 }

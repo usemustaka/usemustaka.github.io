@@ -980,13 +980,7 @@
     animation: nudge 4s ease-in-out infinite;
   }
 
-  @supports (animation-timeline: view()) {
-    .bars span:not([data-on]) {
-      animation: grow linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 40%;
-    }
-  }
+  
 }
 
 @keyframes caret {
@@ -1011,6 +1005,13 @@
 
 @keyframes dash {
   to { background-position: 0 8px; }
+}
+
+/* the bars grow once their card has been revealed */
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-in]) .bars span:not([data-on]) {
+    animation: grow 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+  }
 }
 
 @keyframes grow {
@@ -1177,4 +1178,9 @@
   0%, 32% { max-height: 0; margin-bottom: -0.7em; opacity: 0; }
   36%, 92% { max-height: 2em; margin-bottom: 0; opacity: 1; }
   96%, 100% { max-height: 0; margin-bottom: -0.7em; opacity: 0; }
+}
+
+/* tones: the app's sidebar icons wear their module colour */
+.sideItem svg {
+  color: var(--tone-ink, currentColor);
 }

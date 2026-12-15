@@ -31,7 +31,7 @@
   text-align: center;
 }
 
-.pill {
+.badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -43,19 +43,92 @@
   font-weight: 600;
 }
 
-.pill svg {
-  color: var(--brand);
+.badge svg {
+  color: #16a34a;
 }
 
 .title {
   font-size: clamp(2.6rem, 5.4vw, 5rem);
   letter-spacing: -0.035em;
-  line-height: 1.04;
+  line-height: 1.08;
 }
 
-.title span {
+.line {
   display: block;
-  color: var(--muted);
+}
+
+/* the capsule sits inside the line of type, sized in em so it follows the headline */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.08em;
+  height: 0.84em;
+  padding: 0.07em 0.22em 0.07em 0.07em;
+  margin-right: 0.04em;
+  border-radius: 999px;
+  background: #0b0c0e;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  vertical-align: -0.1em;
+}
+
+.lock {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: #4ade80;
+  color: #0b0c0e;
+}
+
+.lock svg {
+  width: 58%;
+  height: 58%;
+}
+
+.chevrons {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: #4ade80;
+}
+
+.chevrons svg {
+  width: 0.36em;
+  height: 0.36em;
+  margin-left: -0.08em;
+}
+
+/* the chevrons run toward the lock's far side, one after another */
+@media (prefers-reduced-motion: no-preference) {
+  .chevrons svg {
+    animation: chevron 1.4s ease-in-out infinite;
+  }
+
+  .chevrons svg:nth-child(2) { animation-delay: 0.18s; }
+  .chevrons svg:nth-child(3) { animation-delay: 0.36s; }
+}
+
+@keyframes chevron {
+  0%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+
+.markSoft,
+.markDark {
+  padding: 0.04em 0.42em 0.08em;
+  border-radius: 0.45em;
+  font-weight: 600;
+}
+
+.markSoft {
+  background: #efe4ff;
+  color: #0b0c0e;
+}
+
+.markDark {
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .sub {
@@ -515,4 +588,10 @@
 
 @keyframes breathe {
   50% { scale: 1.06; }
+}
+
+/* tones */
+.cardHead svg,
+.tile {
+  color: var(--tone-ink, var(--brand));
 }
