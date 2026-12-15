@@ -12,7 +12,7 @@ bun run build     # static site in out/
 
 - `app/(id)` and `app/(en)`: one root layout per language; the routes are `/`, `/<page>/`, `/en/`, `/en/<page>/` for the pages `features`, `integrations`, `privacy`, `legal`.
 - `app/globals.css`: design tokens (light and dark), base elements, buttons. Every component has its own CSS Module.
-- `components/Shell.tsx`: fonts (`next/font`), theme provider (`next-themes`), and the page frame. `Header`, `Footer`, `LangSwitch`, `Cta` are shared.
+- `components/Shell.tsx`: fonts (`next/font`), theme provider (`next-themes`), and the page frame. `Header`, `Footer` (with the closing call to action), and `LangSwitch` are shared.
 - `components/Icon.tsx`: every icon, drawn at build time from Iconify Solar (interface) and Iconify logos (brands). Server components only.
 - `components/home/`: the home page. `components/pages/`: features, integrations, and the legal pages, plus the page registry (`index.tsx`).
 - `components/mocks/`: HTML stand-ins for product screenshots.

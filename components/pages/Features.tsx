@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { Cta } from '@/components/Cta';
 import { Icon } from '@/components/Icon';
 import { AccessMock, AssistantMock, ChartMock, FlowMock, FormMock, InboxMock, LogMock, PeopleMock, TableMock } from '@/components/mocks/Mocks';
 import { catalogue } from '@/lib/catalogue';
@@ -210,7 +209,6 @@ export function Features({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <Cta lang={lang} />
     </>
   );
 }

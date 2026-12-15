@@ -1,26 +1,46 @@
+/* the hero's dotted card again: the closing call to action, the sitemap with arrows, the product's tiles scattered across the middle */
 .footer {
-  border-top: 1px solid var(--line);
-  background: var(--bg-soft);
-  padding-top: clamp(56px, 8vw, 88px);
+  padding: 8px 16px 16px;
 }
 
-.grid {
+.board {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 24px);
+  padding-top: clamp(48px, 7vw, 88px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(color-mix(in srgb, var(--ink) 11%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    var(--bg-soft);
+  overflow: hidden;
+}
+
+.top {
   display: grid;
-  grid-template-columns: minmax(240px, 1fr) 2.6fr;
-  gap: 48px;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(40px, 6vw, 88px);
 }
 
-.brand {
+.cta {
   display: grid;
   align-content: start;
-  gap: 18px;
-  max-width: 300px;
+  gap: 20px;
+}
+
+.cta h2 {
+  max-width: 14ch;
+}
+
+.cta .lead {
+  max-width: 44ch;
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  width: fit-content;
   font-family: var(--font-heading);
   font-size: 1.3rem;
   font-weight: 700;
@@ -31,41 +51,110 @@
   height: auto;
 }
 
-.cols {
+.note {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.links {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 40px;
+  align-content: start;
+  padding-top: 8px;
 }
 
 .title {
-  margin-bottom: 14px;
-  font-size: 0.875rem;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.8rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.cols ul {
+.links ul {
   display: grid;
-  gap: 10px;
+  gap: 2px;
   list-style: none;
 }
 
-.cols a {
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  font-size: 0.95rem;
+}
+
+.arrow {
   color: var(--muted);
-  font-size: 0.925rem;
   transition: color 0.15s;
 }
 
-.cols a:hover {
+.links a:hover .arrow {
+  color: var(--brand);
+}
+
+.tiles {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  margin-block: 40px 16px;
+}
+
+.tile {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  rotate: var(--r);
+  box-shadow: 0 22px 30px -16px rgb(12 15 22 / 0.32), 0 2px 4px rgb(12 15 22 / 0.06);
+  color: var(--brand);
+}
+
+.tile b {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
   color: var(--ink);
+}
+
+/* the tiles pop in as the board scrolls into view, once; still under reduced motion */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tile {
+      animation: pop linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0;
+    opacity: 0;
+  }
+
+  60% {
+    opacity: 1;
+  }
 }
 
 .base {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-top: 56px;
-  padding-block: 24px 32px;
+  gap: 12px 24px;
+  padding-block: 20px 28px;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.875rem;
@@ -76,11 +165,36 @@
 }
 
 @media (max-width: 960px) {
-  .grid {
+  .top {
     grid-template-columns: 1fr;
   }
 
-  .cols {
-    grid-template-columns: repeat(2, 1fr);
+  .tile {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+  }
+
+  .tile svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer {
+    padding: 6px 8px 8px;
+  }
+
+  .board {
+    border-radius: 22px;
+  }
+
+  .tiles {
+    min-height: 220px;
+  }
+
+  .tile:nth-child(n + 8) {
+    display: none;
   }
 }
