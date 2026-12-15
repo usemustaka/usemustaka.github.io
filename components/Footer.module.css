@@ -10,9 +10,7 @@
   padding-top: clamp(48px, 7vw, 88px);
   border: 1px solid var(--line);
   border-radius: 28px;
-  background:
-    radial-gradient(color-mix(in srgb, var(--ink) 11%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px,
-    var(--bg-soft);
+  background: var(--dots), var(--bg-soft);
   overflow: hidden;
 }
 

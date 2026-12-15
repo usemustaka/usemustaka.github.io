@@ -33,6 +33,8 @@
   --gutter: clamp(20px, 4vw, 40px);
   --section: clamp(72px, 10vw, 128px);
   --header-h: 64px;
+  /* the dotted paper of the hero, the footer, and every product visual */
+  --dots: radial-gradient(color-mix(in srgb, var(--ink) 11%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px;
 
   color-scheme: light;
 }
