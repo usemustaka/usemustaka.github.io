@@ -2,25 +2,26 @@
    Everything else lives in a CSS Module next to its component. */
 
 :root {
+  /* both themes take their colours from the logo: its dark ink #0b0c0e and its light ground #eef0f3; no blue */
   --bg: #ffffff;
-  --bg-soft: #f4f6f9;
+  --bg-soft: #f4f5f7;
   --surface: #ffffff;
-  --surface-2: #f8f9fb;
-  --line: #e4e7ec;
-  --line-strong: #cfd4dc;
-  --ink: #0c0f16;
-  --muted: #586070;
-  --brand: #1a4be0;
-  --brand-hover: #153dba;
+  --surface-2: #f8f8f9;
+  --line: #e5e6e9;
+  --line-strong: #cfd1d5;
+  --ink: #0b0c0e;
+  --muted: #5f6269;
+  --brand: #0b0c0e;
+  --brand-hover: #2a2c31;
   --brand-ink: #ffffff;
-  --brand-soft: #ebf0ff;
+  --brand-soft: #eef0f3;
   --ok: #18794e;
   --ok-soft: #e6f6ee;
   --warn: #a35200;
   --warn-soft: #fff1e0;
   --danger: #c4302b;
-  --shadow: 0 1px 2px rgb(12 15 22 / 0.06), 0 8px 24px rgb(12 15 22 / 0.06);
-  --shadow-lg: 0 2px 6px rgb(12 15 22 / 0.06), 0 30px 60px -20px rgb(12 15 22 / 0.25);
+  --shadow: 0 1px 2px rgb(11 12 14 / 0.06), 0 8px 24px rgb(11 12 14 / 0.06);
+  --shadow-lg: 0 2px 6px rgb(11 12 14 / 0.06), 0 30px 60px -20px rgb(11 12 14 / 0.25);
 
   --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
@@ -36,7 +37,7 @@
   color-scheme: light;
 }
 
-/* dark takes its colours from the logo: the mark's near-black ground and its light ink, no blue */
+/* dark: the logo inverted, its dark ink as the ground and its light colour for text and buttons */
 [data-theme='dark'] {
   --bg: #0b0c0e;
   --bg-soft: #111215;

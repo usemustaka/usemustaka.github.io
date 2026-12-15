@@ -6,11 +6,17 @@
 .laptopWrap {
   position: relative;
   margin-bottom: clamp(64px, 9vw, 112px);
+  perspective: 2200px;
 }
 
+/* Tilt sets --rx/--ry from the mouse; the lid opens as the laptop scrolls into view */
 .laptop {
   max-width: 1080px;
   margin-inline: auto;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 
 .lid {
@@ -21,10 +27,38 @@
 }
 
 .screen {
+  position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: clamp(4px, 0.8vw, 8px);
   container-type: inline-size;
+}
+
+/* a soft reflection that follows the mouse across the glass */
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(40% 50% at var(--gx, 30%) var(--gy, 0%), rgb(255 255 255 / 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lid {
+      transform-origin: bottom;
+      animation: lid-open linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+
+@keyframes lid-open {
+  from {
+    transform: rotateX(-72deg);
+    filter: brightness(0.6);
+  }
 }
 
 /* the app mock is built in em; this makes it scale with the screen width */
@@ -105,28 +139,33 @@
 }
 
 .bento {
+  /* each card owns two rows, its visual and its caption, through subgrid: the visuals of one row end on the same
+     line and the captions start on the same line, whatever the caption length */
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(220px, auto) auto);
   grid-template-areas:
     'data data flow ai'
+    'data data flow ai'
     'chart inbox form ai'
+    'chart inbox form ai'
+    'access access log log'
     'access access log log';
-  gap: 20px;
+  column-gap: 20px;
+  row-gap: 14px;
 }
 
 .cell {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: grid;
+  grid-template-rows: subgrid;
   margin: 0;
   min-width: 0;
 }
 
 .visual {
-  flex: 1;
   display: grid;
   place-items: center;
-  min-height: 200px;
+  min-width: 0;
   padding: 24px;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
@@ -134,15 +173,18 @@
   overflow: hidden;
 }
 
+/* the assistant spans two card rows: its visual takes three tracks, its caption the last */
+.cell:has(> [data-accent]) > .visual {
+  grid-row: 1 / span 3;
+}
+
 .visual[data-accent] {
   border-color: transparent;
-  background:
-    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 60%),
-    var(--brand-soft);
+  background: var(--brand-soft);
 }
 
 .cell figcaption {
-  padding-inline: 4px;
+  padding: 0 4px 22px;
 }
 
 .cell h3 {
@@ -217,8 +259,7 @@
   padding: clamp(24px, 5vw, 56px);
   border-radius: 32px;
   background:
-    radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--brand) 35%, transparent), transparent 65%),
-    radial-gradient(70% 60% at 0% 100%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 65%),
+    radial-gradient(color-mix(in srgb, var(--ink) 11%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px,
     var(--bg-soft);
 }
 
@@ -349,14 +390,19 @@
 /* ---------- responsive */
 @media (max-width: 1080px) {
   .bento {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(200px, auto) auto);
     grid-template-areas:
       'data data'
+      'data data'
+      'flow ai'
       'flow ai'
       'chart ai'
+      'chart ai'
       'inbox form'
-      'access access'
-      'log log';
+      'inbox form'
+      'access log'
+      'access log';
   }
 }
 
@@ -385,11 +431,17 @@
   }
 
   .bento {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     grid-template-areas: none;
   }
 
   .bento .cell {
     grid-area: auto !important;
+    grid-row: span 2 !important;
+  }
+
+  .cell:has(> [data-accent]) > .visual {
+    grid-row: auto;
   }
 }
