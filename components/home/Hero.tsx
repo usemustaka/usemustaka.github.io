@@ -94,7 +94,7 @@ export function Hero({ lang }: { lang: Lang }) {
               {L(lang, 'Mulai sekarang', 'Get started')}
               <span className="btn__icon"><Icon name="solar:arrow-right-up-linear" size={18} /></span>
             </a>
-            <a className="btn btn--secondary btn--lg" href={L(lang, LINKS.demo.id, LINKS.demo.en)}>{L(lang, 'Minta demo', 'Request a demo')}</a>
+            <a className="btn btn--secondary btn--lg" href={LINKS.demo}>{L(lang, 'Minta demo', 'Request a demo')}</a>
           </div>
           <ul className={s.points}>
             <li>{L(lang, 'Untuk kebutuhan apa pun', 'For any kind of work')}</li>
