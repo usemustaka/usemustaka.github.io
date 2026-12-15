@@ -24,39 +24,6 @@
   font-size: clamp(1.4rem, 2.2vw, 1.8rem);
 }
 
-.builtIn {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-
-.card {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-}
-
-.card h4 {
-  margin-top: 10px;
-  font-size: 1.2rem;
-}
-
-.logo {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #fff;
-  color: var(--brand);
-}
-
-
 .grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -150,10 +117,6 @@
 }
 
 @media (max-width: 1000px) {
-  .builtIn {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -169,17 +132,7 @@
   }
 }
 
-@media (max-width: 480px) {
-  .builtIn {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* tones: the plate stays white in both themes, so the icon takes the plain tone */
-.logo {
-  color: var(--tone, var(--brand));
-}
-
+/* tones */
 .stepIcon {
   color: var(--tone-ink, var(--brand));
 }

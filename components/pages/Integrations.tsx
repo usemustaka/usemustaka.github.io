@@ -4,14 +4,8 @@ import { CONNECTED, LINKS, type Tone } from '@/lib/site';
 import { Hub, INTEGRATION_MAP } from './Hub';
 import s from './Integrations.module.css';
 
-/** The integrations section of the Features page: built-in services, services reached through HTTP or Webhook, and how to connect. */
+/** The integrations section of the Features page: the map, services reached through HTTP or Webhook, and how to connect. */
 export function Integrations({ lang }: { lang: Lang }) {
-  const builtIn: { icon: IconName; tone?: Tone; name: string; d: string }[] = [
-    { icon: 'solar:letter-bold-duotone', tone: 'blue', name: L(lang, 'Email (SMTP)', 'Email (SMTP)'), d: L(lang, 'Kirim email dari server email Anda sendiri, misalnya untuk kabar persetujuan.', 'Send email from your own mail server, for example to share approval news.') },
-    { icon: 'logos:resend-icon', name: 'Resend', d: L(lang, 'Kirim email lewat Resend tanpa mengurus server email.', 'Send email through Resend without running a mail server.') },
-    { icon: 'logos:webhooks', name: 'Webhook', d: L(lang, 'Terima data dari aplikasi lain dan mulai alur kerja secara otomatis.', 'Receive data from other apps and start a flow automatically.') },
-    { icon: 'solar:global-bold-duotone', tone: 'teal', name: 'HTTP Request', d: L(lang, 'Kirim atau ambil data dari layanan lain di tengah alur kerja.', 'Send or fetch data from other services in the middle of a flow.') },
-  ];
   const steps = [
     { icon: 'solar:key-minimalistic-bold-duotone' as IconName, tone: 'amber' as Tone, t: L(lang, 'Simpan kunci layanannya', 'Save the service key'), d: L(lang, 'Kunci disimpan terenkripsi dan tidak pernah ditampilkan lagi.', 'Keys are stored encrypted and never shown again.') },
     { icon: 'solar:routing-2-bold-duotone' as IconName, tone: 'violet' as Tone, t: L(lang, 'Tambahkan ke alur kerja', 'Add it to a flow'), d: L(lang, 'Pilih langkah kirim email, kirim data, atau terima data.', 'Pick a step to send email, send data, or receive data.') },
@@ -27,26 +21,12 @@ export function Integrations({ lang }: { lang: Lang }) {
           <p className="lead">{L(lang, 'Kirim email, terima data dari aplikasi lain, dan teruskan kabar ke tempat tim Anda bekerja.', 'Send email, take in data from other apps, and pass updates to wherever your team works.')}</p>
         </div>
         <Hub lang={lang} branches={INTEGRATION_MAP} caption={L(lang,
-          'Aplikasi di atas terhubung lewat HTTP Request atau Webhook, bukan integrasi bawaan.',
-          'These apps connect through HTTP Request or Webhook; they are not built-in integrations.')} />
-
-        <div className={s.sub}>
-          <span className="eyebrow">{L(lang, 'Bawaan', 'Built in')}</span>
-          <h3>{L(lang, 'Siap dipakai tanpa pemasangan.', 'Ready to use, nothing to install.')}</h3>
-        </div>
-        <div className={s.builtIn} data-stagger>
-          {builtIn.map((b) => (
-            <article key={b.name} className={s.card} data-tone={b.tone}>
-              <span className={s.logo}><Icon name={b.icon} size={28} /></span>
-              <h4>{b.name}</h4>
-              <p className="muted">{b.d}</p>
-            </article>
-          ))}
-        </div>
+          'Email, HTTP Request, dan Webhook sudah bawaan. Layanan lain terhubung lewat HTTP Request atau Webhook, bukan integrasi bawaan.',
+          'Email, HTTP Request, and Webhook are built in. Other services connect through HTTP Request or Webhook; they are not built-in integrations.')} />
 
         <div className={s.sub}>
           <span className="eyebrow">{L(lang, 'Terhubung lewat HTTP atau Webhook', 'Connects through HTTP or Webhook')}</span>
-          <h3>{L(lang, 'Dan layanan lain yang punya akses data.', 'And other services that can share data.')}</h3>
+          <h3>{L(lang, 'Aplikasi yang bisa dihubungkan.', 'Apps you can connect.')}</h3>
           <p className="muted">{L(lang, 'Layanan berikut bisa dihubungkan lewat langkah HTTP Request atau Webhook di alur kerja. Ini bukan integrasi bawaan.', 'These services can be connected with an HTTP Request or Webhook step in a flow. They are not built-in integrations.')}</p>
         </div>
         <ul className={s.grid} data-stagger>
