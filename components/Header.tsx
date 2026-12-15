@@ -5,7 +5,7 @@ import s from './Header.module.css';
 import { Icon } from './Icon';
 import { LangSwitch } from './LangSwitch';
 import { LogoMark } from './Logo';
-import { Search } from './Search';
+import { Search, type Tile } from './Search';
 import { ThemeToggle } from './Theme';
 
 export function Header({ lang, page }: { lang: Lang; page: string }) {
@@ -41,8 +41,15 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
   );
 
   const hits = searchIndex(lang);
-  // one copy of each icon the results use, so the index stays plain text
-  const icons = Object.fromEntries([...new Set(hits.map((h) => h.icon))].map((n) => [n, <Icon key={n} name={n} size={18} />]));
+  // the grid beside the results: every module, then the other places worth a visit
+  const tiles: Tile[] = [
+    ...MODULES.map((m) => ({ t: L(lang, m.name.id, m.name.en), s: L(lang, m.short.id, m.short.en), url: `${features}#${m.slug}`, icon: m.icon, tone: m.tone })),
+    { t: L(lang, 'Integrasi', 'Integrations'), s: L(lang, 'Email, webhook, dan aplikasi lain', 'Email, webhooks, and other apps'), url: `${features}#integrations`, icon: 'solar:plug-circle-bold-duotone', tone: 'blue' },
+    { t: 'Preset', s: L(lang, 'Mulai dari contoh yang sudah jalan', 'Start from a working example'), url: `${features}#presets`, icon: 'solar:widget-add-bold-duotone', tone: 'violet' },
+    { t: L(lang, 'Privasi dan keamanan', 'Privacy and security'), s: L(lang, 'Siapa melihat apa', 'Who sees what'), url: href(lang, 'privacy'), icon: 'solar:shield-keyhole-bold-duotone', tone: 'teal' },
+  ];
+  // one copy of each icon the results and tiles use, so the index stays plain text
+  const icons = Object.fromEntries([...new Set([...hits, ...tiles].map((h) => h.icon))].map((n) => [n, <Icon key={n} name={n} size={18} />]));
   icons.search = <Icon name="solar:magnifier-linear" size={20} />;
   const searchLabel = L(lang, 'Cari', 'Search');
 
@@ -138,6 +145,7 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
       </div>
       <Search
         hits={hits}
+        tiles={tiles}
         icons={icons}
         text={{
           label: L(lang, 'Pencarian situs', 'Site search'),
@@ -145,6 +153,7 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
           empty: L(lang, 'Tidak ada yang cocok. Coba kata lain.', 'Nothing matches. Try another word.'),
           hint: L(lang, '↑ ↓ untuk memilih, Enter untuk membuka, Esc untuk menutup', '↑ ↓ to move, Enter to open, Esc to close'),
           close: 'Esc',
+          explore: L(lang, 'Jelajahi Mustaka', 'Explore Mustaka'),
         }}
       />
     </header>
