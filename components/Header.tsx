@@ -85,9 +85,6 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
               </div>
             </div>
           </div>
-          <a className={s.link} href={`${features}#integrations`}>
-            {L(lang, 'Integrasi', 'Integrations')}
-          </a>
           <a className={s.link} href={href(lang, 'privacy')} aria-current={page === 'privacy' ? 'page' : undefined}>{L(lang, 'Privasi', 'Privacy')}</a>
         </nav>
 
@@ -127,7 +124,6 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
                   </summary>
                   {productMenu}
                 </details>
-                <a href={`${features}#integrations`}>{L(lang, 'Integrasi', 'Integrations')}</a>
                 <a href={href(lang, 'privacy')}>{L(lang, 'Privasi', 'Privacy')}</a>
                 <a href={LINKS.docs}>Docs</a>
               </div>

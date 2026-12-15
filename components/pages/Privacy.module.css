@@ -249,72 +249,64 @@
   translate: 0 calc((1 - var(--on)) * 6px);
 }
 
-/* ---------- Cloud, Self-host, Enterprise */
-.modes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+/* ---------- Cloud, Self-host, Enterprise: one section each, text beside a large moving visual */
+.modesHead {
+  margin-bottom: clamp(48px, 7vw, 80px);
 }
 
 .mode {
   display: grid;
-  grid-template-rows: auto 1fr;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--surface);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
 }
 
-.visual {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 168px;
-  border-bottom: 1px solid var(--line);
-  background: var(--dots), var(--glow), var(--bg-soft);
-  color: var(--tone-ink);
+.mode[data-flip] .modeBody {
+  order: 1;
 }
 
 .modeBody {
   display: grid;
-  align-content: start;
-  gap: 12px;
-  padding: clamp(22px, 2.6vw, 30px);
-}
-
-.modeBody h3 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 1.35rem;
-}
-
-.modeBody h3 svg {
-  color: var(--tone-ink);
+  justify-items: start;
+  gap: 16px;
 }
 
 .modeBody ul {
   display: grid;
-  gap: 10px;
-  margin-top: 6px;
+  gap: 12px;
+  margin-top: 8px;
   list-style: none;
 }
 
 .modeBody li {
   display: grid;
-  grid-template-columns: 18px 1fr;
-  gap: 10px;
-  font-size: 0.95rem;
+  grid-template-columns: 20px 1fr;
+  gap: 12px;
   line-height: 1.5;
 }
 
 .modeBody li svg {
-  margin-top: 3px;
+  margin-top: 2px;
   color: var(--tone-ink);
 }
 
 .modeLink {
   margin-top: 8px;
+}
+
+.visual {
+  display: grid;
+  place-items: center;
+  height: clamp(300px, 32vw, 420px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--dots), var(--glow), var(--bg);
+  color: var(--tone-ink);
+}
+
+/* the visuals are drawn small; zoom keeps their moving parts in proportion */
+.visualInner {
+  zoom: 1.55;
 }
 
 /* cloud: the data flows down to the people allowed to see it; one line ends at a lock */
@@ -657,10 +649,20 @@
     grid-template-columns: 1fr;
   }
 
-  .modes {
+  .mode {
     grid-template-columns: 1fr;
-    max-width: 640px;
-    margin-inline: auto;
+  }
+
+  .mode[data-flip] .modeBody {
+    order: 0;
+  }
+
+  .visual {
+    height: 260px;
+  }
+
+  .visualInner {
+    zoom: 1.15;
   }
 }
 
