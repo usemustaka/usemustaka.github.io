@@ -327,7 +327,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: 1.6fr 0.7fr 1fr 1fr;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 1fr);
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
@@ -350,6 +350,7 @@
   display: flex;
   align-items: center;
   min-height: 36px;
+  min-width: 0;
   padding: 6px 10px;
   border-top: 1px solid var(--line);
   white-space: nowrap;
@@ -365,7 +366,7 @@
 .toast {
   position: absolute;
   right: 10px;
-  bottom: -14px;
+  bottom: -22px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -678,7 +679,7 @@
 /* access */
 .access {
   display: grid;
-  grid-template-columns: 1.2fr repeat(3, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr));
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
@@ -804,4 +805,16 @@
 .dup u {
   margin-left: auto;
   text-decoration: none;
+}
+
+/* narrow phones: tighter cells so the small tables fit their card */
+@media (max-width: 420px) {
+  .mini {
+    font-size: 12px;
+  }
+
+  .gh,
+  .gr > * {
+    padding-inline: 7px;
+  }
 }
