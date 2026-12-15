@@ -65,9 +65,6 @@
   color: var(--brand);
 }
 
-[data-theme='dark'] .logo {
-  color: #0b0c0e;
-}
 
 .grid {
   display: grid;
@@ -185,4 +182,13 @@
   .builtIn {
     grid-template-columns: 1fr;
   }
+}
+
+/* tones: the plate stays white in both themes, so the icon takes the plain tone */
+.logo {
+  color: var(--tone, var(--brand));
+}
+
+.stepIcon {
+  color: var(--tone-ink, var(--brand));
 }

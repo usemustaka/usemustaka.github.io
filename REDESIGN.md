@@ -19,6 +19,11 @@ Mustaka is a general productivity and data app: easy for anyone, private by defa
 - Fonts via `next/font/google`: **Bricolage Grotesque** for headings, **Figtree** for body, navigation, and UI.
 - **No bold:** headings and everything else stop at semibold (`font-weight: 600`). Never 700 or above.
 - **No blue.** Both themes take their colours from the logo: its dark ink `#0b0c0e` (a near-black, not pure black) and its light `#eef0f3`. Light mode: dark buttons, links, and accents on white. Dark mode: the same pair inverted. Green and amber appear only as status colours inside the product mocks.
+- **Icons are bright, text is not.** Each module has one tone (Data blue, Workflow violet, Forms amber, Tasks green, Dashboards pink, AI Assistant indigo, People orange, Access teal, Log slate), set with `data-tone` and used wherever that module appears; other icons take tones from the same palette. Text, buttons, and lines keep the logo's colours. The product mocks and hero cards may use colour freely, since colours are customisable in the product.
+- **Buttons with an icon:** the icon sits in a contrasting circle at the end (`btn btn--primary btn--icon` + `btn__icon`). Secondary buttons carry no icon.
+- **Hero:** the headline holds an inline locked capsule (lock + running chevrons); the subtext highlights two words with chips (one pastel, one in the logo ink).
+- **Scroll reveal:** blocks start blurred and slightly low, then sharpen into place once, the first time they come into view (`components/Reveal.tsx`); groups marked `data-stagger` reveal their children one after another.
+- **Mega menu:** a full-width panel under the bar with every module (tone icons) on the left and an integrations card with a moving logo strip on the right; the page dims while it is open.
 - Light and dark themes with `next-themes` (follows the system by default, toggle in the navbar, no flash).
 - Minimal hover effects: colour and border changes only. The bento slide-in runs once on scroll and is off under reduced motion.
 - Styling: `app/globals.css` for tokens and base elements, CSS Modules per component. No Tailwind, no scripts in `public/`.

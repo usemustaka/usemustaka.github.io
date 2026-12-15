@@ -1,5 +1,5 @@
 import { L, href, type Lang } from '@/lib/i18n';
-import { LINKS, MODULES } from '@/lib/site';
+import { CONNECTED, LINKS, MODULES } from '@/lib/site';
 import s from './Header.module.css';
 import { Icon } from './Icon';
 import { LangSwitch } from './LangSwitch';
@@ -14,7 +14,7 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
         {MODULES.map((m) => (
           <li key={m.slug}>
             <a className={s.module} href={`${features}#${m.slug}`}>
-              <span className={s.moduleIcon}><Icon name={m.icon} size={20} /></span>
+              <span className={s.moduleIcon} data-tone={m.tone}><Icon name={m.icon} size={20} /></span>
               <span>
                 <b>{L(lang, m.name.id, m.name.en)}</b>
                 <small>{L(lang, m.short.id, m.short.en)}</small>
@@ -53,7 +53,29 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
               {L(lang, 'Produk', 'Product')}
               <Icon name="solar:alt-arrow-down-linear" size={16} className={s.chev} />
             </a>
-            <div className={s.menu}>{productMenu}</div>
+            {/* full-width panel under the bar: every module on the left, integrations to discover on the right */}
+            <div className={s.menu}>
+              <div className={`container ${s.menuGrid}`}>
+                <div>
+                  <p className={s.menuLabel}>{L(lang, 'Fitur', 'Features')}</p>
+                  {productMenu}
+                </div>
+                <div>
+                  <p className={s.menuLabel}>{L(lang, 'Jelajahi', 'Discover')}</p>
+                  <a className={s.discover} href={href(lang, 'integrations')}>
+                    <span className={s.strip} aria-hidden="true">
+                      <span className={s.track}>
+                        {[...CONNECTED, ...CONNECTED].map((c, i) => <Icon key={i} name={c.icon} size={30} />)}
+                      </span>
+                    </span>
+                    <span className={s.discoverText}>
+                      <b>{L(lang, 'Integrasi', 'Integrations')}</b>
+                      <small>{L(lang, 'Hubungkan email, webhook, dan layanan yang Anda pakai', 'Connect email, webhooks, and the tools you use')}</small>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
           <a className={s.link} href={href(lang, 'integrations')} aria-current={page === 'integrations' ? 'page' : undefined}>
             {L(lang, 'Integrasi', 'Integrations')}

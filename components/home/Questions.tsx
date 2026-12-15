@@ -1,15 +1,16 @@
 import { Icon, type IconName } from '@/components/Icon';
 import { L, type Lang } from '@/lib/i18n';
-import { LINKS } from '@/lib/site';
+import { LINKS, type Tone } from '@/lib/site';
 import s from './Questions.module.css';
 
-type Group = { icon: IconName; title: string; items: { q: string; a: string }[] };
+type Group = { icon: IconName; tone: Tone; title: string; items: { q: string; a: string }[] };
 
 /** Questions and answers as a card grid: every answer is visible, nothing to expand. */
 export function Questions({ lang }: { lang: Lang }) {
   const groups: Group[] = [
     {
       icon: 'solar:play-circle-bold-duotone',
+      tone: 'green',
       title: L(lang, 'Mulai', 'Getting started'),
       items: [
         { q: L(lang, 'Perlu bisa coding?', 'Do I need to code?'), a: L(lang, 'Tidak. Semua diatur lewat tampilan di browser, semudah mengisi formulir.', 'No. Everything is set up on screen in your browser, as easy as filling in a form.') },
@@ -20,6 +21,7 @@ export function Questions({ lang }: { lang: Lang }) {
     },
     {
       icon: 'solar:shield-keyhole-bold-duotone',
+      tone: 'teal',
       title: L(lang, 'Data dan privasi', 'Data and privacy'),
       items: [
         { q: L(lang, 'Di mana data saya disimpan?', 'Where is my data kept?'), a: L(lang, 'Di server Anda sendiri kalau memasang sendiri, atau di Mustaka Cloud. Cadangan dibuat setiap hari.', 'On your own server if you install it yourself, or on Mustaka Cloud. Backups are made every day.') },
@@ -28,6 +30,7 @@ export function Questions({ lang }: { lang: Lang }) {
     },
     {
       icon: 'solar:magic-stick-3-bold-duotone',
+      tone: 'indigo',
       title: L(lang, 'Asisten AI', 'AI Assistant'),
       items: [
         { q: L(lang, 'Wajib pakai AI?', 'Do I have to use AI?'), a: L(lang, 'Tidak. Mustaka berjalan penuh tanpa AI, dan admin bisa mematikan Asisten.', 'No. Mustaka works fully without AI, and admins can switch the assistant off.') },
@@ -36,6 +39,7 @@ export function Questions({ lang }: { lang: Lang }) {
     },
     {
       icon: 'solar:wallet-money-bold-duotone',
+      tone: 'amber',
       title: L(lang, 'Harga', 'Pricing'),
       items: [
         { q: L(lang, 'Berapa harganya?', 'How much does it cost?'), a: L(lang, `Tergantung cara pakai dan kebutuhan Anda. Tulis ke ${LINKS.email} untuk penawaran.`, `It depends on how you run it and what you need. Write to ${LINKS.email} for a quote.`) },
@@ -52,17 +56,16 @@ export function Questions({ lang }: { lang: Lang }) {
           <h2 className="h-section">{L(lang, 'Yang sering ditanyakan.', 'What people ask us.')}</h2>
           <p className="lead">{L(lang, 'Tidak menemukan jawabannya? Kami senang membantu.', 'Not finding your answer? We are happy to help.')}</p>
           <div className="btn-row">
-            <a className="btn btn--secondary" href={`mailto:${LINKS.email}`}>
-              <Icon name="solar:letter-linear" size={18} /> {L(lang, 'Hubungi kami', 'Contact us')}
+            <a className="btn btn--primary btn--icon" href={`mailto:${LINKS.email}`}>
+              {L(lang, 'Hubungi kami', 'Contact us')}
+              <span className="btn__icon"><Icon name="solar:letter-linear" size={16} /></span>
             </a>
-            <a className="btn btn--ghost" href={LINKS.docs}>
-              <Icon name="solar:book-bookmark-linear" size={18} /> Docs
-            </a>
+            <a className="btn btn--secondary" href={LINKS.docs}>Docs</a>
           </div>
         </div>
-        <div className={s.groups}>
+        <div className={s.groups} data-stagger>
           {groups.map((g) => (
-            <div key={g.title} className={s.group}>
+            <div key={g.title} className={s.group} data-tone={g.tone}>
               <p className={s.groupTitle}><Icon name={g.icon} size={20} /> {g.title}</p>
               <div className={s.cards}>
                 {g.items.map((i) => (

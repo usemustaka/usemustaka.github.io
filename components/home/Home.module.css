@@ -172,23 +172,9 @@
   margin-top: 40px;
 }
 
-/* the slide-in kept from the earlier hero: once per card as it enters, driven by scroll, off for reduced motion */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .cell {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
-  }
-}
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(32px);
-  }
-}
+
+
 
 /* ---------- assistant */
 .split {
@@ -412,4 +398,16 @@
   .cell:has(> [data-accent]) > .visual {
     grid-row: auto;
   }
+}
+
+/* tones */
+.pointIcon,
+.planIcon {
+  background: var(--tone-bg, var(--brand-soft));
+  color: var(--tone-ink, var(--brand));
+}
+
+.listIcon,
+.privacyIcon {
+  color: var(--tone-ink, var(--brand));
 }

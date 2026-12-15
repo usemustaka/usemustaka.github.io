@@ -126,27 +126,9 @@
   color: var(--ink);
 }
 
-/* the tiles pop in as the board scrolls into view, once; still under reduced motion */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .tile {
-      animation: pop linear both;
-      animation-timeline: view();
-      animation-range: entry 10% entry 70%;
-    }
-  }
-}
 
-@keyframes pop {
-  from {
-    scale: 0;
-    opacity: 0;
-  }
 
-  60% {
-    opacity: 1;
-  }
-}
+
 
 .base {
   display: flex;
@@ -197,4 +179,9 @@
   .tile:nth-child(n + 8) {
     display: none;
   }
+}
+
+/* tones */
+.tile {
+  color: var(--tone-ink, var(--brand));
 }

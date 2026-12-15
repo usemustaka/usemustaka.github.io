@@ -37,7 +37,7 @@ export function AppWindow({ lang }: { lang: Lang }) {
       <aside className={s.side}>
         <div className={s.sideOrg}><span className={s.orgDot}>M</span> Mustaka Demo</div>
         {MODULES.filter((m) => m.slug !== 'access').map((m) => (
-          <span key={m.slug} className={s.sideItem} data-on={m.slug === 'data' || undefined}>
+          <span key={m.slug} className={s.sideItem} data-tone={m.tone} data-on={m.slug === 'data' || undefined}>
             <Icon name={m.icon} size={16} />
             {L(lang, m.name.id, m.name.en)}
             {m.slug === 'tasks' && <em className={s.swap}><span>5</span><span>4</span></em>}

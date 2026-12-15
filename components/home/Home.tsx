@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Icon, type IconName } from '@/components/Icon';
 import { AccessMock, AppWindow, AssistantMock, ChartMock, FlowMock, FormMock, InboxMock, LogMock, TableMock } from '@/components/mocks/Mocks';
 import { L, href, type Lang } from '@/lib/i18n';
-import { LINKS } from '@/lib/site';
+import { LINKS, type Tone } from '@/lib/site';
 import { Hero } from './Hero';
 import s from './Home.module.css';
 import { Questions } from './Questions';
@@ -36,19 +36,22 @@ function Showcase({ lang }: { lang: Lang }) {
 }
 
 function Explain({ lang }: { lang: Lang }) {
-  const points: { icon: IconName; t: string; d: string }[] = [
+  const points: { icon: IconName; tone: Tone; t: string; d: string }[] = [
     {
       icon: 'solar:widget-4-bold-duotone',
+      tone: 'violet',
       t: L(lang, 'Atur sesuai cara kerja Anda', 'Shaped around how you work'),
       d: L(lang, 'Buat tabel, formulir, dan alur persetujuan sendiri, tanpa menunggu siapa pun.', 'Make your own tables, forms, and approval flows without waiting on anyone.'),
     },
     {
       icon: 'solar:bolt-bold-duotone',
+      tone: 'amber',
       t: L(lang, 'Kerja harian lebih cepat', 'Faster everyday work'),
       d: L(lang, 'Ubah data seperti di spreadsheet, semua permintaan masuk ke satu kotak, angka terbaru selalu siap.', 'Edit like a spreadsheet, every request lands in one inbox, and the latest numbers are always ready.'),
     },
     {
       icon: 'solar:lock-keyhole-bold-duotone',
+      tone: 'teal',
       t: L(lang, 'Privasi sejak awal', 'Private from the start'),
       d: L(lang, 'Pasang di server sendiri atau pakai Mustaka Cloud. Data tetap milik Anda.', 'Run it on your own server or use Mustaka Cloud. Your data stays yours.'),
     },
@@ -66,10 +69,10 @@ function Explain({ lang }: { lang: Lang }) {
               'Data in spreadsheets, approvals in chat, reports rebuilt every month. Mustaka brings it together, and you can reshape it yourself whenever you need.')}
           </p>
         </div>
-        <ul className={s.points}>
+        <ul className={s.points} data-stagger>
           {points.map((p) => (
             <li key={p.t}>
-              <span className={s.pointIcon}><Icon name={p.icon} size={24} /></span>
+              <span className={s.pointIcon} data-tone={p.tone}><Icon name={p.icon} size={24} /></span>
               <div>
                 <h3>{p.t}</h3>
                 <p className="muted">{p.d}</p>
@@ -98,7 +101,7 @@ function Bento({ lang }: { lang: Lang }) {
   ];
   return (
     <section className={`section section--soft ${s.bentoSection}`} aria-label={L(lang, 'Kemampuan Mustaka', 'What Mustaka can do')}>
-      <div className={`container ${s.bento}`}>
+      <div className={`container ${s.bento}`} data-stagger>
         {cells.map((c) => (
           <figure key={c.area} className={s.cell} style={{ gridArea: c.area } as CSSProperties}>
             <div className={s.visual} data-accent={c.accent || undefined}>{c.visual}</div>
@@ -117,11 +120,11 @@ function Bento({ lang }: { lang: Lang }) {
 }
 
 function Assistant({ lang }: { lang: Lang }) {
-  const points: { icon: IconName; t: string; d: string }[] = [
-    { icon: 'solar:chat-round-dots-bold-duotone', t: L(lang, 'Tanya dan diantar', 'Ask and be shown'), d: L(lang, 'Tanyakan di mana sesuatu berada, Asisten membawa Anda ke sana.', 'Ask where something is and the assistant takes you there.') },
-    { icon: 'solar:pen-new-square-bold-duotone', t: L(lang, 'Minta disiapkan', 'Ask for a draft'), d: L(lang, 'Minta tabel, formulir, atau alur baru. Asisten menyiapkan drafnya.', 'Ask for a new table, form, or flow. The assistant prepares the draft.') },
-    { icon: 'solar:verified-check-bold-duotone', t: L(lang, 'Anda yang memutuskan', 'You decide'), d: L(lang, 'Tidak ada yang berubah sebelum Anda setuju. Asisten tidak bisa menghapus, mengirim, atau menerbitkan.', 'Nothing changes until you agree. It cannot delete, send, or publish.') },
-    { icon: 'solar:settings-bold-duotone', t: L(lang, 'Opsional', 'Optional'), d: L(lang, 'Mustaka berjalan penuh tanpa AI, dan admin bisa mematikannya.', 'Mustaka works fully without AI, and admins can switch it off.') },
+  const points: { icon: IconName; tone: Tone; t: string; d: string }[] = [
+    { icon: 'solar:chat-round-dots-bold-duotone', tone: 'indigo', t: L(lang, 'Tanya dan diantar', 'Ask and be shown'), d: L(lang, 'Tanyakan di mana sesuatu berada, Asisten membawa Anda ke sana.', 'Ask where something is and the assistant takes you there.') },
+    { icon: 'solar:pen-new-square-bold-duotone', tone: 'violet', t: L(lang, 'Minta disiapkan', 'Ask for a draft'), d: L(lang, 'Minta tabel, formulir, atau alur baru. Asisten menyiapkan drafnya.', 'Ask for a new table, form, or flow. The assistant prepares the draft.') },
+    { icon: 'solar:verified-check-bold-duotone', tone: 'green', t: L(lang, 'Anda yang memutuskan', 'You decide'), d: L(lang, 'Tidak ada yang berubah sebelum Anda setuju. Asisten tidak bisa menghapus, mengirim, atau menerbitkan.', 'Nothing changes until you agree. It cannot delete, send, or publish.') },
+    { icon: 'solar:settings-bold-duotone', tone: 'slate', t: L(lang, 'Opsional', 'Optional'), d: L(lang, 'Mustaka berjalan penuh tanpa AI, dan admin bisa mematikannya.', 'Mustaka works fully without AI, and admins can switch it off.') },
   ];
   return (
     <section className="section" id="assistant">
@@ -133,7 +136,7 @@ function Assistant({ lang }: { lang: Lang }) {
           </div>
           <ul className={s.list}>
             {points.map((p) => (
-              <li key={p.t}>
+              <li key={p.t} data-tone={p.tone}>
                 <Icon name={p.icon} size={22} className={s.listIcon} />
                 <div><h3>{p.t}</h3><p className="muted">{p.d}</p></div>
               </li>
@@ -149,13 +152,13 @@ function Assistant({ lang }: { lang: Lang }) {
 }
 
 function Privacy({ lang }: { lang: Lang }) {
-  const items: { icon: IconName; t: string; d: string }[] = [
-    { icon: 'solar:server-square-bold-duotone', t: L(lang, 'Pilih tempatnya', 'Choose where it lives'), d: L(lang, 'Di server sendiri atau di Mustaka Cloud.', 'On your own server or on Mustaka Cloud.') },
-    { icon: 'solar:shield-user-bold-duotone', t: L(lang, 'Anda yang memberi akses', 'You hand out access'), d: L(lang, 'Setiap orang hanya melihat yang menjadi bagiannya.', 'Each person sees only what is theirs to see.') },
-    { icon: 'solar:key-minimalistic-bold-duotone', t: L(lang, 'Rahasia tetap terkunci', 'Secrets stay locked'), d: L(lang, 'Kata sandi layanan disimpan terenkripsi dan tidak pernah ditampilkan lagi.', 'Service passwords are stored encrypted and never shown again.') },
-    { icon: 'solar:history-bold-duotone', t: L(lang, 'Selalu ada jejaknya', 'Always a trail'), d: L(lang, 'Setiap perubahan tercatat.', 'Every change is recorded.') },
-    { icon: 'solar:refresh-circle-bold-duotone', t: L(lang, 'Cadangan setiap hari', 'Backed up daily'), d: L(lang, 'Data dicadangkan otomatis dan bisa dipulihkan.', 'Data is backed up automatically and can be restored.') },
-    { icon: 'solar:smartphone-2-bold-duotone', t: L(lang, 'Akun terlindungi', 'Protected accounts'), d: L(lang, 'Verifikasi dua langkah dan kendali perangkat yang masuk.', 'Two-step verification and control over signed-in devices.') },
+  const items: { icon: IconName; tone: Tone; t: string; d: string }[] = [
+    { icon: 'solar:server-square-bold-duotone', tone: 'blue', t: L(lang, 'Pilih tempatnya', 'Choose where it lives'), d: L(lang, 'Di server sendiri atau di Mustaka Cloud.', 'On your own server or on Mustaka Cloud.') },
+    { icon: 'solar:shield-user-bold-duotone', tone: 'teal', t: L(lang, 'Anda yang memberi akses', 'You hand out access'), d: L(lang, 'Setiap orang hanya melihat yang menjadi bagiannya.', 'Each person sees only what is theirs to see.') },
+    { icon: 'solar:key-minimalistic-bold-duotone', tone: 'amber', t: L(lang, 'Rahasia tetap terkunci', 'Secrets stay locked'), d: L(lang, 'Kata sandi layanan disimpan terenkripsi dan tidak pernah ditampilkan lagi.', 'Service passwords are stored encrypted and never shown again.') },
+    { icon: 'solar:history-bold-duotone', tone: 'slate', t: L(lang, 'Selalu ada jejaknya', 'Always a trail'), d: L(lang, 'Setiap perubahan tercatat.', 'Every change is recorded.') },
+    { icon: 'solar:refresh-circle-bold-duotone', tone: 'green', t: L(lang, 'Cadangan setiap hari', 'Backed up daily'), d: L(lang, 'Data dicadangkan otomatis dan bisa dipulihkan.', 'Data is backed up automatically and can be restored.') },
+    { icon: 'solar:smartphone-2-bold-duotone', tone: 'pink', t: L(lang, 'Akun terlindungi', 'Protected accounts'), d: L(lang, 'Verifikasi dua langkah dan kendali perangkat yang masuk.', 'Two-step verification and control over signed-in devices.') },
   ];
   return (
     <section className={`section ${s.privacy}`} id="privacy">
@@ -165,9 +168,9 @@ function Privacy({ lang }: { lang: Lang }) {
           <h2 className="h-section">{L(lang, 'Data Anda, aturan Anda.', 'Your data, your rules.')}</h2>
           <p className="lead">{L(lang, 'Privasi bukan tambahan. Mustaka dibuat agar data tetap di tangan Anda.', 'Privacy is not an add-on. Mustaka is built so your data stays in your hands.')}</p>
         </div>
-        <ul className={s.privacyGrid}>
+        <ul className={s.privacyGrid} data-stagger>
           {items.map((i) => (
-            <li key={i.t}>
+            <li key={i.t} data-tone={i.tone}>
               <Icon name={i.icon} size={28} className={s.privacyIcon} />
               <h3>{i.t}</h3>
               <p className="muted">{i.d}</p>
@@ -186,6 +189,7 @@ function Pricing({ lang }: { lang: Lang }) {
   const plans = [
     {
       icon: 'solar:cloud-bold-duotone' as IconName,
+      tone: 'blue' as Tone,
       name: 'Cloud',
       featured: true,
       d: L(lang, 'Mulai tanpa memasang apa pun.', 'Start without installing anything.'),
@@ -199,6 +203,7 @@ function Pricing({ lang }: { lang: Lang }) {
     },
     {
       icon: 'solar:server-square-bold-duotone' as IconName,
+      tone: 'violet' as Tone,
       name: 'Self-host',
       d: L(lang, 'Pasang di server Anda sendiri.', 'Run it on your own server.'),
       items: [
@@ -211,6 +216,7 @@ function Pricing({ lang }: { lang: Lang }) {
     },
     {
       icon: 'solar:buildings-2-bold-duotone' as IconName,
+      tone: 'orange' as Tone,
       name: 'Enterprise',
       d: L(lang, 'Untuk organisasi dengan banyak unit.', 'For organisations with many units.'),
       items: [
@@ -230,11 +236,11 @@ function Pricing({ lang }: { lang: Lang }) {
           <h2 className="h-section">{L(lang, 'Pilih cara memakai Mustaka.', 'Choose how you run Mustaka.')}</h2>
           <p className="lead">{L(lang, 'Semua paket berisi aplikasi yang sama. Bedanya hanya di mana Mustaka berjalan dan siapa yang mengurusnya.', 'Every plan is the same app. The only difference is where Mustaka runs and who looks after it.')}</p>
         </div>
-        <div className={s.plans}>
+        <div className={s.plans} data-stagger>
           {plans.map((p) => (
             <article key={p.name} className={s.plan} data-featured={p.featured || undefined}>
               {p.featured && <span className={s.badge}>{L(lang, 'Paling mudah', 'Easiest start')}</span>}
-              <span className={s.planIcon}><Icon name={p.icon} size={26} /></span>
+              <span className={s.planIcon} data-tone={p.tone}><Icon name={p.icon} size={26} /></span>
               <h3>{p.name}</h3>
               <p className="muted">{p.d}</p>
               <ul>
