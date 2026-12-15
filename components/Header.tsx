@@ -1,9 +1,11 @@
 import { L, href, type Lang } from '@/lib/i18n';
+import { searchIndex } from '@/lib/search';
 import { CONNECTED, LINKS, MODULES } from '@/lib/site';
 import s from './Header.module.css';
 import { Icon } from './Icon';
 import { LangSwitch } from './LangSwitch';
 import { LogoMark } from './Logo';
+import { Search } from './Search';
 import { ThemeToggle } from './Theme';
 
 export function Header({ lang, page }: { lang: Lang; page: string }) {
@@ -37,6 +39,12 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
       moon={<Icon name="solar:moon-linear" size={20} />}
     />
   );
+
+  const hits = searchIndex(lang);
+  // one copy of each icon the results use, so the index stays plain text
+  const icons = Object.fromEntries([...new Set(hits.map((h) => h.icon))].map((n) => [n, <Icon key={n} name={n} size={18} />]));
+  icons.search = <Icon name="solar:magnifier-linear" size={20} />;
+  const searchLabel = L(lang, 'Cari', 'Search');
 
   return (
     <header className={s.header}>
@@ -84,6 +92,11 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
         </nav>
 
         <div className={s.actions}>
+          <button type="button" className={s.searchBtn} data-search-open aria-label={L(lang, 'Cari di situs (Ctrl K)', 'Search the site (Ctrl K)')}>
+            <Icon name="solar:magnifier-linear" size={18} />
+            <span>{searchLabel}</span>
+            <kbd>Ctrl K</kbd>
+          </button>
           <a className={s.link} href={LINKS.docs} data-tone="blue">
             <Icon name="solar:book-bookmark-bold-duotone" size={18} className={s.docsIcon} />
             Docs
@@ -95,11 +108,14 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
         </div>
 
         <div className={s.mobileBar}>
+          <button type="button" className={s.iconBtn} data-search-open aria-label={L(lang, 'Cari di situs', 'Search the site')}>
+            <Icon name="solar:magnifier-linear" size={20} />
+          </button>
           {toggle}
           <details className={s.mobile}>
             <summary className={s.iconBtn} aria-label={L(lang, 'Buka menu', 'Open menu')}>
               <Icon name="solar:hamburger-menu-linear" size={22} className={s.open} />
-              <Icon name="solar:close-square-linear" size={22} className={s.close} />
+              <Icon name="solar:close-linear" size={22} className={s.close} />
             </summary>
             <div className={s.sheet}>
               <p className={s.sheetLabel}>{L(lang, 'Produk', 'Product')}</p>
@@ -118,6 +134,17 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
           </details>
         </div>
       </div>
+      <Search
+        hits={hits}
+        icons={icons}
+        text={{
+          label: L(lang, 'Pencarian situs', 'Site search'),
+          placeholder: L(lang, 'Cari fitur, preset, integrasi, pertanyaan...', 'Search features, presets, integrations, questions...'),
+          empty: L(lang, 'Tidak ada yang cocok. Coba kata lain.', 'Nothing matches. Try another word.'),
+          hint: L(lang, '↑ ↓ untuk memilih, Enter untuk membuka, Esc untuk menutup', '↑ ↓ to move, Enter to open, Esc to close'),
+          close: 'Esc',
+        }}
+      />
     </header>
   );
 }

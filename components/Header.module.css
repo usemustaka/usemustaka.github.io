@@ -375,3 +375,53 @@
 .docsIcon {
   color: var(--tone-ink, currentColor);
 }
+
+/* the search trigger: reads like a small field, with its shortcut */
+.searchBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  margin-right: 4px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.searchBtn:hover {
+  border-color: var(--line-strong);
+}
+
+.searchBtn kbd {
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface-2);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+@media (max-width: 1240px) {
+  .searchBtn {
+    width: 38px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .searchBtn span,
+  .searchBtn kbd {
+    display: none;
+  }
+}
+
+/* the open sheet scrolls by itself; the page behind it stays put */
+:global(html):has(.mobile[open]) {
+  overflow: hidden;
+}
