@@ -8,7 +8,7 @@ import s from './Hero.module.css';
 export function Hero({ lang }: { lang: Lang }) {
   return (
     <section className={s.hero} aria-labelledby="hero-title">
-      <div className={s.stage}>
+      <div className={s.stage} data-tone="green">
         <div className={`${s.deco} ${s.tl}`} aria-hidden="true">
           <div className={s.card} data-tone="blue">
             <p className={s.cardHead} data-tone="blue"><Icon name="solar:database-bold-duotone" size={16} />{L(lang, 'Pelanggan', 'Customers')}</p>

@@ -10,7 +10,7 @@
   padding-top: clamp(48px, 7vw, 88px);
   border: 1px solid var(--line);
   border-radius: 28px;
-  background: var(--dots), var(--bg-soft);
+  background: var(--dots), var(--glow), var(--bg-soft);
   overflow: hidden;
 }
 

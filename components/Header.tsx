@@ -62,7 +62,7 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
                 </div>
                 <div>
                   <p className={s.menuLabel}>{L(lang, 'Jelajahi', 'Discover')}</p>
-                  <a className={s.discover} href={href(lang, 'integrations')}>
+                  <a className={s.discover} href={href(lang, 'integrations')} data-tone="blue">
                     <span className={s.strip} aria-hidden="true">
                       <span className={s.track}>
                         {[...CONNECTED, ...CONNECTED].map((c, i) => <Icon key={i} name={c.icon} size={30} />)}

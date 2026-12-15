@@ -147,7 +147,7 @@
   padding: 32px;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background: var(--surface);
+  background: var(--glow), var(--surface);
 }
 
 .preset h3 {
@@ -174,7 +174,7 @@
 .group {
   border: 1px solid var(--line);
   border-radius: var(--r);
-  background: var(--surface);
+  background: var(--glow), var(--surface);
 }
 
 .group summary {
