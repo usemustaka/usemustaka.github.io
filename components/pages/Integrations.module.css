@@ -1,0 +1,188 @@
+.hero {
+  padding-block: clamp(56px, 9vw, 104px) clamp(48px, 7vw, 80px);
+  overflow: hidden;
+}
+
+.hero .head {
+  max-width: 820px;
+}
+
+.cloud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+/* logos sit on a white plate in both themes so every brand keeps its own colours */
+.tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.cloud .tile:nth-child(even) {
+  transform: translateY(14px);
+}
+
+.builtIn {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.card h3 {
+  margin-top: 10px;
+  font-size: 1.2rem;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--brand);
+}
+
+[data-theme='dark'] .logo {
+  color: #1a4be0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  list-style: none;
+}
+
+.grid li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.grid .tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.legal {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  list-style: none;
+}
+
+.steps li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.steps h3 {
+  margin-top: 8px;
+  font-size: 1.2rem;
+}
+
+.stepNo {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  color: var(--line-strong);
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stepIcon {
+  color: var(--brand);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.foot p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 680px;
+  font-size: 0.925rem;
+}
+
+.foot p svg {
+  flex: none;
+  color: var(--ok);
+}
+
+@media (max-width: 1000px) {
+  .builtIn {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .builtIn {
+    grid-template-columns: 1fr;
+  }
+}
