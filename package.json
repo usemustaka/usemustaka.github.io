@@ -1,29 +1,21 @@
 {
-  "name": "nuxt-ui-template-starter",
+  "name": "mustaka-lp",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "nuxt build",
-    "dev": "nuxt dev",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare",
-    "lint": "eslint .",
-    "typecheck": "nuxt typecheck"
+    "dev": "bun --bun next dev",
+    "build": "bun --bun next build",
+    "start": "bunx serve out"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.68",
-    "@iconify-json/simple-icons": "^1.2.54",
-    "@nuxt/ui": "^4.0.1",
-    "nuxt": "^4.1.2"
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@nuxt/eslint": "^1.9.0",
-    "eslint": "^9.37.0",
-    "typescript": "^5.9.3",
-    "vue-tsc": "^3.1.0"
-  },
-  "resolutions": {
-    "unimport": "4.1.1"
-  },
-  "packageManager": "pnpm@10.18.0"
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
 }
