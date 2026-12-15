@@ -31,7 +31,7 @@ function Avatar({ name, tone }: { name: string; tone: number }) {
 /** The full app window shown on the laptop in the hero. Sized in em so it scales with its container. */
 export function AppWindow({ lang }: { lang: Lang }) {
   return (
-    <div className={s.app} role="img" aria-label={L(lang,
+    <div className={s.app} data-tone="blue" role="img" aria-label={L(lang,
       'Tampilan Mustaka: tabel Pelanggan di tengah, detail Rina Wulandari terbuka di kanan dengan riwayat perubahan.',
       'Mustaka screen: the Customers table in the middle, Rina Wulandari open on the right with her change history.')}>
       <aside className={s.side}>
@@ -101,7 +101,7 @@ export function AppWindow({ lang }: { lang: Lang }) {
 
 export function TableMock({ lang }: { lang: Lang }) {
   return (
-    <div className={s.mini}>
+    <div className={s.mini} data-tone="blue">
       <div className={s.grid}>
         <span className={s.gh}>{L(lang, 'Barang', 'Item')}</span><span className={s.gh}>{L(lang, 'Stok', 'Stock')}</span><span className={s.gh}>{L(lang, 'Gudang', 'Warehouse')}</span><span className={s.gh}>Status</span>
         {[
@@ -125,14 +125,14 @@ export function TableMock({ lang }: { lang: Lang }) {
 
 export function FlowMock({ lang }: { lang: Lang }) {
   const steps = [
-    { icon: 'solar:clipboard-list-bold-duotone', t: L(lang, 'Pengajuan cuti masuk', 'Leave request arrives'), st: 'done' },
-    { icon: 'solar:user-check-rounded-bold-duotone', t: L(lang, 'Minta persetujuan atasan', 'Ask the manager to approve'), st: 'run' },
-    { icon: 'solar:letter-linear', t: L(lang, 'Kirim email ke karyawan', 'Email the employee'), st: 'wait' },
+    { icon: 'solar:clipboard-list-bold-duotone', tone: 'amber', t: L(lang, 'Pengajuan cuti masuk', 'Leave request arrives'), st: 'done' },
+    { icon: 'solar:user-check-rounded-bold-duotone', tone: 'violet', t: L(lang, 'Minta persetujuan atasan', 'Ask the manager to approve'), st: 'run' },
+    { icon: 'solar:letter-linear', tone: 'blue', t: L(lang, 'Kirim email ke karyawan', 'Email the employee'), st: 'wait' },
   ] as const;
   return (
     <div className={`${s.mini} ${s.flow}`}>
       {steps.map((x) => (
-        <div key={x.t} className={s.node} data-st={x.st}>
+        <div key={x.t} className={s.node} data-st={x.st} data-tone={x.tone}>
           <span className={s.nodeIcon}><Icon name={x.icon} size={18} /></span>
           <span>{x.t}</span>
           <i className={s.nodeDot} />
@@ -146,7 +146,7 @@ export function ChartMock({ lang }: { lang: Lang }) {
   const bars = [42, 58, 50, 72, 64, 88];
   const months = L(lang, ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'], ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']);
   return (
-    <div className={`${s.mini} ${s.chart}`}>
+    <div className={`${s.mini} ${s.chart}`} data-tone="pink">
       <div className={s.kpi}>
         <small>{L(lang, 'Penjualan bulan ini', 'Sales this month')}</small>
         <b>Rp 184 jt</b>
@@ -165,7 +165,7 @@ export function ChartMock({ lang }: { lang: Lang }) {
 
 export function AssistantMock({ lang }: { lang: Lang }) {
   return (
-    <div className={`${s.mini} ${s.chat}`}>
+    <div className={`${s.mini} ${s.chat}`} data-tone="indigo">
       <p className={s.me}>{L(lang, 'Buatkan formulir pengajuan cuti.', 'Make me a leave request form.')}</p>
       <div className={s.bot}>
         <span className={s.botHead}><Icon name="solar:magic-stick-3-bold-duotone" size={16} /> {L(lang, 'Asisten', 'Assistant')}</span>
@@ -192,7 +192,7 @@ export function InboxMock({ lang }: { lang: Lang }) {
     { t: L(lang, 'Perbaikan data pelanggan', 'Customer data fix'), d: L(lang, '18 Des', 'Dec 18') },
   ];
   return (
-    <div className={`${s.mini} ${s.inbox}`}>
+    <div className={`${s.mini} ${s.inbox}`} data-tone="green">
       {items.map((x) => (
         <div key={x.t} className={s.task}>
           <Icon name="solar:inbox-bold-duotone" size={16} />
@@ -206,7 +206,7 @@ export function InboxMock({ lang }: { lang: Lang }) {
 
 export function FormMock({ lang }: { lang: Lang }) {
   return (
-    <div className={`${s.mini} ${s.form}`}>
+    <div className={`${s.mini} ${s.form}`} data-tone="amber">
       <div className={s.phone}>
         <b>{L(lang, 'Pendaftaran acara', 'Event sign-up')}</b>
         <label>{L(lang, 'Nama lengkap', 'Full name')}<span /></label>
@@ -226,7 +226,7 @@ export function AccessMock({ lang }: { lang: Lang }) {
   ];
   const icon = { edit: 'solar:pen-new-square-bold-duotone', view: 'solar:eye-bold-duotone', hide: 'solar:lock-password-bold-duotone' } as const;
   return (
-    <div className={`${s.mini} ${s.access}`}>
+    <div className={`${s.mini} ${s.access}`} data-tone="teal">
       <span />
       <span className={s.gh}>{L(lang, 'Nama', 'Name')}</span>
       <span className={s.gh}>{L(lang, 'Kontak', 'Contact')}</span>
@@ -243,9 +243,9 @@ export function AccessMock({ lang }: { lang: Lang }) {
 
 export function LogMock({ lang }: { lang: Lang }) {
   const rows = [
-    { who: 'Dedi K.', t: L(lang, 'mengubah Status pelanggan Rina Wulandari', 'changed the status of customer Rina Wulandari'), at: '09.41', tag: L(lang, 'Data', 'Data') },
-    { who: 'Sari P.', t: L(lang, 'menyetujui cuti Arif Rahman', 'approved leave for Arif Rahman'), at: '09.12', tag: 'Workflow' },
-    { who: 'Admin', t: L(lang, 'memberi peran Atasan ke Galih Saputra', 'gave Galih Saputra the Manager role'), at: '08.55', tag: L(lang, 'Akses', 'Access') },
+    { who: 'Dedi K.', t: L(lang, 'mengubah Status pelanggan Rina Wulandari', 'changed the status of customer Rina Wulandari'), at: '09.41', tag: L(lang, 'Data', 'Data'), tone: 'blue' },
+    { who: 'Sari P.', t: L(lang, 'menyetujui cuti Arif Rahman', 'approved leave for Arif Rahman'), at: '09.12', tag: 'Workflow', tone: 'violet' },
+    { who: 'Admin', t: L(lang, 'memberi peran Atasan ke Galih Saputra', 'gave Galih Saputra the Manager role'), at: '08.55', tag: L(lang, 'Akses', 'Access'), tone: 'teal' },
   ];
   return (
     <div className={`${s.mini} ${s.log}`}>
@@ -253,7 +253,7 @@ export function LogMock({ lang }: { lang: Lang }) {
         <div key={r.t} className={s.logRow}>
           <time>{r.at}</time>
           <span><b>{r.who}</b> {r.t}</span>
-          <em>{r.tag}</em>
+          <em data-tone={r.tone}>{r.tag}</em>
         </div>
       ))}
     </div>
@@ -262,7 +262,7 @@ export function LogMock({ lang }: { lang: Lang }) {
 
 export function PeopleMock({ lang }: { lang: Lang }) {
   return (
-    <div className={`${s.mini} ${s.people}`}>
+    <div className={`${s.mini} ${s.people}`} data-tone="orange">
       <div className={s.personHead}>
         <Avatar name="Sari Pratiwi" tone={3} />
         <span><b>Sari Pratiwi</b><small>{L(lang, 'Satu catatan, tiga peran', 'One record, three roles')}</small></span>

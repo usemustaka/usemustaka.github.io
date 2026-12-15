@@ -371,3 +371,7 @@
   background: var(--tone-bg, var(--brand-soft));
   color: var(--tone-ink, var(--brand));
 }
+
+.docsIcon {
+  color: var(--tone-ink, currentColor);
+}

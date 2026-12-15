@@ -84,8 +84,8 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
         </nav>
 
         <div className={s.actions}>
-          <a className={s.link} href={LINKS.docs}>
-            <Icon name="solar:book-bookmark-linear" size={18} />
+          <a className={s.link} href={LINKS.docs} data-tone="blue">
+            <Icon name="solar:book-bookmark-bold-duotone" size={18} className={s.docsIcon} />
             Docs
           </a>
           <LangSwitch lang={lang} page={page} />

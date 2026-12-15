@@ -10,7 +10,7 @@ export function Hero({ lang }: { lang: Lang }) {
     <section className={s.hero} aria-labelledby="hero-title">
       <div className={s.stage}>
         <div className={`${s.deco} ${s.tl}`} aria-hidden="true">
-          <div className={s.card}>
+          <div className={s.card} data-tone="blue">
             <p className={s.cardHead} data-tone="blue"><Icon name="solar:database-bold-duotone" size={16} />{L(lang, 'Pelanggan', 'Customers')}</p>
             <div className={s.rows}>
               <span><i data-tone="1">RW</i>Rina Wulandari<em data-st="ok">{L(lang, 'Aktif', 'Active')}</em></span>
@@ -23,7 +23,7 @@ export function Hero({ lang }: { lang: Lang }) {
 
         <div className={`${s.deco} ${s.tr}`} aria-hidden="true">
           <span className={`${s.tile} ${s.tileClock}`} data-tone="amber"><Icon name="solar:clock-circle-bold-duotone" size={36} /></span>
-          <div className={s.card}>
+          <div className={s.card} data-tone="green">
             <p className={`${s.cardHead} ${s.padLeft}`}>{L(lang, 'Persetujuan', 'Approval')}</p>
             <div className={s.inner}>
               <b>{L(lang, 'Pengajuan cuti 3 hari', '3 days of leave')}</b>
@@ -35,7 +35,7 @@ export function Hero({ lang }: { lang: Lang }) {
         </div>
 
         <div className={`${s.deco} ${s.bl}`} aria-hidden="true">
-          <div className={s.card}>
+          <div className={s.card} data-tone="indigo">
             <p className={s.cardHead} data-tone="indigo"><Icon name="solar:magic-stick-3-bold-duotone" size={16} />{L(lang, 'Asisten AI', 'AI Assistant')}</p>
             <p className={s.ask}>{L(lang, 'Buatkan formulir pengajuan cuti.', 'Make a leave request form.')}</p>
             <div className={s.inner}>
@@ -46,7 +46,7 @@ export function Hero({ lang }: { lang: Lang }) {
         </div>
 
         <div className={`${s.deco} ${s.br}`} aria-hidden="true">
-          <div className={s.card}>
+          <div className={s.card} data-tone="pink">
             <p className={s.cardHead} data-tone="pink"><Icon name="solar:pie-chart-2-bold-duotone" size={16} />{L(lang, 'Dasbor', 'Dashboard')}</p>
             <div className={s.inner}>
               <small>{L(lang, 'Penjualan bulan ini', 'Sales this month')}</small>
@@ -66,12 +66,16 @@ export function Hero({ lang }: { lang: Lang }) {
             {L(lang, 'Data dan pekerjaan Anda,', 'Your data and your work,')}
             <span className={s.line}>
               {/* a locked capsule: the data goes in and stays private */}
+              {/* the lock opens on the left, slides right along the capsule, and shuts: your data, locked in */}
               <span className={s.pill} aria-hidden="true">
-                <span className={s.lock}><Icon name="solar:lock-keyhole-minimalistic-bold" size={40} /></span>
                 <span className={s.chevrons}>
                   <Icon name="solar:alt-arrow-right-bold" size={40} />
                   <Icon name="solar:alt-arrow-right-bold" size={40} />
                   <Icon name="solar:alt-arrow-right-bold" size={40} />
+                </span>
+                <span className={s.knob}>
+                  <span className={s.lockOpen}><Icon name="solar:lock-keyhole-minimalistic-unlocked-bold" size={40} /></span>
+                  <span className={s.lockShut}><Icon name="solar:lock-keyhole-minimalistic-bold" size={40} /></span>
                 </span>
               </span>
               {L(lang, ' rapi di satu tempat.', ' neatly in one place.')}

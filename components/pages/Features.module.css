@@ -269,3 +269,7 @@
 .groupIcon {
   color: var(--tone-ink, var(--brand));
 }
+
+.chip svg {
+  color: var(--tone-ink, var(--brand));
+}
