@@ -480,21 +480,24 @@
   }
 
   .center {
-    padding-top: 220px;
+    padding-top: 170px;
   }
 }
 
 @media (max-width: 640px) {
   .hero {
+    min-height: 0;
     padding: 6px 8px 8px;
   }
 
+  /* on a phone the stage hugs its content, so the words start right under the card */
   .stage {
+    min-height: 0;
     border-radius: 22px;
   }
 
   .center {
-    padding: 176px 12px 40px;
+    padding: 124px 12px 40px;
   }
 
   .tl {
