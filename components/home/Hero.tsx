@@ -14,7 +14,7 @@ export function Hero({ lang }: { lang: Lang }) {
             <p className={s.cardHead}><Icon name="solar:database-bold-duotone" size={16} />{L(lang, 'Pelanggan', 'Customers')}</p>
             <div className={s.rows}>
               <span><i data-tone="1">RW</i>Rina Wulandari<em data-st="ok">{L(lang, 'Aktif', 'Active')}</em></span>
-              <span><i data-tone="2">AR</i>Arif Rahman<em data-st="warn">{L(lang, 'Ditinjau', 'Review')}</em></span>
+              <span><i data-tone="2">AR</i>Arif Rahman<b className={s.swap}><em data-st="warn">{L(lang, 'Ditinjau', 'Review')}</em><em data-st="ok">{L(lang, 'Aktif', 'Active')}</em></b></span>
               <span><i data-tone="3">CL</i>Citra Lestari<em data-st="ok">{L(lang, 'Aktif', 'Active')}</em></span>
             </div>
           </div>
