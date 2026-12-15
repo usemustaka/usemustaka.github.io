@@ -183,3 +183,7 @@
 .tile {
   color: var(--tone-ink, var(--brand));
 }
+
+.tagline {
+  max-width: 36ch;
+}
