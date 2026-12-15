@@ -1,0 +1,93 @@
+/* the hero's stage again, smaller: dotted paper, the corner light, the product's icons floating round the edge */
+.wrap {
+  padding-top: 0;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 560px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--dots), var(--glow), var(--bg-soft);
+}
+
+.center {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  max-width: 1000px;
+  padding: clamp(56px, 8vw, 96px) 24px;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+}
+
+.ctas {
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.tiles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tile {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 16px 30px -12px rgb(12 15 22 / 0.35);
+  color: var(--tone-ink, var(--brand));
+  rotate: var(--r);
+  translate: -50% -50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile {
+    animation: float 7s ease-in-out var(--d) infinite;
+  }
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+/* below this the tiles would reach the words */
+@media (max-width: 1100px) {
+  .tiles { display: none; }
+}
+
+@media (max-width: 640px) {
+  .stage {
+    min-height: 0;
+    border-radius: 22px;
+  }
+
+  .ctas {
+    width: 100%;
+  }
+
+  .ctas :global(.btn) {
+    flex: 1;
+  }
+}

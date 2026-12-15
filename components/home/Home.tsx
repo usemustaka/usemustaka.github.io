@@ -3,6 +3,7 @@ import { Icon, type IconName } from '@/components/Icon';
 import { AccessMock, AppWindow, AssistantMock, ChartMock, FlowMock, FormMock, InboxMock, LogMock, TableMock } from '@/components/mocks/Mocks';
 import { L, href, type Lang } from '@/lib/i18n';
 import { LINKS, type Tone } from '@/lib/site';
+import { Cta } from './Cta';
 import { Hero } from './Hero';
 import s from './Home.module.css';
 import { Questions } from './Questions';
@@ -17,6 +18,7 @@ export function Home({ lang }: { lang: Lang }) {
       <Privacy lang={lang} />
       <Pricing lang={lang} />
       <Questions lang={lang} />
+      <Cta lang={lang} />
     </>
   );
 }

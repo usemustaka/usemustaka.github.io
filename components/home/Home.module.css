@@ -82,7 +82,7 @@
   padding: 22px;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background: var(--glow), var(--surface);
+  background: var(--surface);
 }
 
 .points h3 {
@@ -241,7 +241,7 @@
   align-content: start;
   gap: 8px;
   padding: clamp(24px, 3vw, 36px);
-  background: var(--glow), var(--bg);
+  background: var(--bg);
 }
 
 .privacyGrid h3 {
@@ -274,10 +274,11 @@
   padding: 32px;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background: var(--glow), var(--surface);
+  background: var(--surface);
 }
 
 .plan[data-featured] {
+  background: var(--glow), var(--surface);
   border: 2px solid var(--brand);
   box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--brand) 55%, transparent);
 }

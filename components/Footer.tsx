@@ -21,6 +21,7 @@ const TILES: { icon?: IconName; tone?: Tone; text?: string; x: string; y: string
 ];
 
 export function Footer({ lang, page }: { lang: Lang; page: string }) {
+  const home = page === 'index';
   const features = href(lang, 'features');
   const columns = [
     {
@@ -58,7 +59,7 @@ export function Footer({ lang, page }: { lang: Lang; page: string }) {
   ];
 
   return (
-    <footer className={s.footer} aria-labelledby="footer-title">
+    <footer className={s.footer} aria-label={L(lang, 'Kaki halaman', 'Footer')}>
       <div className={s.board} data-tone="indigo">
         <div className={`container ${s.top}`}>
           <div className={s.cta}>
@@ -66,15 +67,22 @@ export function Footer({ lang, page }: { lang: Lang; page: string }) {
               <LogoMark className={s.mark} />
               Mustaka
             </a>
-            <h2 id="footer-title" className="h-section">{L(lang, 'Mulai rapikan data Anda hari ini.', 'Start organising your data today.')}</h2>
-            <p className="lead">{L(lang, 'Daftar ke Mustaka Cloud, atau minta demo untuk kebutuhan Anda.', 'Sign up for Mustaka Cloud, or request a demo for your needs.')}</p>
-            <div className="btn-row">
-              <a className="btn btn--primary btn--lg btn--icon" href={LINKS.register}>
-                {L(lang, 'Mulai sekarang', 'Get started')}
-                <span className="btn__icon"><Icon name="solar:arrow-right-up-linear" size={18} /></span>
-              </a>
-              <a className="btn btn--secondary btn--lg" href={L(lang, LINKS.demo.id, LINKS.demo.en)}>{L(lang, 'Minta demo', 'Request a demo')}</a>
-            </div>
+            {/* the home page closes with its own call to action right above, so the board does not repeat it there */}
+            {home ? (
+              <p className={`lead ${s.tagline}`}>{L(lang, 'Kelola data dan pekerjaan Anda di satu tempat, dan data tetap milik Anda.', 'Manage your data and your work in one place, and the data stays yours.')}</p>
+            ) : (
+              <>
+                <h2 className="h-section">{L(lang, 'Mulai rapikan data Anda hari ini.', 'Start organising your data today.')}</h2>
+                <p className="lead">{L(lang, 'Daftar ke Mustaka Cloud, atau minta demo untuk kebutuhan Anda.', 'Sign up for Mustaka Cloud, or request a demo for your needs.')}</p>
+                <div className="btn-row">
+                  <a className="btn btn--primary btn--lg btn--icon" href={LINKS.register}>
+                    {L(lang, 'Mulai sekarang', 'Get started')}
+                    <span className="btn__icon"><Icon name="solar:arrow-right-up-linear" size={18} /></span>
+                  </a>
+                  <a className="btn btn--secondary btn--lg" href={L(lang, LINKS.demo.id, LINKS.demo.en)}>{L(lang, 'Minta demo', 'Request a demo')}</a>
+                </div>
+              </>
+            )}
             <p className={s.note}>{L(lang, `Closed-source. Demo dan penawaran lewat ${LINKS.email}.`, `Closed-source. Demo and quotes through ${LINKS.email}.`)}</p>
           </div>
           <nav className={s.links} aria-label={L(lang, 'Peta situs', 'Sitemap')}>

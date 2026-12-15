@@ -174,7 +174,7 @@
 .group {
   border: 1px solid var(--line);
   border-radius: var(--r);
-  background: var(--glow), var(--surface);
+  background: var(--surface);
 }
 
 .group summary {
