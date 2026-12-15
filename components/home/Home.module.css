@@ -277,10 +277,39 @@
   background: var(--surface);
 }
 
+/* the highlighted plan turns the page's colours round: the logo's dark in light mode, its light in dark mode,
+   with its own dotted paper and corner light. The tokens are redeclared here so everything inside follows. */
 .plan[data-featured] {
-  background: var(--glow), var(--surface);
-  border: 2px solid var(--brand);
-  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--brand) 55%, transparent);
+  --ink: #fff;
+  --muted: rgb(255 255 255 / 0.66);
+  --line: rgb(255 255 255 / 0.14);
+  --surface: #0b0c0e;
+  --brand: #fff;
+  --brand-ink: #0b0c0e;
+  --brand-hover: #e6e8ec;
+  --brand-soft: rgb(255 255 255 / 0.1);
+  --tone-ink: color-mix(in srgb, var(--tone) 62%, #fff);
+  --tone-bg: color-mix(in srgb, var(--tone) 28%, #0b0c0e);
+  border-color: transparent;
+  background:
+    radial-gradient(color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--tone) 42%, transparent), transparent 70%),
+    var(--surface);
+  color: var(--ink);
+  box-shadow: 0 34px 70px -34px color-mix(in srgb, var(--tone) 70%, transparent);
+}
+
+[data-theme='dark'] .plan[data-featured] {
+  --ink: #0b0c0e;
+  --muted: rgb(11 12 14 / 0.62);
+  --line: rgb(11 12 14 / 0.12);
+  --surface: #eef0f3;
+  --brand: #0b0c0e;
+  --brand-ink: #fff;
+  --brand-hover: #2a2c31;
+  --brand-soft: rgb(11 12 14 / 0.06);
+  --tone-ink: var(--tone);
+  --tone-bg: color-mix(in srgb, var(--tone) 16%, #eef0f3);
 }
 
 .plan h3 {
