@@ -72,10 +72,11 @@
 
 .chevrons {
   position: absolute;
-  inset: 0 0.2em 0 0.95em;
+  top: 0;
+  bottom: 0;
+  left: 0.42em; /* still: to the left of the closed lock */
   display: flex;
   align-items: center;
-  justify-content: center;
   color: #4ade80;
 }
 
@@ -116,44 +117,56 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .knob {
-    animation: knob 3.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    animation: knob 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  /* the chevrons ride ahead of the open lock, then step aside to its left when it shuts */
+  .chevrons {
+    animation: chevrons-ride 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   }
 
   .lockOpen {
-    animation: lock-open 3.6s steps(1) infinite;
+    animation: lock-open 7s steps(1) infinite;
   }
 
   .lockShut {
-    animation: lock-shut 3.6s steps(1) infinite;
+    animation: lock-shut 7s steps(1) infinite;
   }
 
   .chevrons svg {
-    animation: chevron 1.2s ease-in-out infinite;
+    animation: chevron 1.6s ease-in-out infinite;
   }
 
-  .chevrons svg:nth-child(2) { animation-delay: 0.15s; }
-  .chevrons svg:nth-child(3) { animation-delay: 0.3s; }
+  .chevrons svg:nth-child(2) { animation-delay: 0.2s; }
+  .chevrons svg:nth-child(3) { animation-delay: 0.4s; }
 }
 
-/* open and amber on the left, a slide to the right, a snap shut in green, a hold, then back */
+/* 7 s: rest open on the left, a slow slide right, a snap shut, a long hold closed, back open, and a pause */
 @keyframes knob {
-  0%, 12% { left: 0.07em; background: #fbbf24; scale: 1; }
-  52% { left: calc(100% - 0.77em); background: #fbbf24; scale: 1; }
-  57% { background: #4ade80; scale: 1.12; }
-  62%, 86% { left: calc(100% - 0.77em); background: #4ade80; scale: 1; }
-  100% { left: 0.07em; background: #fbbf24; scale: 1; }
+  0%, 14% { left: 0.07em; background: #fbbf24; scale: 1; }
+  44% { left: calc(100% - 0.77em); background: #fbbf24; scale: 1; }
+  48% { background: #4ade80; scale: 1.12; }
+  52%, 78% { left: calc(100% - 0.77em); background: #4ade80; scale: 1; }
+  90%, 100% { left: 0.07em; background: #fbbf24; scale: 1; }
+}
+
+@keyframes chevrons-ride {
+  0%, 14% { left: 0.95em; }
+  44% { left: 0.95em; }
+  52%, 78% { left: 0.42em; }
+  90%, 100% { left: 0.95em; }
 }
 
 @keyframes lock-open {
   0% { opacity: 1; }
-  55% { opacity: 0; }
-  92% { opacity: 1; }
+  47% { opacity: 0; }
+  86% { opacity: 1; }
 }
 
 @keyframes lock-shut {
   0% { opacity: 0; }
-  55% { opacity: 1; }
-  92% { opacity: 0; }
+  47% { opacity: 1; }
+  86% { opacity: 0; }
 }
 
 @keyframes chevron {
