@@ -452,7 +452,7 @@
   .deco { scale: 0.8; }
 }
 
-/* below this two cards stay, in the flow: customers above the words, the dashboard below them */
+/* below this only the customers card stays, tucked into the top left corner and cut by the stage's edge */
 @media (max-width: 1100px) {
   .hero {
     --reserve: 0px;
@@ -460,39 +460,27 @@
     min-height: calc(100svh - var(--header-h));
   }
 
-  .stage {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+  .tr,
+  .bl,
+  .br {
+    display: none;
   }
 
-  .deco {
-    position: relative;
-    inset: auto;
+  .stage {
+    height: auto;
+    min-height: calc(100svh - var(--header-h) - 24px);
+  }
+
+  /* the card's head stays in view; its left edge runs off the stage */
+  .tl {
+    top: 18px;
+    left: -46px;
     scale: 1;
     zoom: 0.82;
   }
 
-  .tr,
-  .bl {
-    display: none;
-  }
-
-  .tl {
-    order: 0;
-    align-self: flex-start;
-    margin: 28px 0 40px 28px;
-  }
-
   .center {
-    order: 1;
-    padding-block: 8px;
-  }
-
-  .br {
-    order: 2;
-    align-self: flex-end;
-    margin: 40px 28px 28px 0;
+    padding-top: 220px;
   }
 }
 
@@ -506,15 +494,12 @@
   }
 
   .center {
-    padding-inline: 12px;
+    padding: 176px 12px 40px;
   }
 
-  .deco {
+  .tl {
     zoom: 0.72;
   }
-
-  .tl { margin: 22px 0 36px 18px; }
-  .br { margin: 36px 18px 22px 0; }
 
   /* two full-width buttons, one above the other */
   .ctas {
