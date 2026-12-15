@@ -71,8 +71,8 @@ function Explain({ lang }: { lang: Lang }) {
         </div>
         <ul className={s.points} data-stagger>
           {points.map((p) => (
-            <li key={p.t}>
-              <span className={s.pointIcon} data-tone={p.tone}><Icon name={p.icon} size={24} /></span>
+            <li key={p.t} data-tone={p.tone}>
+              <span className={s.pointIcon}><Icon name={p.icon} size={24} /></span>
               <div>
                 <h3>{p.t}</h3>
                 <p className="muted">{p.d}</p>
@@ -143,7 +143,7 @@ function Assistant({ lang }: { lang: Lang }) {
             ))}
           </ul>
         </div>
-        <div className={s.stage}>
+        <div className={s.stage} data-tone="indigo">
           <div className={s.stageCard}><AssistantMock lang={lang} /></div>
         </div>
       </div>

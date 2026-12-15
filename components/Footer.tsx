@@ -59,7 +59,7 @@ export function Footer({ lang, page }: { lang: Lang; page: string }) {
 
   return (
     <footer className={s.footer} aria-labelledby="footer-title">
-      <div className={s.board}>
+      <div className={s.board} data-tone="indigo">
         <div className={`container ${s.top}`}>
           <div className={s.cta}>
             <a className={s.logo} href={href(lang, 'index')}>

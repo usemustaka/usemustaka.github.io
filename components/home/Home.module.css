@@ -82,7 +82,7 @@
   padding: 22px;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background: var(--surface);
+  background: var(--glow), var(--surface);
 }
 
 .points h3 {
@@ -212,7 +212,7 @@
   min-height: 460px;
   padding: clamp(24px, 5vw, 56px);
   border-radius: 32px;
-  background: var(--dots), var(--bg-soft);
+  background: var(--dots), var(--glow), var(--bg-soft);
 }
 
 .stageCard {
@@ -241,7 +241,7 @@
   align-content: start;
   gap: 8px;
   padding: clamp(24px, 3vw, 36px);
-  background: var(--bg);
+  background: var(--glow), var(--bg);
 }
 
 .privacyGrid h3 {
@@ -274,7 +274,7 @@
   padding: 32px;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background: var(--surface);
+  background: var(--glow), var(--surface);
 }
 
 .plan[data-featured] {
