@@ -153,15 +153,20 @@ function Assistant({ lang }: { lang: Lang }) {
   );
 }
 
-function Privacy({ lang }: { lang: Lang }) {
-  const items: { icon: IconName; tone: Tone; t: string; d: string }[] = [
-    { icon: 'solar:server-square-bold-duotone', tone: 'blue', t: L(lang, 'Pilih tempatnya', 'Choose where it lives'), d: L(lang, 'Di server sendiri atau di Mustaka Cloud.', 'On your own server or on Mustaka Cloud.') },
-    { icon: 'solar:shield-user-bold-duotone', tone: 'teal', t: L(lang, 'Anda yang memberi akses', 'You hand out access'), d: L(lang, 'Setiap orang hanya melihat yang menjadi bagiannya.', 'Each person sees only what is theirs to see.') },
-    { icon: 'solar:key-minimalistic-bold-duotone', tone: 'amber', t: L(lang, 'Rahasia tetap terkunci', 'Secrets stay locked'), d: L(lang, 'Kata sandi layanan disimpan terenkripsi dan tidak pernah ditampilkan lagi.', 'Service passwords are stored encrypted and never shown again.') },
-    { icon: 'solar:history-bold-duotone', tone: 'slate', t: L(lang, 'Selalu ada jejaknya', 'Always a trail'), d: L(lang, 'Setiap perubahan tercatat.', 'Every change is recorded.') },
-    { icon: 'solar:refresh-circle-bold-duotone', tone: 'green', t: L(lang, 'Cadangan setiap hari', 'Backed up daily'), d: L(lang, 'Data dicadangkan otomatis dan bisa dipulihkan.', 'Data is backed up automatically and can be restored.') },
-    { icon: 'solar:smartphone-2-bold-duotone', tone: 'pink', t: L(lang, 'Akun terlindungi', 'Protected accounts'), d: L(lang, 'Verifikasi dua langkah dan kendali perangkat yang masuk.', 'Two-step verification and control over signed-in devices.') },
+/** The six privacy promises, each with the section of the Privacy Policy that explains it. */
+export function privacyPoints(lang: Lang): { to: string; icon: IconName; tone: Tone; t: string; d: string }[] {
+  return [
+    { to: 'storage-and-transfers', icon: 'solar:server-square-bold-duotone', tone: 'blue', t: L(lang, 'Pilih tempatnya', 'Choose where it lives'), d: L(lang, 'Di server sendiri atau di Mustaka Cloud.', 'On your own server or on Mustaka Cloud.') },
+    { to: 'security', icon: 'solar:shield-user-bold-duotone', tone: 'teal', t: L(lang, 'Anda yang memberi akses', 'You hand out access'), d: L(lang, 'Setiap orang hanya melihat yang menjadi bagiannya.', 'Each person sees only what is theirs to see.') },
+    { to: 'security', icon: 'solar:key-minimalistic-bold-duotone', tone: 'amber', t: L(lang, 'Rahasia tetap terkunci', 'Secrets stay locked'), d: L(lang, 'Kata sandi layanan disimpan terenkripsi dan tidak pernah ditampilkan lagi.', 'Service passwords are stored encrypted and never shown again.') },
+    { to: 'retention', icon: 'solar:history-bold-duotone', tone: 'slate', t: L(lang, 'Selalu ada jejaknya', 'Always a trail'), d: L(lang, 'Setiap perubahan tercatat.', 'Every change is recorded.') },
+    { to: 'retention', icon: 'solar:refresh-circle-bold-duotone', tone: 'green', t: L(lang, 'Cadangan setiap hari', 'Backed up daily'), d: L(lang, 'Data dicadangkan otomatis dan bisa dipulihkan.', 'Data is backed up automatically and can be restored.') },
+    { to: 'security', icon: 'solar:smartphone-2-bold-duotone', tone: 'pink', t: L(lang, 'Akun terlindungi', 'Protected accounts'), d: L(lang, 'Verifikasi dua langkah dan kendali perangkat yang masuk.', 'Two-step verification and control over signed-in devices.') },
   ];
+}
+
+function Privacy({ lang }: { lang: Lang }) {
+  const items = privacyPoints(lang);
   return (
     <section className={`section ${s.privacy}`} id="privacy">
       <div className="container">

@@ -1,0 +1,97 @@
+/* the policy page opens on the hero's dotted stage, a little shorter */
+.stage {
+  min-height: 480px;
+  /* sit close under the bar like the home hero, not a full page gap below it */
+  margin-top: calc(16px - clamp(56px, 8vw, 96px));
+}
+
+.center {
+  max-width: 820px;
+}
+
+.intro {
+  max-width: 64ch;
+}
+
+/* the six promises, each a way into its section of the policy */
+.points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-block: clamp(32px, 5vw, 56px) clamp(64px, 9vw, 112px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--line);
+  list-style: none;
+}
+
+.points a {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 8px;
+  height: 100%;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--bg);
+  transition: background 0.15s;
+}
+
+.points a:hover {
+  background: var(--bg-soft);
+}
+
+.points h2 {
+  margin-top: 8px;
+  font-size: 1.15rem;
+}
+
+.icon {
+  color: var(--tone-ink, var(--brand));
+}
+
+.to {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.points a:hover .to svg {
+  translate: 0 2px;
+}
+
+.to svg {
+  transition: translate 0.15s;
+}
+
+.policy {
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+@media (max-width: 900px) {
+  .points {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .stage {
+    min-height: 0;
+  }
+
+  .points {
+    grid-template-columns: 1fr;
+  }
+
+  .points a {
+    gap: 4px;
+    padding: 20px 22px;
+  }
+
+  .to {
+    margin-top: 6px;
+  }
+}
