@@ -156,10 +156,11 @@ function Access({ lang }: { lang: Lang }) {
 
 /** Cloud, Self-host, Enterprise: where the data lives and what keeps it safe there. */
 function Modes({ lang }: { lang: Lang }) {
-  const modes: { id: string; tone: Tone; icon: IconName; name: string; d: string; items: string[]; cta: string; url: string; visual: ReactNode }[] = [
+  const modes: { id: string; tone: Tone; icon: IconName; name: string; h: string; d?: string; items: string[]; cta: string; url: string; visual: ReactNode }[] = [
     {
       id: 'cloud', tone: 'blue', icon: 'solar:cloud-bold-duotone', name: 'Cloud',
-      d: L(lang, 'Mulai tanpa memasang apa pun. Kami urus server, pembaruan, dan cadangan.', 'Start without installing anything. We run the servers, updates, and backups.'),
+      h: L(lang, 'Mulai tanpa memasang apa pun.', 'Start without installing anything.'),
+      d: L(lang, 'Kami urus server, pembaruan, dan cadangan.', 'We run the servers, updates, and backups.'),
       items: [
         L(lang, 'Kami menjalankan servernya, Anda tetap yang mengatur siapa melihat apa.', 'We run the servers, and you still decide who sees what.'),
         L(lang, 'Data setiap organisasi terpisah dari organisasi lain.', "Each organisation's data is kept apart from the others."),
@@ -170,7 +171,8 @@ function Modes({ lang }: { lang: Lang }) {
     },
     {
       id: 'self-host', tone: 'green', icon: 'solar:server-square-bold-duotone', name: 'Self-host',
-      d: L(lang, 'Pasang di server sendiri. Data tidak pernah keluar dari server Anda.', 'Install it on your own server. Your data never leaves it.'),
+      h: L(lang, 'Pasang di server sendiri.', 'Install it on your own server.'),
+      d: L(lang, 'Data tidak pernah keluar dari server Anda.', 'Your data never leaves it.'),
       items: [
         L(lang, 'Pasang dengan satu perintah dan installer yang memandu.', 'Install with one command and a guided installer.'),
         L(lang, 'HTTPS otomatis, dengan domain Anda sendiri.', 'Automatic HTTPS, on your own domain.'),
@@ -181,7 +183,7 @@ function Modes({ lang }: { lang: Lang }) {
     },
     {
       id: 'enterprise', tone: 'orange', icon: 'solar:buildings-2-bold-duotone', name: 'Enterprise',
-      d: L(lang, 'Banyak unit dalam satu sistem dan kebutuhan khusus.', 'Many units in one system, and special requirements.'),
+      h: L(lang, 'Banyak unit dalam satu sistem dan kebutuhan khusus.', 'Many units in one system, and special requirements.'),
       items: [
         L(lang, 'Susun unit sebanyak dan sedalam yang Anda perlukan.', 'Arrange as many units, as deep, as you need.'),
         L(lang, 'Data tiap unit terpisah; unit induk bisa melihat unit di bawahnya.', 'Each unit keeps its data apart; a parent unit can see the units below it.'),
@@ -193,30 +195,33 @@ function Modes({ lang }: { lang: Lang }) {
   ];
 
   return (
-    <section className={`section ${s.modesWrap}`}>
-      <div className="container">
-        <div className="head head--center">
-          <span className="eyebrow" data-tone="blue"><Icon name="solar:server-square-bold-duotone" size={18} /> {L(lang, 'Tempat data', 'Where data lives')}</span>
-          <h2 className="h-section">{L(lang, 'Pilih tempatnya.', 'Choose where it lives.')}</h2>
-          <p className="lead">{L(lang, 'Di server sendiri atau di Mustaka Cloud.', 'On your own server or on Mustaka Cloud.')}</p>
-        </div>
-        <div className={s.modes} data-stagger>
-          {modes.map((m) => (
-            <article key={m.id} id={m.id} className={s.mode} data-tone={m.tone}>
-              <div className={s.visual} aria-hidden="true">{m.visual}</div>
+    <>
+      {modes.map((m, i) => (
+        <section key={m.id} id={m.id} className={`section ${i % 2 ? '' : 'section--soft'}`} data-tone={m.tone}>
+          <div className="container">
+            {i === 0 && (
+              <div className={`head head--center ${s.modesHead}`}>
+                <span className="eyebrow" data-tone="blue"><Icon name="solar:server-square-bold-duotone" size={18} /> {L(lang, 'Tempat data', 'Where data lives')}</span>
+                <h2 className="h-section">{L(lang, 'Pilih tempatnya.', 'Choose where it lives.')}</h2>
+                <p className="lead">{L(lang, 'Di server sendiri atau di Mustaka Cloud.', 'On your own server or on Mustaka Cloud.')}</p>
+              </div>
+            )}
+            <div className={s.mode} data-flip={i % 2 || undefined}>
               <div className={s.modeBody}>
-                <h3><Icon name={m.icon} size={26} /> {m.name}</h3>
-                <p className="muted">{m.d}</p>
+                <span className="eyebrow" data-tone={m.tone}><Icon name={m.icon} size={18} /> {m.name}</span>
+                <h3 className="h-section">{m.h}</h3>
+                {m.d && <p className="lead">{m.d}</p>}
                 <ul>
-                  {m.items.map((i) => <li key={i}><Icon name="solar:check-circle-bold" size={18} />{i}</li>)}
+                  {m.items.map((x) => <li key={x}><Icon name="solar:check-circle-bold" size={20} />{x}</li>)}
                 </ul>
                 <a className={`link ${s.modeLink}`} href={m.url}>{m.cta} <Icon name="solar:arrow-right-linear" size={18} /></a>
               </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
+              <div className={s.visual} aria-hidden="true"><div className={s.visualInner}>{m.visual}</div></div>
+            </div>
+          </div>
+        </section>
+      ))}
+    </>
   );
 }
 
