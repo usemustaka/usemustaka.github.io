@@ -84,7 +84,7 @@
   content: '\2713';
   margin-right: 6px;
   color: var(--brand);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* ---------- the four product cards */
@@ -155,7 +155,7 @@
   color: #1d2433;
   font-size: 9px;
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .rows i[data-tone='2'] { background: #ffd8b5; }

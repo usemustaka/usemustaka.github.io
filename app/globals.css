@@ -96,10 +96,16 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-heading);
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.025em;
   text-wrap: balance;
+}
+
+/* no weight above semibold anywhere: headings, labels, and <b> alike */
+b,
+strong {
+  font-weight: 600;
 }
 
 p {

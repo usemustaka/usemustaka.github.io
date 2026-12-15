@@ -63,7 +63,7 @@
   align-items: center;
   gap: 10px;
   color: var(--brand);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .nameIcon {
@@ -96,7 +96,7 @@
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   transform: translateY(-1px);
 }
 
