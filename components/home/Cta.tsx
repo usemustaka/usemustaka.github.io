@@ -59,11 +59,11 @@ export function Cta({ lang }: { lang: Lang }) {
               {L(lang, ' untuk kebutuhan Anda. Datanya tetap milik Anda.', ' for your needs. The data stays yours.')}
             </p>
             <div className={`btn-row ${s.ctas}`}>
-              <a className="btn btn--primary btn--lg btn--icon" href={LINKS.register}>
-                {L(lang, 'Mulai sekarang', 'Get started')}
-                <span className="btn__icon"><Icon name="solar:arrow-right-up-linear" size={18} /></span>
+              <a className="btn btn--primary btn--lg btn--icon" href={LINKS.demo}>
+                {L(lang, 'Minta demo', 'Request a demo')}
+                <span className="btn__icon"><Icon name="solar:letter-linear" size={18} /></span>
               </a>
-              <a className="btn btn--secondary btn--lg" href={L(lang, LINKS.demo.id, LINKS.demo.en)}>{L(lang, 'Minta demo', 'Request a demo')}</a>
+              <a className="btn btn--secondary btn--lg" href={LINKS.register}>{L(lang, 'Mulai sekarang', 'Get started')}</a>
             </div>
             <p className={s.note}>{L(lang, `Demo dan penawaran lewat ${LINKS.email}.`, `Demos and quotes through ${LINKS.email}.`)}</p>
           </div>

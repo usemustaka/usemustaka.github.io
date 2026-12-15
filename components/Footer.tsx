@@ -51,7 +51,7 @@ export function Footer({ lang, page }: { lang: Lang; page: string }) {
       title: L(lang, 'Perusahaan', 'Company'),
       links: [
         { label: L(lang, 'Kontak', 'Contact'), url: `mailto:${LINKS.email}` },
-        { label: L(lang, 'Minta demo', 'Request a demo'), url: L(lang, LINKS.demo.id, LINKS.demo.en) },
+        { label: L(lang, 'Minta demo', 'Request a demo'), url: LINKS.demo },
         { label: L(lang, 'Kebijakan Privasi', 'Privacy Policy'), url: href(lang, 'privacy') },
         { label: L(lang, 'Ketentuan Layanan', 'Terms of Service'), url: href(lang, 'legal') },
       ],
@@ -79,7 +79,7 @@ export function Footer({ lang, page }: { lang: Lang; page: string }) {
                     {L(lang, 'Mulai sekarang', 'Get started')}
                     <span className="btn__icon"><Icon name="solar:arrow-right-up-linear" size={18} /></span>
                   </a>
-                  <a className="btn btn--secondary btn--lg" href={L(lang, LINKS.demo.id, LINKS.demo.en)}>{L(lang, 'Minta demo', 'Request a demo')}</a>
+                  <a className="btn btn--secondary btn--lg" href={LINKS.demo}>{L(lang, 'Minta demo', 'Request a demo')}</a>
                 </div>
               </>
             )}

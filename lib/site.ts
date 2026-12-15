@@ -5,10 +5,7 @@ export const LINKS = {
   login: 'https://app.mustaka.id/login',
   register: 'https://app.mustaka.id/register',
   email: 'info@sekeco.id',
-  demo: {
-    id: 'mailto:info@sekeco.id?subject=Minta%20demo%20Mustaka',
-    en: 'mailto:info@sekeco.id?subject=Mustaka%20demo%20request',
-  },
+  demo: 'mailto:info@sekeco.id?subject=Mustaka%20demo%20request',
   quote: {
     id: 'mailto:info@sekeco.id?subject=Penawaran%20Mustaka',
     en: 'mailto:info@sekeco.id?subject=Mustaka%20quote',
