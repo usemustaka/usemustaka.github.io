@@ -70,7 +70,7 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
                 </div>
                 <div>
                   <p className={s.menuLabel}>{L(lang, 'Jelajahi', 'Discover')}</p>
-                  <a className={s.discover} href={href(lang, 'integrations')} data-tone="blue">
+                  <a className={s.discover} href={`${features}#integrations`} data-tone="blue">
                     <span className={s.strip} aria-hidden="true">
                       <span className={s.track}>
                         {[...CONNECTED, ...CONNECTED].map((c, i) => <Icon key={i} name={c.icon} size={30} />)}
@@ -85,7 +85,7 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
               </div>
             </div>
           </div>
-          <a className={s.link} href={href(lang, 'integrations')} aria-current={page === 'integrations' ? 'page' : undefined}>
+          <a className={s.link} href={`${features}#integrations`}>
             {L(lang, 'Integrasi', 'Integrations')}
           </a>
           <a className={s.link} href={href(lang, 'privacy')} aria-current={page === 'privacy' ? 'page' : undefined}>{L(lang, 'Privasi', 'Privacy')}</a>
@@ -127,7 +127,7 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
                   </summary>
                   {productMenu}
                 </details>
-                <a href={href(lang, 'integrations')}>{L(lang, 'Integrasi', 'Integrations')}</a>
+                <a href={`${features}#integrations`}>{L(lang, 'Integrasi', 'Integrations')}</a>
                 <a href={href(lang, 'privacy')}>{L(lang, 'Privasi', 'Privacy')}</a>
                 <a href={LINKS.docs}>Docs</a>
               </div>
