@@ -1,13 +1,3 @@
-.cloud {
-  display: flex;
-  margin-bottom: 8px;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  max-width: 760px;
-  margin-inline: auto;
-}
-
 /* logos sit on a white plate in both themes so every brand keeps its own colours */
 .tile {
   display: grid;
@@ -19,10 +9,6 @@
   border-radius: 16px;
   background: #fff;
   box-shadow: var(--shadow);
-}
-
-.cloud .tile:nth-child(even) {
-  transform: translateY(14px);
 }
 
 /* each part of the section opens with a small heading of its own */

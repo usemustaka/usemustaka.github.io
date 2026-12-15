@@ -20,6 +20,7 @@ export function Icon({ name, size = 24, className, label }: Props) {
     <svg
       {...attributes}
       className={className}
+      data-logo={prefix === 'logos' || undefined}
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
