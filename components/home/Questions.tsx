@@ -5,9 +5,9 @@ import s from './Questions.module.css';
 
 type Group = { icon: IconName; tone: Tone; title: string; items: { q: string; a: string }[] };
 
-/** Questions and answers as a card grid: every answer is visible, nothing to expand. */
-export function Questions({ lang }: { lang: Lang }) {
-  const groups: Group[] = [
+/** The questions and answers, also read by the site search. */
+export function questionGroups(lang: Lang): Group[] {
+  return [
     {
       icon: 'solar:play-circle-bold-duotone',
       tone: 'green',
@@ -47,7 +47,11 @@ export function Questions({ lang }: { lang: Lang }) {
       ],
     },
   ];
+}
 
+/** Questions and answers as a card grid: every answer is visible, nothing to expand. */
+export function Questions({ lang }: { lang: Lang }) {
+  const groups = questionGroups(lang);
   return (
     <section className="section" id="questions">
       <div className={`container ${s.layout}`}>
