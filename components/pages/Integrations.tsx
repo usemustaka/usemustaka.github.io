@@ -1,4 +1,3 @@
-import { Cta } from '@/components/Cta';
 import { Icon, type IconName } from '@/components/Icon';
 import { L, type Lang } from '@/lib/i18n';
 import { LINKS } from '@/lib/site';
@@ -119,7 +118,6 @@ export function Integrations({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <Cta lang={lang} />
     </>
   );
 }

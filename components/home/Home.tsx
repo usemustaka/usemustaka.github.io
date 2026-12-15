@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { Cta } from '@/components/Cta';
 import { Icon, type IconName } from '@/components/Icon';
 import { AccessMock, AppWindow, AssistantMock, ChartMock, FlowMock, FormMock, InboxMock, LogMock, TableMock } from '@/components/mocks/Mocks';
 import { L, href, type Lang } from '@/lib/i18n';
@@ -18,7 +17,6 @@ export function Home({ lang }: { lang: Lang }) {
       <Privacy lang={lang} />
       <Pricing lang={lang} />
       <Questions lang={lang} />
-      <Cta lang={lang} />
     </>
   );
 }

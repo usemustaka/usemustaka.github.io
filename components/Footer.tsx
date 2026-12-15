@@ -1,8 +1,24 @@
+import type { CSSProperties } from 'react';
 import { L, href, type Lang } from '@/lib/i18n';
 import { LINKS, MODULES } from '@/lib/site';
 import s from './Footer.module.css';
+import { Icon, type IconName } from './Icon';
 import { LangSwitch } from './LangSwitch';
 import { LogoMark } from './Logo';
+
+// the product's own icons scattered across the board, each with a spot and a tilt
+const TILES: { icon?: IconName; text?: string; x: string; y: string; r: string }[] = [
+  { text: '02.00', x: '12%', y: '4%', r: '-12deg' },
+  { icon: 'solar:chat-round-dots-bold-duotone', x: '1%', y: '42%', r: '-6deg' },
+  { icon: 'solar:check-circle-bold', x: '11%', y: '70%', r: '12deg' },
+  { icon: 'solar:clock-circle-bold-duotone', x: '27%', y: '40%', r: '6deg' },
+  { icon: 'solar:shield-keyhole-bold-duotone', x: '40%', y: '8%', r: '0deg' },
+  { icon: 'solar:pie-chart-2-bold-duotone', x: '50%', y: '62%', r: '-8deg' },
+  { icon: 'solar:calendar-bold-duotone', x: '61%', y: '6%', r: '-6deg' },
+  { icon: 'solar:magic-stick-3-bold-duotone', x: '70%', y: '48%', r: '9deg' },
+  { icon: 'solar:qr-code-bold-duotone', x: '82%', y: '10%', r: '5deg' },
+  { icon: 'solar:database-bold-duotone', x: '90%', y: '58%', r: '-10deg' },
+];
 
 export function Footer({ lang, page }: { lang: Lang; page: string }) {
   const features = href(lang, 'features');
@@ -42,34 +58,53 @@ export function Footer({ lang, page }: { lang: Lang; page: string }) {
   ];
 
   return (
-    <footer className={s.footer}>
-      <div className={`container ${s.grid}`}>
-        <div className={s.brand}>
-          <a className={s.logo} href={href(lang, 'index')}>
-            <LogoMark className={s.mark} />
-            Mustaka
-          </a>
-          <p className="muted">
-            {L(lang, 'Kelola data dan pekerjaan Anda di satu tempat, dan data tetap milik Anda.', 'Run your data and your work in one place, and keep your data yours.')}
-          </p>
-          <LangSwitch lang={lang} page={page} />
-        </div>
-        <nav className={s.cols} aria-label={L(lang, 'Peta situs', 'Sitemap')}>
-          {columns.map((c) => (
-            <div key={c.title}>
-              <p className={s.title}>{c.title}</p>
-              <ul>
-                {c.links.map((l) => (
-                  <li key={l.url + l.label}><a href={l.url}>{l.label}</a></li>
-                ))}
-              </ul>
+    <footer className={s.footer} aria-labelledby="footer-title">
+      <div className={s.board}>
+        <div className={`container ${s.top}`}>
+          <div className={s.cta}>
+            <a className={s.logo} href={href(lang, 'index')}>
+              <LogoMark className={s.mark} />
+              Mustaka
+            </a>
+            <h2 id="footer-title" className="h-section">{L(lang, 'Mulai rapikan data Anda hari ini.', 'Start organising your data today.')}</h2>
+            <p className="lead">{L(lang, 'Daftar ke Mustaka Cloud, atau minta demo untuk kebutuhan Anda.', 'Sign up for Mustaka Cloud, or request a demo for your needs.')}</p>
+            <div className="btn-row">
+              <a className="btn btn--primary btn--lg" href={LINKS.register}>
+                {L(lang, 'Mulai sekarang', 'Get started')} <Icon name="solar:arrow-right-linear" size={18} />
+              </a>
+              <a className="btn btn--secondary btn--lg" href={L(lang, LINKS.demo.id, LINKS.demo.en)}>{L(lang, 'Minta demo', 'Request a demo')}</a>
             </div>
+            <p className={s.note}>{L(lang, `Closed-source. Demo dan penawaran lewat ${LINKS.email}.`, `Closed-source. Demo and quotes through ${LINKS.email}.`)}</p>
+          </div>
+          <nav className={s.links} aria-label={L(lang, 'Peta situs', 'Sitemap')}>
+            {columns.map((c) => (
+              <div key={c.title}>
+                <p className={s.title}>{c.title}</p>
+                <ul>
+                  {c.links.map((l) => (
+                    <li key={l.url + l.label}>
+                      <a href={l.url}><Icon name="solar:arrow-right-linear" size={14} className={s.arrow} />{l.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
+
+        <div className={`container ${s.tiles}`} aria-hidden="true">
+          {TILES.map((t, i) => (
+            <span key={i} className={s.tile} style={{ '--x': t.x, '--y': t.y, '--r': t.r } as CSSProperties}>
+              {t.icon ? <Icon name={t.icon} size={40} /> : <b>{t.text}</b>}
+            </span>
           ))}
-        </nav>
-      </div>
-      <div className={`container ${s.base}`}>
-        <p>© {new Date().getFullYear()} Mustaka. {L(lang, 'Produk closed-source.', 'Closed-source product.')}</p>
-        <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
+        </div>
+
+        <div className={`container ${s.base}`}>
+          <p>© {new Date().getFullYear()} Mustaka. {L(lang, 'Produk closed-source.', 'Closed-source product.')}</p>
+          <LangSwitch lang={lang} page={page} />
+          <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
+        </div>
       </div>
     </footer>
   );
