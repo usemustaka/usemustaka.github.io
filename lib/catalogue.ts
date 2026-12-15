@@ -1,20 +1,22 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import type { IconName } from '@/components/Icon';
 
 // The feature catalogue is read from section 4 of mustaka.md at build time, so no feature is typed by hand.
 
 export type Status = 'Tersedia' | 'Menyusul';
 export type Row = { id: string; en: string; status: Status };
-export type Group = { gid: string; id: string; en: string; icon: string; rows: Row[] };
+export type Group = { gid: string; id: string; en: string; icon: IconName; rows: Row[] };
 
 const GROUP_EN = ['Building the structure', 'Data and tables', 'Access, roles, organisations', 'Workflow', 'Public forms',
   'Tasks and approvals', 'Dashboards and analytics', 'People', 'Sharing, real time, Assistant',
   'Log, accounts, settings, integrations, operations'];
-const GROUP_ICON = ['ui:layers', 'ui:table', 'ui:shield-check', 'ui:workflow', 'ui:clipboard-list', 'ui:inbox', 'ui:chart-column',
-  'ui:users', 'ui:share-2', 'ui:server'];
+const GROUP_ICON: IconName[] = ['solar:widget-4-bold-duotone', 'solar:database-bold-duotone', 'solar:shield-keyhole-bold-duotone',
+  'solar:routing-2-bold-duotone', 'solar:clipboard-list-bold-duotone', 'solar:inbox-bold-duotone', 'solar:pie-chart-2-bold-duotone',
+  'solar:users-group-rounded-bold-duotone', 'solar:magic-stick-3-bold-duotone', 'solar:settings-bold-duotone'];
 
 // the page copy uses commas, not em dashes; markdown code ticks are not page text
-const clean = (t: string) => t.replace(/\s*—\s*/g, ', ').replace(/`/g, '');
+const clean = (t: string) => t.replace(/\s*[—–]\s*/g, ', ').replace(/`/g, '');
 
 export function catalogue(): Group[] {
   const md = readFileSync(path.join(process.cwd(), 'mustaka.md'), 'utf8');

@@ -1,0 +1,273 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: var(--header-h);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.mark {
+  width: 34px;
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.925rem;
+  font-weight: 500;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.link:hover,
+.link[aria-current='page'] {
+  color: var(--ink);
+}
+
+.link:hover {
+  background: var(--bg-soft);
+}
+
+.chev {
+  transition: transform 0.15s;
+}
+
+.item {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: -12px;
+  width: 620px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s, visibility 0.15s;
+}
+
+/* an invisible bridge so the menu stays open while the pointer crosses the gap */
+.menu::before {
+  content: '';
+  position: absolute;
+  inset: -12px 0 auto;
+  height: 12px;
+}
+
+.item:hover .menu,
+.item:focus-within .menu {
+  opacity: 1;
+  visibility: visible;
+}
+
+.item:hover .chev,
+.item:focus-within .chev {
+  transform: rotate(180deg);
+}
+
+.modules {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  list-style: none;
+}
+
+.module {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--r);
+  transition: background-color 0.15s;
+}
+
+.module:hover {
+  background: var(--bg-soft);
+}
+
+.module b {
+  display: block;
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+.module small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.moduleIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.menuFoot {
+  display: flex;
+  gap: 20px;
+  margin-top: 6px;
+  padding: 12px 12px 6px;
+  border-top: 1px solid var(--line);
+}
+
+.menuFoot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--brand);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.iconBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  transition: border-color 0.15s;
+}
+
+.iconBtn:hover {
+  border-color: var(--line-strong);
+}
+
+.iconBtn::-webkit-details-marker {
+  display: none;
+}
+
+.mobileBar {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.mobile .close,
+.mobile[open] .open {
+  display: none;
+}
+
+.mobile[open] .close {
+  display: block;
+}
+
+.sheet {
+  position: fixed;
+  inset: var(--header-h) 0 0;
+  overflow-y: auto;
+  padding: 20px var(--gutter) 40px;
+  background: var(--bg);
+}
+
+.sheetLabel {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sheet .modules {
+  grid-template-columns: 1fr 1fr;
+}
+
+.sheet .menuFoot {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sheetLinks {
+  display: grid;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.sheetLinks a {
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.sheetFoot {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+@media (max-width: 1080px) {
+  .nav,
+  .actions {
+    display: none;
+  }
+
+  .mobileBar {
+    display: flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .sheet .modules {
+    grid-template-columns: 1fr;
+  }
+}
+
+.header:has(.mobile[open]) {
+  background: var(--bg);
+}
