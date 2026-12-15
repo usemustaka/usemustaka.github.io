@@ -72,8 +72,8 @@ export function Hub({ lang }: { lang: Lang }) {
       </div>
       <figcaption className={s.caption}>
         {L(lang,
-          'Satu aplikasi untuk jenis usaha apa pun. Pasang preset yang ada, atau susun data Anda sendiri.',
-          'One app for any kind of organisation. Install a ready preset, or set up your own data.')}
+          'Sekolah dan Kepegawaian adalah preset yang tersedia. Klinik dan Yayasan adalah contoh yang bisa Anda susun sendiri.',
+          'School and HR are the presets available. Clinic and Foundation are examples you can set up yourself.')}
       </figcaption>
     </figure>
   );

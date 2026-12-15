@@ -56,16 +56,16 @@ export function Cta({ lang }: { lang: Lang }) {
               <mark className={h.markSoft}>Mustaka Cloud</mark>
               {L(lang, ', atau ', ', or ')}
               <mark className={h.markDark}>{L(lang, 'minta demo', 'request a demo')}</mark>
-              {L(lang, ' untuk kebutuhan Anda. Datanya tetap milik Anda.', ' for your needs. The data stays yours.')}
+              {L(lang, ' untuk kebutuhan Anda.', ' for your needs.')}
             </p>
             <div className={`btn-row ${s.ctas}`}>
-              <a className="btn btn--primary btn--lg btn--icon" href={LINKS.demo}>
-                {L(lang, 'Minta demo', 'Request a demo')}
-                <span className="btn__icon"><Icon name="solar:letter-linear" size={18} /></span>
+              <a className="btn btn--primary btn--lg btn--icon" href={LINKS.register}>
+                {L(lang, 'Mulai sekarang', 'Get started')}
+                <span className="btn__icon"><Icon name="solar:arrow-right-up-linear" size={18} /></span>
               </a>
-              <a className="btn btn--secondary btn--lg" href={LINKS.register}>{L(lang, 'Mulai sekarang', 'Get started')}</a>
+              <a className="btn btn--secondary btn--lg" href={LINKS.demo}>{L(lang, 'Minta demo', 'Request a demo')}</a>
             </div>
-            <p className={s.note}>{L(lang, `Demo dan penawaran lewat ${LINKS.email}.`, `Demos and quotes through ${LINKS.email}.`)}</p>
+            <p className={s.note}>{L(lang, `Closed-source. Demo dan penawaran lewat ${LINKS.email}.`, `Closed-source. Demo and quotes through ${LINKS.email}.`)}</p>
           </div>
         </div>
       </div>

@@ -69,7 +69,7 @@ export function Footer({ lang, page }: { lang: Lang; page: string }) {
             </a>
             {/* the home page closes with its own call to action right above, so the board does not repeat it there */}
             {home ? (
-              <p className={`lead ${s.tagline}`}>{L(lang, 'Kelola data dan pekerjaan Anda di satu tempat, dan data tetap milik Anda.', 'Manage your data and your work in one place, and the data stays yours.')}</p>
+              <p className={`lead ${s.tagline}`}>{L(lang, 'Kelola data dan pekerjaan Anda di satu tempat, dan data tetap milik Anda.', 'Run your data and your work in one place, and keep your data yours.')}</p>
             ) : (
               <>
                 <h2 className="h-section">{L(lang, 'Mulai rapikan data Anda hari ini.', 'Start organising your data today.')}</h2>
