@@ -412,8 +412,9 @@
   position: absolute;
   left: 27px;
   top: -19px;
+  width: 2px;
   height: 18px;
-  border-left: 2px dashed var(--line-strong);
+  background: repeating-linear-gradient(var(--line-strong) 0 4px, transparent 4px 8px);
 }
 
 .nodeIcon {
@@ -817,4 +818,189 @@
   .gr > * {
     padding-inline: 7px;
   }
+}
+
+/* ---------- motion: every mock moves a little, the way the real screen would. Nothing moves under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* hero app: the edited cell keeps a caret, the newest history line arrives */
+  .num[data-edit]::after,
+  .grid .num[data-cell]::after {
+    content: '';
+    width: 1.5px;
+    height: 1.1em;
+    margin-left: 2px;
+    background: var(--brand);
+    animation: caret 1s steps(1) infinite;
+  }
+
+  .history li:first-child {
+    animation: arrive 6s ease-in-out infinite;
+  }
+
+  /* table: the save toast comes and goes */
+  .toast {
+    animation: toast 5s ease-in-out infinite;
+  }
+
+  /* flow: each step lights up in turn, the dashes run downward */
+  .node {
+    animation: step 6s ease-in-out infinite;
+  }
+
+  .node:nth-child(2) { animation-delay: -4s; } /* negative: no idle gap before the loop */
+  .node:nth-child(3) { animation-delay: -2s; }
+
+  .node .nodeDot {
+    animation: step-dot 6s ease-in-out infinite;
+    animation-delay: inherit;
+  }
+
+  .node + .node::before {
+    animation: dash 0.8s linear infinite;
+  }
+
+  /* chart: the bars grow as the card comes into view, the newest one breathes */
+  .bars span {
+    transform-origin: bottom;
+    animation: breathe 3s ease-in-out infinite paused;
+  }
+
+  .bars span[data-on] {
+    animation-play-state: running;
+  }
+
+  /* assistant and inbox: messages and tasks arrive one by one, then the loop starts again */
+  .chat > *,
+  .inbox > * {
+    animation: arrive-loop 9s ease-in-out infinite both;
+  }
+
+  .chat > :nth-child(2),
+  .inbox > :nth-child(2) { animation-delay: 0.7s; }
+
+  .chat > :nth-child(3),
+  .inbox > :nth-child(3) { animation-delay: 1.4s; }
+
+  /* form: the fields fill in, the button answers */
+  .phone label span {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phone label span::after {
+    content: '';
+    position: absolute;
+    inset: 8px auto 8px 8px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--ink) 35%, transparent);
+    animation: fill 6s ease-in-out infinite;
+  }
+
+  .phone label:nth-of-type(2) span::after { animation-delay: 1s; }
+
+  .submit {
+    animation: press 6s ease-in-out infinite;
+  }
+
+  .qr {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* access: permissions settle one column at a time */
+  .perm {
+    animation: perm 6s ease-in-out infinite;
+  }
+
+  .gr > .perm:nth-child(3) { animation-delay: -5.7s; }
+  .gr > .perm:nth-child(4) { animation-delay: -5.4s; }
+
+  /* log: the newest event lands on top */
+  .logRow:first-child {
+    animation: arrive 5s ease-in-out infinite;
+  }
+
+  /* people: the duplicate hint asks for attention now and then */
+  .dup {
+    animation: nudge 4s ease-in-out infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .bars span:not([data-on]) {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+@keyframes toast {
+  0%, 12% { opacity: 0; translate: 0 8px; }
+  20%, 80% { opacity: 1; translate: 0 0; }
+  90%, 100% { opacity: 0; translate: 0 8px; }
+}
+
+@keyframes step {
+  0%, 30% { border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+  36%, 100% { border-color: var(--line); box-shadow: none; }
+}
+
+@keyframes step-dot {
+  0%, 30% { background: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+  36%, 100% { background: var(--ok); box-shadow: none; }
+}
+
+@keyframes dash {
+  to { background-position: 0 8px; }
+}
+
+@keyframes grow {
+  from { transform: scaleY(0); }
+}
+
+@keyframes breathe {
+  50% { opacity: 0.7; }
+}
+
+@keyframes arrive {
+  0% { opacity: 0; translate: 0 -6px; background-color: var(--brand-soft); }
+  10% { opacity: 1; translate: 0 0; background-color: var(--brand-soft); }
+  40%, 100% { background-color: transparent; }
+}
+
+@keyframes arrive-loop {
+  0% { opacity: 0; translate: 0 10px; }
+  8%, 88% { opacity: 1; translate: 0 0; }
+  96%, 100% { opacity: 0; translate: 0 0; }
+}
+
+@keyframes fill {
+  0%, 10% { width: 0; }
+  40%, 85% { width: 60%; }
+  95%, 100% { width: 0; }
+}
+
+@keyframes press {
+  0%, 55% { scale: 1; }
+  60% { scale: 0.94; }
+  66%, 100% { scale: 1; }
+}
+
+@keyframes float {
+  50% { translate: 0 -6px; }
+}
+
+@keyframes perm {
+  0%, 6% { scale: 0.6; opacity: 0; }
+  14%, 100% { scale: 1; opacity: 1; }
+}
+
+@keyframes nudge {
+  0%, 80%, 100% { translate: 0 0; }
+  85% { translate: -3px 0; }
+  90% { translate: 3px 0; }
+  95% { translate: -2px 0; }
 }
