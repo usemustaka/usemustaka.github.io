@@ -118,9 +118,15 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
               <Icon name="solar:close-linear" size={22} className={s.close} />
             </summary>
             <div className={s.sheet}>
-              <p className={s.sheetLabel}>{L(lang, 'Produk', 'Product')}</p>
-              {productMenu}
               <div className={s.sheetLinks}>
+                {/* closed at first, so every link of the sheet fits on one screen */}
+                <details className={s.sheetGroup}>
+                  <summary>
+                    {L(lang, 'Produk', 'Product')}
+                    <Icon name="solar:alt-arrow-down-linear" size={20} className={s.chev} />
+                  </summary>
+                  {productMenu}
+                </details>
                 <a href={href(lang, 'integrations')}>{L(lang, 'Integrasi', 'Integrations')}</a>
                 <a href={href(lang, 'index', '#pricing')}>{L(lang, 'Harga', 'Pricing')}</a>
                 <a href={LINKS.docs}>Docs</a>

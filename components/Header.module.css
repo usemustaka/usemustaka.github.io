@@ -308,17 +308,39 @@
   background: var(--bg);
 }
 
-.sheetLabel {
-  margin: 0 0 8px;
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .sheet .modules {
   grid-template-columns: 1fr 1fr;
+}
+
+/* Product in the sheet: a row like the others that opens on tap */
+.sheetGroup summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.sheetGroup summary::-webkit-details-marker {
+  display: none;
+}
+
+.sheetGroup[open] summary .chev {
+  transform: rotate(180deg);
+}
+
+.sheetGroup[open] > :not(summary) {
+  padding: 8px 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sheetGroup[open] .modules {
+  border-bottom: 0;
+  padding-bottom: 0;
 }
 
 .sheet .menuFoot {
