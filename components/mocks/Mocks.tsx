@@ -185,38 +185,33 @@ export function AssistantMock({ lang }: { lang: Lang }) {
   );
 }
 
-/** Three small assistant characters peeking up from the bottom edge: drawn for Mustaka, purely decorative. */
+/** Three small assistant bots peeking up from the bottom edge: soft bodies, glowing capsule eyes, no faces
+    beyond that. Drawn for Mustaka, purely decorative. */
 export function Crew() {
+  const eye = (x: number, y: number, h: number, r: number) => (
+    <rect x={x} y={y} width={h * 0.46} height={h} rx={h * 0.23} fill="#fff" transform={`rotate(${r} ${x + h * 0.23} ${y + h / 2})`} />
+  );
   return (
     <svg className={s.crew} viewBox="0 0 300 130" aria-hidden="true">
-      <g className={s.bean}>
-        <ellipse cx="72" cy="100" rx="38" ry="42" fill="#f472b6" />
-        <g className={s.eyes}>
-          <ellipse cx="60" cy="88" rx="7" ry="9" fill="#fff" />
-          <ellipse cx="84" cy="88" rx="7" ry="9" fill="#fff" />
-          <circle cx="62" cy="85" r="3.6" fill="#0b0c0e" />
-          <circle cx="86" cy="85" r="3.6" fill="#0b0c0e" />
-        </g>
+      <g className={s.bean} transform="rotate(-8 64 110)">
+        <circle cx="64" cy="104" r="34" fill="#14b8a6" />
+        <g className={s.eyes}>{eye(49, 82, 22, 14)}{eye(67, 82, 22, 14)}</g>
       </g>
       <g className={s.dome}>
-        <path d="M150 32c34 0 58 26 58 62v46H92V94c0-36 24-62 58-62Z" fill="#6366f1" />
-        <path d="M150 32v-14" stroke="#6366f1" strokeWidth="4" strokeLinecap="round" />
-        <path className={s.spark} d="M150 2l3.4 8.6L162 14l-8.6 3.4L150 26l-3.4-8.6L138 14l8.6-3.4Z" fill="#fbbf24" />
-        <g className={s.eyes}>
-          <ellipse cx="134" cy="72" rx="9" ry="12" fill="#fff" />
-          <ellipse cx="166" cy="72" rx="9" ry="12" fill="#fff" />
-          <circle cx="137" cy="67" r="4.6" fill="#0b0c0e" />
-          <circle cx="169" cy="67" r="4.6" fill="#0b0c0e" />
-        </g>
-        <path d="M142 92q8 7 16 0" stroke="#fff" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+        <path d="M150 26c30 0 52 10 58 38 4 20 2 40 2 76H90c0-36-2-56 2-76 6-28 28-38 58-38Z" fill="#6366f1" />
+        <path d="M150 26c30 0 52 10 58 38 4 20 2 40 2 76H90c0-36-2-56 2-76 6-28 28-38 58-38Z" fill="url(#crew-shine)" />
+        <g className={s.eyes}>{eye(126, 52, 36, 12)}{eye(156, 52, 36, 12)}</g>
       </g>
-      <g className={s.cube}>
-        <rect x="222" y="70" width="58" height="76" rx="22" fill="#fbbf24" transform="rotate(8 251 108)" />
-        <g className={s.eyes}>
-          <rect x="236" y="88" width="9" height="15" rx="4.5" fill="#0b0c0e" transform="rotate(8 251 108)" />
-          <rect x="256" y="91" width="9" height="15" rx="4.5" fill="#0b0c0e" transform="rotate(8 251 108)" />
-        </g>
+      <g className={s.cube} transform="rotate(7 248 110)">
+        <path d="M248 66c20 0 34 16 36 36 1 12 0 24 0 38h-72c0-16-2-28 0-40 3-20 16-34 36-34Z" fill="#f59e0b" />
+        <g className={s.eyes}>{eye(232, 84, 24, 14)}{eye(252, 84, 24, 14)}</g>
       </g>
+      <defs>
+        <radialGradient id="crew-shine" cx="0.3" cy="0.2" r="0.7">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.28" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+      </defs>
     </svg>
   );
 }
