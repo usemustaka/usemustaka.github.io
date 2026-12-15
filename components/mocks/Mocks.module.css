@@ -1188,3 +1188,61 @@
 .qr {
   color: var(--tone-ink, var(--ink));
 }
+
+/* ---------- the assistant's crew: three characters peeking up from the bottom edge */
+.crew {
+  position: absolute;
+  right: 0;
+  bottom: -14px;
+  left: 0;
+  width: min(300px, 86%);
+  margin: 0 auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.crew g {
+  transform-box: fill-box;
+}
+
+.bean,
+.dome,
+.cube {
+  transform-origin: 50% 100%;
+}
+
+.eyes {
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bean { animation: crew-bob 3.6s ease-in-out infinite; }
+  .dome { animation: crew-bob 4.2s ease-in-out -1.4s infinite; }
+  .cube { animation: crew-bob 3.2s ease-in-out -0.8s infinite; }
+
+  /* each one blinks on its own beat */
+  .bean .eyes { animation: blink 5s ease-in-out -1s infinite; }
+  .dome .eyes { animation: blink 4s ease-in-out infinite; }
+  .cube .eyes { animation: blink 6s ease-in-out -3s infinite; }
+
+  .spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spark 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes crew-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(-2deg); }
+}
+
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes spark {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(0.7) rotate(45deg); opacity: 0.7; }
+}

@@ -147,6 +147,8 @@
 }
 
 .visual[data-accent] {
+  position: relative;
+  padding-bottom: 96px;
   border-color: transparent;
   background: var(--dots), var(--glow), var(--tone-bg, var(--brand-soft));
 }

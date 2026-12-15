@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Icon, type IconName } from '@/components/Icon';
-import { AccessMock, AppWindow, AssistantMock, ChartMock, FlowMock, FormMock, InboxMock, LogMock, TableMock } from '@/components/mocks/Mocks';
+import { AccessMock, AppWindow, AssistantMock, ChartMock, Crew, FlowMock, FormMock, InboxMock, LogMock, TableMock } from '@/components/mocks/Mocks';
 import { L, href, type Lang } from '@/lib/i18n';
 import { LINKS, type Tone } from '@/lib/site';
 import { Cta } from './Cta';
@@ -95,7 +95,7 @@ function Bento({ lang }: { lang: Lang }) {
     { area: 'data', tone: 'blue', visual: <TableMock lang={lang} />, t: L(lang, 'Tabel yang terasa seperti spreadsheet', 'Tables that feel like a spreadsheet'), d: L(lang, 'Tempel dari Excel, ubah langsung di sel, tersimpan otomatis.', 'Paste from Excel, edit right in the cell, saved as you go.') },
     { area: 'flow', tone: 'violet', visual: <FlowMock lang={lang} />, t: L(lang, 'Persetujuan yang berjalan sendiri', 'Approvals that run themselves'), d: L(lang, 'Atur siapa menyetujui dan apa yang terjadi sesudahnya.', 'Set who approves and what happens next.') },
     { area: 'chart', tone: 'pink', visual: <ChartMock lang={lang} />, t: L(lang, 'Angka yang selalu terbaru', 'Numbers that stay current'), d: L(lang, 'Grafik dan ringkasan tanpa rumus rumit.', 'Charts and summaries without complex formulas.') },
-    { area: 'ai', tone: 'indigo', visual: <AssistantMock lang={lang} />, accent: true, t: L(lang, 'Asisten AI yang menunggu persetujuan Anda', 'An AI assistant that waits for your OK'), d: L(lang, 'Minta dibuatkan formulir atau alur. Tidak ada yang berubah sebelum Anda setuju.', 'Ask for a form or a flow. Nothing changes until you agree.') },
+    { area: 'ai', tone: 'indigo', visual: <><AssistantMock lang={lang} /><Crew /></>, accent: true, t: L(lang, 'Asisten AI yang menunggu persetujuan Anda', 'An AI assistant that waits for your OK'), d: L(lang, 'Minta dibuatkan formulir atau alur. Tidak ada yang berubah sebelum Anda setuju.', 'Ask for a form or a flow. Nothing changes until you agree.') },
     { area: 'inbox', tone: 'green', visual: <InboxMock lang={lang} />, t: L(lang, 'Satu kotak masuk untuk semua permintaan', 'One inbox for every request'), d: L(lang, 'Lengkap dengan tenggat, komentar, dan riwayat.', 'With due dates, comments, and history.') },
     { area: 'form', tone: 'amber', visual: <FormMock lang={lang} />, t: L(lang, 'Formulir dengan tautan dan QR', 'Forms with a link and a QR code'), d: L(lang, 'Jawaban langsung masuk ke tabel Anda.', 'Answers land straight in your table.') },
     { area: 'access', tone: 'teal', visual: <AccessMock lang={lang} />, t: L(lang, 'Setiap orang melihat bagiannya saja', 'Everyone sees only their part'), d: L(lang, 'Atur akses sampai ke kolom tertentu.', 'Set access down to a single column.') },
