@@ -1,0 +1,43 @@
+---
+title: About People
+description: Each human being is recorded once for the whole instance, used by Students, Employees, guardians and more.
+---
+
+In Mustaka, every human being is one Person (**Orang**) for the whole instance. A mother who is also a teacher and also a student's guardian is still one Person.
+
+Students, Employees and other entities only link to that Person through a field of type **Orang**. That way a name or phone number only needs fixing in one place.
+
+![People list](/images/guide/people.png)
+
+A Person's core is only the **nama** (name), **kunci** (key), **foto** (photo) and **tautan akun** (account link). Other values (sex, date of birth, phone, address) are ordinary fields from a Preset or added by a builder in Structure.
+
+## The People module
+
+| Menu | Contents |
+|---|---|
+| **Orang** (People) | List of all people, with the **Semua organisasi** (All organizations) filter |
+| **Peran** (Roles) | [Roles and permissions](/docs/guide/access/roles-and-permissions) |
+| **Undangan** (Invitations) | [Account invitations](/docs/guide/access/inviting-members) |
+| **Duplikat** (Duplicates) | [People who may be the same](/docs/guide/people/duplicates) |
+| **Berbagi** (Sharing) | Sharing People between organizations |
+
+The list toolbar has **Undang** (Invite), **Impor CSV** (Import CSV) and **Tambah orang** (Add person).
+
+## Person panel and page
+
+Click someone to open a panel with the **Ringkasan** (Overview), **Akun** (Account) and **Periksa akses** (Check access) tabs. Click **Buka halaman lengkap** (Open full page) to see:
+
+- **Data orang** (Person data): the Person's values.
+- **Dipakai di** (Used in): which records link to this person, for example as a Student and as a guardian.
+- **Keluarga** (Family): [relations](/docs/guide/people/family-relations) with other people.
+- **Akun**: **Tautkan** (Link), **Lepas tautan akun** (Unlink account) or **Buat akun** (Create account).
+- **Siapa yang bisa melihat** (Who can see): which organizations record this person, through a parent, or through Sharing.
+- **Riwayat** (History) of changes.
+
+## Sharing People [#berbagi-orang]
+
+By default, Person data in one organization is closed to other organizations. **Orang › Berbagi** (managers of the top-level organization only) has the **Berbagi Orang** (Share People) switch.
+
+When it is on, Person fields marked **Dibagikan** (Shared) can be read by the organizations shared with; fields marked **Tertutup** (Closed) stay closed. The Shared/Closed mark is set per field in Structure.
+
+The name is always visible, and the key number is never shared.

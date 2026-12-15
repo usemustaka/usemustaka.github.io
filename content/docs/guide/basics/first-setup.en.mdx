@@ -1,0 +1,63 @@
+---
+title: First setup
+description: Setting up a newly installed Mustaka instance, in four steps.
+---
+
+The **Siapkan Mustaka** (Set up Mustaka) page appears only once, while the instance has no accounts yet. Next to the form is **Pratinjau ruang kerja Anda** (Preview of your workspace), which updates as you fill it in.
+
+<Callout type="info">
+  The database and server were already prepared by the operator during installation ([Installing](/docs/getting-started/self-host/install)). This setup only fills in the initial content.
+</Callout>
+
+<Steps>
+<Step>
+
+### Organization
+
+Fill in **Nama organisasi utama** (Main organization name), for example `SMP Cahaya Ilmu`. This becomes the instance name as well as the name of the top organization in the organization tree. Click **Lanjut** (Next).
+
+</Step>
+<Step>
+
+### Starting point
+
+Choose a **Preset**: a ready-made package of entities, roles, workflows, forms, and dashboards for one domain. Each card shows the number of entities, what they contain, and the roles included.
+
+| Preset | Main contents |
+|---|---|
+| **Sekolah** (School) | Pegawai, Pengaturan sekolah, Mata pelajaran, Kelas, Siswa, Penempatan kelas, Penugasan mengajar, Izin siswa; roles Kepala sekolah, Staf Tata Usaha, Admin Kepegawaian, Wali kelas, Guru, Wali murid |
+| **Kepegawaian** (HR) | Pegawai, Pengajuan cuti, Absensi; roles Admin Kepegawaian, Atasan, Karyawan |
+| **Kosong** (Empty) | No entities. Build everything yourself. |
+
+A Preset's built-in workflows are installed **turned off**, so nothing runs until you turn it on. Other Presets can be installed later from [Pengaturan › Preset](/docs/guide/more/settings#preset) (Settings › Preset).
+
+</Step>
+<Step>
+
+### Person Key [#kunci-orang]
+
+The **Kunci Orang** (Person Key) is a single input that identifies "the same person" across the whole instance, for example the national ID number (NIK). Choose one:
+
+- **Tentukan kunci** (Set a key): fill in **Nama kunci** (Key name, for example `NIK`), **Bentuk** (Format: Bebas, Angka, Huruf dan angka, or Email — free text, numbers, letters and numbers, or email), plus **Panjang minimum** and **Panjang maksimum** (minimum and maximum length).
+- **Tanpa kunci** (No key): People are recognized without an identification number. The Identity check does not run.
+
+The key can still be changed later as long as no Person uses it yet. See [Person Key and Identity check](/docs/guide/people/person-key-and-identity-check).
+
+</Step>
+<Step>
+
+### Admin account
+
+Fill in **Nama** (Name), **Email**, and **Kata sandi** (Password, at least 8 characters). This account becomes **Admin** and **Super Admin** in the main organization.
+
+</Step>
+</Steps>
+
+Click **Siapkan dan masuk** (Set up and sign in). When **Mustaka siap dipakai** (Mustaka is ready) appears, click **Buka Mustaka** (Open Mustaka); you are already signed in as the admin.
+
+## After setup
+
+1. Invite staff via **Orang › Undang** (People › Invite) ([Inviting members](/docs/guide/access/inviting-members)).
+2. Set up **Email sistem** (System email) so invitations and password resets are sent automatically ([Settings](/docs/guide/more/settings#email-sistem)).
+3. Add suborganizations if your institution has branches ([Organizations](/docs/guide/access/organizations)).
+4. Review the Preset's built-in workflows and turn on the ones you need ([Workflows](/docs/guide/workflows)).

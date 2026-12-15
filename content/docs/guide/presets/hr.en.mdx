@@ -1,0 +1,38 @@
+---
+title: HR Preset
+description: Employees, leave with manager approval, attendance, contract reminders, and a compact dashboard.
+---
+
+The Kepegawaian (HR) Preset suits any organization. Install it on its own or on top of another Preset that already has Pegawai (Employee), for example Sekolah (School).
+
+In the second case the existing Pegawai entity is reused, and the missing fields (such as Unit kerja and Jatah cuti tahunan) are added.
+
+## Entities
+
+| Entity | Main fields |
+|---|---|
+| **Pegawai** (Employee) | Data diri, Nomor induk, Jabatan, Unit kerja, Jenis hubungan kerja (Tetap, Kontrak, Masa percobaan, Magang), Mulai bertugas, Kontrak berakhir, Jatah cuti tahunan (hari), Aktif, Masa kerja (formula) |
+| **Pengajuan cuti** (Leave request) | Pegawai, Nomor induk pegawai, Jenis cuti (Cuti tahunan, Cuti sakit, Cuti melahirkan, Cuti alasan penting, Cuti di luar tanggungan), Mulai tanggal, Sampai tanggal, Lama (hari) (formula), Keterangan, Status (Menunggu, Disetujui, Ditolak), Catatan keputusan |
+| **Absensi** (Attendance) | Pegawai, Tanggal, Kehadiran (Hadir, Terlambat, Tidak hadir, Sakit, Cuti), Catatan |
+
+## Roles
+
+| Role | Access |
+|---|---|
+| **Admin Kepegawaian** (HR admin) | Manages employee data, leave, and attendance |
+| **Atasan** (Manager) | Approves leave and sees the team's attendance |
+| **Karyawan** (Employee) | Sees their own data, leave, and attendance |
+
+## Workflows and forms
+
+| Workflow | Triggered by |
+|---|---|
+| Pengajuan cuti dengan persetujuan atasan (Leave request with manager approval) | **Formulir cuti** (Nomor induk, Jenis cuti, dates, Keterangan) |
+| Pengingat kontrak pegawai H-7 (Employee contract reminder, 7 days ahead) | The Kontrak berakhir date |
+| Tindak lanjut ketidakhadiran (Absence follow-up) | Attendance with status Tidak hadir |
+
+An annual leave request that exceeds the allowance is **rejected automatically** at once with a decision note, without reaching the Atasan. If approved, the leave allowance is reduced by the number of days. Details are in [Workflow examples](/docs/guide/workflows/examples#pengajuan-cuti-dengan-persetujuan-atasan-kepegawaian).
+
+## Dashboard
+
+**Ringkasan kepegawaian** (HR overview; the home page; shared with the Admin Kepegawaian and Atasan): Pegawai, Cuti menunggu, Tidak hadir bulan ini, Pengajuan cuti menurut jenis, Kehadiran, and Pegawai per unit kerja dan status.

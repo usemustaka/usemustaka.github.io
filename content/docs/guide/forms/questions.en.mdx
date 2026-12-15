@@ -1,0 +1,31 @@
+---
+title: Questions
+description: Question types, required, help text, input rules, and test fill.
+---
+
+## Question types
+
+| Type | Example |
+|---|---|
+| **Jawaban singkat** (Short answer) | Name, NISN |
+| **Jawaban panjang** (Long answer) | Reason for leave |
+| **Angka** (Number) | Number of siblings |
+| **Tanggal** (Date) | Date of birth |
+| **Ya/tidak** (Yes/no) | Willing to take the test? |
+| **Satu pilihan** (Single choice) | Admission track |
+| **Banyak pilihan** (Multiple choice) | Extracurricular interests |
+| **Berkas** (File) | Scan of the birth certificate |
+| **Orang** (Person) | Prospective student's personal data, matched through the Person key |
+
+On a **Dari entity** (From entity) Form, the question type follows the field's type.
+
+## Per-question settings
+
+- **Wajib** (Required): must be answered.
+- **Keterangan** (Help text): a hint below the question.
+- **Aturan isian** (Input rules): formats as in [field rules](/docs/guide/fields/field-rules).
+- **Variabel di workflow** (Workflow variable): the name of this answer when used in a workflow, for example `{{ nisn }}`.
+
+## Test fill
+
+Click **Uji isi** (Test fill) to fill in the Form in a **Layar lebar** (Wide screen) or **Ponsel** (Phone) preview. Test responses are not submitted.

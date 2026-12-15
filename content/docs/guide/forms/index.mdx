@@ -1,0 +1,67 @@
+---
+title: Membuat formulir
+description: Halaman isian publik dengan tautan sendiri, misalnya pendaftaran siswa baru.
+---
+
+**Formulir** adalah halaman isian publik yang bisa dibuka lewat tautan atau kode QR, tanpa harus punya akun. Setiap jawaban menjalankan sebuah [workflow](/docs/guide/workflows) yang mengubahnya menjadi record atau tugas.
+
+![Daftar formulir](/images/guide/forms.png)
+
+Membuat formulir butuh kemampuan **Buat workflow**.
+
+<Steps>
+<Step>
+### Buat formulir
+
+Buka **Workflow › Formulir**, lalu klik **Buat formulir**.
+</Step>
+<Step>
+### Pilih sumber pertanyaan
+
+Isi **Nama formulir** dan pilih **Sumber pertanyaan**:
+
+| Sumber | Pertanyaan dari | Jawaban menjadi |
+|---|---|---|
+| **Dari entity** | Field entity yang sudah ada | Record di entity itu |
+| **Dari nol** | Pertanyaan yang Anda tulis; entity jawaban baru dibuat di Draf | Record di entity baru, setelah Draf diterbitkan |
+| **Jadi tugas** | Pertanyaan yang Anda tulis | [Tugas](/docs/guide/tasks) dengan Jenis yang dipilih |
+</Step>
+<Step>
+### Susun pertanyaan
+
+Susun [pertanyaan](/docs/guide/forms/questions) dan [pengaturan](/docs/guide/forms/settings). Semua perubahan **Tersimpan otomatis**.
+</Step>
+<Step>
+### Aktifkan workflow
+
+Buka tab **Workflow** lalu aktifkan workflow formulir. Formulir tidak menerima jawaban selama workflow-nya belum aktif.
+</Step>
+<Step>
+### Bagikan tautan
+
+Bagikan tautan lewat **Salin tautan** atau **Unduh kode QR**.
+</Step>
+</Steps>
+
+<Callout type="warn">
+  Siapa pun yang punya tautan bisa membuka formulir. Pakai **Kata sandi formulir** atau **Harus masuk** bila isiannya tidak untuk umum.
+</Callout>
+
+## Tab editor
+
+| Tab | Isi |
+|---|---|
+| **Pertanyaan** | Daftar pertanyaan dan pratinjau |
+| **Pengaturan** | Siapa yang boleh mengisi, tampilan, waktu, kuota |
+| **Jawaban** | Jawaban yang masuk |
+| **Workflow** | Workflow yang memproses jawaban |
+
+## Contoh dari Preset Sekolah
+
+- **Formulir PPDB**: calon siswa mendaftar, record Siswa dibuat dengan status calon, lalu Staf Tata Usaha diminta menyetujui.
+- **Formulir izin siswa**: wali mengajukan izin, wali kelas menyetujui.
+- **Formulir pembaruan data wali**: wali memperbarui kontak, Tata Usaha menyetujui sebelum data berubah.
+
+## Menghapus formulir
+
+Tautan berhenti bekerja dan workflow-nya dimatikan. Workflow dan jawaban yang sudah masuk tetap tersimpan.

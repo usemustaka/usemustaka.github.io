@@ -1,0 +1,82 @@
+---
+title: Pengembangan lokal
+description: Menjalankan Mustaka dan situs dokumentasi di komputer sendiri.
+---
+
+Kebutuhan: [Bun](https://bun.sh) 1.4.4 atau lebih baru, Docker (untuk PostgreSQL), dan Git.
+
+<Steps>
+<Step>
+### Siapkan
+
+```bash
+git clone https://github.com/usemustaka/mustaka.git
+cd mustaka
+cp .env.example .env
+bun install
+```
+</Step>
+<Step>
+### Nyalakan database
+
+```bash
+docker compose up -d db
+```
+</Step>
+<Step>
+### Isi database dengan data demo
+
+```bash
+bun run db:reset
+bun run db:seed
+```
+
+`db:reset` membuat ulang database dan menjalankan semua migrasi. `db:seed` memasang Preset Sekolah beserta data contoh. Akun demo memakai email `@mustaka.test`, misalnya `admin@mustaka.test`, dengan kata sandi `password`.
+</Step>
+<Step>
+### Jalankan
+
+```bash
+bun run dev
+```
+
+API (port 8000), worker, dan web (http://localhost:3000) berjalan sekaligus.
+</Step>
+</Steps>
+
+## Perintah yang sering dipakai
+
+| Perintah | Kegunaan |
+|---|---|
+| `bun run dev` | API, worker, dan web |
+| `bun run db:migrate` | Menjalankan migrasi yang belum jalan |
+| `bun run ci` | Lint, typecheck, dan test |
+| `bun run e2e` | Uji browser atas alur harian (butuh Mustaka yang jalan dengan data demo, lihat di bawah) |
+| `bun run e2e:multi` | Menguji susunan beberapa klien di satu server (butuh Docker dan port 80 dan 443 kosong) |
+| `bun run e2e:compare` | Membuktikan sebuah perubahan tidak mengubah tampilan dan jawaban API |
+
+## Uji browser dan perbandingan tampilan
+
+Paket `apps/e2e` memakai Playwright dan Chrome yang sudah ada di komputer Anda.
+
+### Alur harian
+
+Nyalakan Mustaka dengan data demo, lalu jalankan:
+
+```bash
+MUSTAKA_URL=http://localhost:3000 bun run e2e
+```
+
+Uji ini masuk sebagai admin demo, membuka tabel, filter, workflow, dan layar utama, lalu menjawab satu Tugas persetujuan. Pakai database sementara, karena satu uji mengubah data.
+
+### Perubahan yang tidak boleh terlihat
+
+Setelah memadatkan atau merapikan kode, buktikan tidak ada yang berubah:
+
+```bash
+bun run e2e:compare
+```
+
+Perintah ini membangun versi `HEAD` dan pohon kerja. Ia menyemai data demo dengan kode `HEAD`, menggandakannya, lalu memperbarui salinan pohon kerja seperti `prepare` (peran dan migrasi). Keduanya berjalan berdampingan, dan jawaban API serta sekitar 140 tangkapan layar (terang dan gelap, desktop dan ponsel) dibandingkan. Bagian yang bergerak sendiri (jam, grafik) diabaikan lewat pengambilan kedua; layar Log dilewati karena baris migrasi baru membuatnya berbeda. Tiga variabel `DATABASE_ADMIN_URL`, `DATABASE_OWNER_URL`, dan `DATABASE_URL` hanya perlu menunjuk server Postgres sementara; database-nya dibuat dan dihapus sendiri.
+
+Aturan menulis kode ada di [Standar kode](/docs/development/coding-standards), dan cara menambah migrasi di [Migrasi sistem](/docs/development/migrations).

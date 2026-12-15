@@ -1,0 +1,76 @@
+---
+title: Settings
+description: Instance-level settings, from organization identity to backups.
+---
+
+**Pengaturan** (Settings) holds the settings for the whole instance. It can be opened by the Super Admin and by holders of settings capabilities in the top-level organization. Sections you may not change are shown as **Hanya-baca** (Read-only) along with who may change them.
+
+![Settings overview](/images/guide/settings.png)
+
+Every save shows its impact first, and is then recorded in **Riwayat** (History) and the Log.
+
+## Overview
+
+[Person key](/docs/guide/people/person-key-and-identity-check), [relation kinds](/docs/guide/people/family-relations), and **Perlu ditindaklanjuti** (Needs follow-up): recommendations such as requiring two-step verification for Admins, setting up the system email, or testing a backup restore.
+
+## Settings sections
+
+### General
+
+- **Identitas** (Identity): **Nama instance** (Instance name; also the name of the main organization), **Nama singkat** (Short name).
+- **Kontak** (Contact): address, email, phone, website.
+- **Regional**: **Zona waktu** (Time zone; default Asia/Jakarta) and **Awal tahun buku** (Fiscal year start) for dashboards.
+- **Halaman masuk** (Sign-in page): **Pesan sambutan** (Welcome message).
+- **Pengumuman** (Announcement): an info or warning banner for all users.
+- **Mode pemeliharaan** (Maintenance mode): only the Super Admin can work while it is on.
+
+### Security
+
+- Password **Panjang minimal** (Minimum length; 8–64)
+- **Wajibkan 2FA** (Require 2FA) per Role
+- **Pendaftaran mandiri** (Self-registration) with **Peran untuk akun baru** (Role for new accounts)
+- **Masa berlaku undangan** (Invitation validity; 1–30 days)
+
+You must already use two-step verification before requiring it for a Role you hold.
+
+### Organizations
+
+The organization tree. See [Organizations](/docs/guide/access/organizations).
+
+### Log and retention
+
+How long the Log is kept per category. See [Log](/docs/guide/more/log#retensi).
+
+### Assistant
+
+See [AI Assistant](/docs/guide/more/assistant#pengaturan-admin).
+
+### System email [#email-sistem]
+
+Choose the **Akun pengirim** (Sender account) from the email accounts in [Integrations](/docs/guide/more/integrations). Without it, the **Lupa kata sandi?** (Forgot password?) link is hidden, self-registration is closed, and invitation links must be sent manually.
+
+### Backups and version
+
+Display only. Shows:
+
+- server health
+- the last and next backup
+- backup retention
+- **Uji pemulihan terakhir** (Last restore test; warned if more than 30 days ago)
+- certificates and domain
+- the version
+
+Restoring a backup is done by the operator on the server; see [Backup and restore](/docs/operations/backup-and-restore).
+
+### Presets [#preset]
+
+Install another Preset on top of the existing ones, for example a school that also runs a clinic. Click **Pasang** (Install):
+
+- What does not exist yet is added; what already exists is skipped.
+- Workflows are installed turned off.
+
+The result report separates **Ditambahkan** (Added) and **Dilewati** (Skipped). Requires the right to build and publish.
+
+## History
+
+Who changed which setting and when, with filters per section and per person.

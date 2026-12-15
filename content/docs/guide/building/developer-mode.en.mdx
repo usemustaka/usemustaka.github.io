@@ -1,0 +1,27 @@
+---
+title: Developer Mode
+description: A switch for building entities, fields and menus without disturbing everyday users.
+---
+
+Mustaka's building tools stay hidden until Developer Mode (**Mode Developer**) is turned on. The switch is at the bottom of the rail.
+
+Only holders of the **Mode Developer** capability can turn it on. For everyone else the switch appears off with the note *Hanya perakit yang bisa menyalakan Mode Developer* (Only builders can turn on Developer Mode).
+
+![The Developer Mode ribbon above the app](/images/guide/developer-mode.png)
+
+The switch applies per browser, so turning it on on your laptop does not turn it on on your phone.
+
+## What appears when it is on
+
+- The **Buat** (Create) menu in the Entity navigation: **Entity**, **Grup** (Group), **Folder** and **Tautan** (Link).
+- The **Struktur** (Structure) link and the menu of each navigation item (**Ganti nama**, **Ubah ikon**, **Duplikat**, **Pindah ke**, **Arsipkan**, **Hapus dari menu**; that is Rename, Change icon, Duplicate, Move to, Archive, Remove from menu).
+- Field editing actions in table column headers (**Ubah field** (Edit field), **Sisipkan di kiri** (Insert left), and more).
+- The **Draf** (Draft) bar showing the number of changes, with **Tinjau dan terbitkan** (Review and publish), **Hapus Draf** (Delete Draft) and **Terbitkan** (Publish).
+
+## Every change goes into the Draft
+
+Structure changes do not take effect immediately. They all go into one shared Draft for the whole instance, and take effect for everyone only after Publish. See [Draft and Publish](/docs/guide/building/draft-and-publish).
+
+<Callout>
+  Dashboards, workflows and forms do not go through the Draft: they are saved directly, with their own version history.
+</Callout>

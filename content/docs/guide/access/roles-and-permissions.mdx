@@ -1,0 +1,94 @@
+---
+title: Peran dan izin
+description: Mengatur siapa boleh melihat, menambah, mengubah, dan mengarsipkan record, sampai tingkat field.
+---
+
+Akses di Mustaka diatur lewat **peran**. Setiap peran memuat izin per entity, cakupan record, aturan field, dan kemampuan khusus. Seorang anggota boleh memegang beberapa peran; bila izinnya berbeda, yang paling longgar berlaku.
+
+![Matriks peran dan izin per entity](/images/guide/roles.png)
+
+Buka **Orang › Peran**. Halaman ini butuh **Kelola anggota dan peran**; isi peran hanya bisa diubah pengelola organisasi teratas.
+
+## Peran bawaan
+
+| Peran | Isi |
+|---|---|
+| **Super Admin** | Melewati semua pemeriksaan izin. Terkunci. |
+| **Admin** | Semua izin. Terkunci. |
+| **Anggota** | Lihat, Tambah, Ubah |
+
+Preset menambah peran sesuai bidangnya, misalnya Kepala sekolah, Staf Tata Usaha, Wali kelas, Guru, dan Wali murid.
+
+## Matriks akses
+
+**Matriks akses** menampilkan semua peran terhadap semua entity. Setiap sel berisi aksi yang diizinkan:
+
+| Huruf | Aksi |
+|---|---|
+| **L** | Lihat |
+| **T** | Tambah |
+| **U** | Ubah |
+| **A** | Arsip |
+
+Sel tanpa aksi bertuliskan **Tanpa izin**. Pakai **Tampilan rinci** atau **Tampilan ringkas**, dan **Sembunyikan peran terkunci** agar matriks lebih ringkas.
+
+## Membuat peran
+
+<Steps>
+<Step>
+### Buat peran baru
+
+Klik **Peran baru**.
+</Step>
+<Step>
+### Isi detail peran
+
+Isi **Nama peran**. Pilih **Salin izin dari** peran yang mirip, atau **Mulai kosong**.
+</Step>
+<Step>
+### Buat peran
+
+Klik **Buat peran**, lalu atur isinya di editor peran.
+</Step>
+</Steps>
+
+## Isi sebuah peran
+
+### Aksi
+
+Lihat, Tambah, Ubah, dan Arsip per entity.
+
+### Cakupan record
+
+Membatasi record mana yang terlihat, bukan hanya entity mana:
+
+- **Seluruh organisasi**: semua record di organisasi tempat peran itu dipegang.
+- **Buatan saya**: hanya record yang dibuat orang itu.
+- **Diri saya**: hanya record tentang dirinya sendiri.
+- **Keluarga saya**: record tentang orang yang punya hubungan keluarga dengannya, misalnya wali murid yang melihat anaknya.
+- **Cakupan bernama** dari Preset, yang mengikuti jalur Relasi (maksimal 4 langkah), misalnya *Siswa di kelas yang saya wali*.
+
+### Aturan field
+
+Per field: **Normal**, **Baca saja**, atau **Sembunyi**. Contoh: Guru boleh melihat Siswa tetapi field Telepon wali disembunyikan.
+
+### Kemampuan khusus
+
+| Kemampuan | Membuka |
+|---|---|
+| **Mode Developer** | Merakit entity, field, dan menu |
+| **Terbitkan struktur** | Menerbitkan Draf (bawaan hanya Super Admin) |
+| **Kelola anggota dan peran** | Mengundang, mengatur peran |
+| **Lihat Log** | Modul Log |
+| **Buat workflow** | Modul Workflow, Formulir, Integrations |
+| **Alihkan tugas siapa pun** | Memindahkan tugas milik orang lain |
+| **Pakai Asisten** | Asisten AI |
+| **Kelola semua pengaturan** atau **Pengaturan: Umum / Keamanan / Organisasi / Log dan retensi / Asisten** | Bagian Pengaturan yang sesuai |
+
+**Hapus permanen** hanya milik Super Admin dan tidak bisa diberikan.
+
+## Aturan yang tidak bisa dilanggar
+
+- Peran yang masih dipakai tidak bisa dihapus.
+- Organisasi teratas selalu punya minimal satu Admin.
+- Anda tidak bisa mengubah peran Anda sendiri.

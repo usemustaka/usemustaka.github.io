@@ -1,0 +1,61 @@
+---
+title: Contoh workflow
+description: Workflow bawaan Preset Sekolah dan Kepegawaian sebagai pola yang bisa ditiru.
+---
+
+Semua workflow ini dipasang Preset dalam keadaan **Nonaktif**. Buka, sesuaikan, uji, lalu aktifkan.
+
+## Preset Sekolah
+
+### Pendaftaran siswa baru
+
+**Formulir PPDB** › **Buat Record** Siswa berstatus calon › **Minta persetujuan** peran Staf Tata Usaha (*Terima calon siswa?*, tenggat 3 hari, ingatkan dan eskalasi).
+
+- Disetujui › **Ubah Record** status menjadi aktif.
+- Ditolak › **Ubah Record** status menjadi ditolak.
+
+### Siswa aktif: tempatkan kelas dan sambut wali
+
+**Record berubah** pada Siswa (termasuk perubahan dari workflow) › **IF** status berubah menjadi aktif › **Cari Record** › dua **Buat tugas**.
+
+Tugas masuk ke antrean Tata Usaha dengan tenggat 7 hari, tertaut ke siswa.
+
+Pola: workflow pertama mengubah status, workflow kedua bereaksi pada perubahan itu.
+
+### Persetujuan izin siswa
+
+**Formulir izin siswa** › simpan izin berstatus menunggu › **Minta persetujuan** Wali kelas (2 hari) › tandai disetujui atau ditolak.
+
+### Pengingat kontrak pegawai H-7
+
+**Tanggal di field** Kontrak berakhir, 7 hari sebelumnya, pukul 08:00 › **Filter** pegawai kontrak › **Buat tugas** prioritas Tinggi › **Notifikasi** ke peran Admin Kepegawaian.
+
+### Pembaruan data wali
+
+Formulir › **Cari Record** siswa berdasarkan NISN › **Minta persetujuan** Tata Usaha › **Ubah Record**.
+
+Pesan persetujuan membandingkan data lama dan baru lewat `$('Formulir pembaruan data wali')`. Bila NISN tidak ditemukan, workflow berhenti tanpa galat.
+
+### Tutup data galat otomatis
+
+1. Siswa disimpan › **IF** aktif tetapi NISN kosong › **Buat tugas** Jenis *Data galat*.
+2. **Wait** 3 hari › **Cari Record** ulang.
+3. Bila NISN sudah terisi, **Ubah tugas** ke status *Sudah diperbaiki* dengan komentar.
+
+## Preset Kepegawaian
+
+### Pengajuan cuti dengan persetujuan atasan (Kepegawaian)
+
+1. Formulir cuti › **Cari Record** pegawai berdasarkan NIP.
+2. **IF** *Jatah kurang?*: `IF(leave_type="annual", DATEDIF(from,to,"D")+1 > leave_quota, FALSE)`.
+   - Ya › **Buat Record** pengajuan berstatus ditolak dengan catatan *Ditolak otomatis: jatah cuti…* › **Notifikasi** Admin Kepegawaian. Atasan tidak pernah ditanya.
+   - Tidak › simpan pengajuan berstatus menunggu › **Minta persetujuan** peran Atasan (2 hari).
+3. Disetujui › tandai disetujui › **Notifikasi** Admin › bila cuti tahunan, **Ubah Angka** jatah cuti sebesar minus jumlah hari, dengan **Tolak bila hasilnya di bawah nol**.
+
+<Callout>
+  Persetujuan masuk ke antrean peran Atasan. Menujukan persetujuan ke atasan langsung masing-masing pegawai belum didukung.
+</Callout>
+
+### Tindak lanjut ketidakhadiran (Kepegawaian)
+
+Absensi dibuat › **IF** status tidak hadir › **Buat tugas** ke Admin Kepegawaian, tenggat 2 hari.

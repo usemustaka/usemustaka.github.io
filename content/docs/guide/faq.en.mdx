@@ -1,0 +1,171 @@
+---
+title: FAQ and troubleshooting
+description: Answers to the most common problems, with messages exactly as they appear on screen.
+---
+
+Messages in quotes are written exactly as the app shows them (in Indonesian), so you can search for them with Ctrl+F.
+
+## Sign-in and accounts
+
+<Accordions type="multiple">
+<Accordion title='"Email atau kata sandi salah." (Wrong email or password.)'>
+This message appears for every failed password sign-in, including accounts that are currently suspended. Check the spelling of the email and Caps Lock. If it still fails, use **Lupa kata sandi?** (Forgot password?) or ask an admin to check your account in **Orang** (People).
+</Accordion>
+
+<Accordion title='The "Lupa kata sandi?" (Forgot password?) link is missing from the sign-in page'>
+This link appears only when an admin has set up [System email](/docs/guide/more/settings#email-sistem). Without System email, ask an admin to reset your password. The reset link is valid for 1 hour.
+</Accordion>
+
+<Accordion title='There is no Daftar (Sign up) button'>
+**Belum punya akun? Daftar** (Don't have an account? Sign up) appears only when System email is set up **and** self sign-up is turned on in **Pengaturan › Keamanan** (Settings › Security). Self-registered accounts have no permissions at all until an admin gives them a role.
+</Accordion>
+
+<Accordion title='"Undangan tidak berlaku" (Invitation is not valid)'>
+The link was already used, cancelled, or has expired. The invitation validity period is set by the admin (1–30 days). Ask the person who invited you to resend it from **Orang › Undangan** (People › Invitations).
+</Accordion>
+
+<Accordion title='"Peran Anda mewajibkan verifikasi dua langkah." (Your role requires two-step verification.)'>
+An admin requires 2FA for your role. All pages are locked until you turn it on in **Akun saya › Keamanan** (My account › Security). After that, store your recovery codes somewhere safe.
+</Accordion>
+
+<Accordion title='"Terlalu banyak percobaan. Coba lagi sekitar 15 menit lagi." (Too many attempts. Try again in about 15 minutes.)'>
+The 2FA code was wrong too many times. Wait about 15 minutes. If you lost your phone, sign in with a **kode pemulihan** (recovery code).
+</Accordion>
+
+<Accordion title='"Akun Google ini belum terdaftar di Mustaka." (This Google account is not registered in Mustaka.)'>
+Sign in with Google works only for accounts that have been invited. Ask an admin for an invitation to that Google address.
+</Accordion>
+
+<Accordion title='The "Sedang pemeliharaan" (Under maintenance) screen'>
+An admin has turned on **Mode pemeliharaan** (Maintenance mode). Only Super Admins can work. The page checks again every minute and returns by itself when maintenance is over.
+</Accordion>
+</Accordions>
+
+## Building
+
+<Accordions type="multiple">
+<Accordion title='The Struktur (Structure) button, Buat entity (Create entity), or the field menu does not appear'>
+Building tools appear only when [Developer Mode](/docs/guide/building/developer-mode) is on. Its switch is in the left rail, above the bell, or via ⌘K › **Nyalakan Mode Developer** (Turn on Developer Mode).
+
+If the switch cannot be clicked ("Hanya perakit yang bisa menyalakan Mode Developer", only builders can turn on Developer Mode), your role does not have the **Mode Developer** capability. Developer Mode is stored per browser, so it must be turned on again on other devices.
+</Accordion>
+
+<Accordion title='Structural changes are not visible to others'>
+Structural changes go into the **Draf** (Draft) first and take effect only after **Terbitkan** (Publish). Only Super Admins can publish; other builders **request publishing** (**meminta terbit**). See [Draft and Publish](/docs/guide/building/draft-and-publish).
+</Accordion>
+
+<Accordion title='"Butir Draf baru saja diubah orang lain." (This Draft item was just changed by someone else.)'>
+The Draft is shared by all builders. The Draft has been reloaded; repeat your change on top of the latest version.
+</Accordion>
+
+<Accordion title='"Perlu diminta ulang" (Needs to be requested again)'>
+The Draft changed after the publish request was sent, so the old request is no longer valid. Review the Draft and request publishing again.
+</Accordion>
+
+<Accordion title='A field cannot be archived: "masih dipakai" (still in use)'>
+A field used by a formula, an active form, an active workflow, or a row scope cannot be archived. Resolve the items marked **Memblokir** (Blocking) first, for example turn off the workflow or change the formula, then archive again. Saved views that use the field only get a warning.
+</Accordion>
+</Accordions>
+
+## Records and import
+
+<Accordions type="multiple">
+<Accordion title='How do I delete a record?'>
+Records are not deleted but **archived** (**diarsipkan**): they disappear from the list but can be restored (**Dipulihkan**) at any time. See [Archive](/docs/guide/records/archive). After archiving many records at once, an **Urungkan** (Undo) button appears briefly.
+</Accordion>
+
+<Accordion title='CSV import is rejected'>
+The limits are 5,000 rows, 100 columns, and 20 MB per file (.csv, .tsv, or .txt).
+
+- "Berkas ini tidak berisi data." (This file contains no data.) or "Berkas tidak bisa dibaca." (The file cannot be read.): save it again from your spreadsheet as CSV UTF-8.
+- "Petakan minimal satu kolom ke field." (Map at least one column to a field.): choose a target field for at least one column.
+- Dates are written as `2026-07-13` or `13/07/2026`.
+
+If any record has a problem, nothing is saved, unless you choose **Impor … record yang baik, lewati …** (Import … good records, skip …). See [CSV import](/docs/guide/records/import-csv).
+</Accordion>
+
+<Accordion title='Wrong import, can it be undone?'>
+For 10 seconds after an import, the **Urungkan** (Undo) button archives the newly created records. Existing records that the import changed are not reverted; see the **Riwayat** (History) tab in the record's panel.
+</Accordion>
+
+<Accordion title='"Field ini hanya bisa dibaca" (This field is read-only) or "Field ini tersembunyi untuk Anda" (This field is hidden from you)'>
+Your role may not edit or view that field. Ask an admin to check [Roles and permissions](/docs/guide/access/roles-and-permissions), or use [Check access](/docs/guide/access/check-access-and-view-as).
+</Accordion>
+
+<Accordion title='"Kunci Orang belum ditentukan." (The Person Key has not been set.)'>
+An entity with a Person field needs a Person Key to match identities. An admin sets it in **Pengaturan › Ringkasan** (Settings › Overview). See [Person Key](/docs/guide/people/person-key-and-identity-check).
+</Accordion>
+
+<Accordion title='"Tidak ada yang berubah: …" (Nothing changed: …) during a bulk edit'>
+A bulk edit applies to all records or none. One record that refuses (for example because of a field rule) cancels the whole change. Fix the record mentioned and try again.
+</Accordion>
+</Accordions>
+
+## Workflows and Tasks
+
+<Accordions type="multiple">
+<Accordion title='A workflow does not run'>
+Check in order:
+
+1. Is its status **Aktif** (Active)? New workflows and workflows from a Preset are always Nonaktif (Inactive).
+2. Does the trigger match? Example: **Record berubah** (Record changed) does not react to changes made by another workflow, unless **Tanggapi juga perubahan dari workflow** (Also respond to changes from workflows) is turned on.
+3. Open **Workflow › Eksekusi** (Workflow › Executions). If any are **Gagal** (Failed), read the message; see [Executions](/docs/guide/workflows/executions).
+</Accordion>
+
+<Accordion title='The Aktifkan (Activate) button is rejected'>
+- "Workflow ini belum punya pemicu" (This workflow has no trigger yet): add a trigger.
+- "Lengkapi dulu sebelum diaktifkan: …" (Complete this before activating: …): fill in the nodes marked **Belum lengkap** (Incomplete).
+- "Anda tidak memegang peran apa pun di organisasi workflow ini…" (You don't hold any role in this workflow's organization…): a workflow runs as a role, so you must hold a role in that organization.
+</Accordion>
+
+<Accordion title='Cannot edit an active workflow'>
+An active workflow can only be edited by holders of its **Jalankan sebagai** (Run as) role. You can still deactivate it. See [Creating a workflow](/docs/guide/workflows/create-workflow#jalankan-sebagai).
+</Accordion>
+
+<Accordion title='A node fails because of permissions'>
+An active workflow uses the access of its **Jalankan sebagai** role, not your access. If that role may not create or edit records in the target entity, the node fails. Choose another role when activating, or give that role the permission.
+</Accordion>
+
+<Accordion title='"Orang lain sudah mengubah workflow ini lebih dulu." (Someone else already changed this workflow.)'>
+Someone else saved the workflow while you were editing it. Reload the page to see the latest version. The old version is still in **Riwayat versi** (Version history).
+</Accordion>
+
+<Accordion title='Cannot respond to an approval'>
+- "Anda tidak bisa menjawab permintaan Anda sendiri." (You cannot respond to your own request.): the approval must be answered by someone else.
+- "Permintaan ini sudah dijawab orang lain." (This request has already been answered by someone else.): for approvals sent to a role, the first response counts.
+- During **Lihat sebagai** (View as), all responses are disabled.
+</Accordion>
+
+<Accordion title='"Tugas ini sudah diambil orang lain." (This task has already been taken by someone else.)'>
+A task from a role queue has already been taken by another holder of the role. Pick the next task, or ask for the task to be returned to the queue (**Dikembalikan**).
+</Accordion>
+</Accordions>
+
+## Assistant and notifications
+
+<Accordions type="multiple">
+<Accordion title='The Assistant does not appear'>
+The Assistant (**Asisten**) is hidden completely if any of these conditions is not met:
+
+1. You are not currently in **Lihat sebagai** (View as).
+2. **Asisten aktif** (Assistant enabled) is turned on in **Pengaturan › Asisten** (Settings › Assistant); it is off by default.
+3. The operator has set the model key in the server's `.env`.
+4. Your role has the **Pakai Asisten** (Use the Assistant) capability.
+</Accordion>
+
+<Accordion title='Not receiving notification emails'>
+Email is sent only when System email is set up and the **Email** column is turned on in **Akun saya › Notifikasi** (My account › Notifications). Currently, email is sent for deadline reminders and task escalations. See [Notifications](/docs/guide/more/notifications).
+</Accordion>
+</Accordions>
+
+## Other
+
+<Accordions type="multiple">
+<Accordion title='"Server tidak bisa dihubungi" (The server cannot be reached)'>
+Check your internet connection. If others have the same problem, contact the operator; see [Operations](/docs/operations).
+</Accordion>
+
+<Accordion title='Some error messages appear in English'>
+Some rejections from the server are still shown as they are, for example "You can only read this workflow" (you may only read it) or "Viewing as another member is read-only" (you are in View as). They mean the same as other permission messages: your role does not allow that action.
+</Accordion>
+</Accordions>

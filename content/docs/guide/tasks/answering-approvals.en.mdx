@@ -1,0 +1,46 @@
+---
+title: Answering approvals
+description: Approve, reject, or request changes on requests from a workflow.
+---
+
+A Task of kind **Persetujuan** (Approval) is created by a workflow and holds that workflow until it is answered.
+
+![Approval task detail with the Setujui and Tolak buttons](/images/guide/task-detail.png)
+
+<Steps>
+<Step>
+### Open the task
+
+Open the task from **Tugas › Untuk saya** (Tasks › For me), **Antrean peran** (Role queue), or from a notification.
+</Step>
+<Step>
+### Read the description
+
+Read the description and the related record. The preview shows what happens after each answer, for example *Setelah Setujui, workflow lanjut* (after Approve, the workflow continues).
+</Step>
+<Step>
+### Choose an answer
+
+Choose an answer:
+
+- **Setujui** (Approve): the note may be empty.
+- **Tolak** (Reject): a reason is required.
+- **Minta perbaikan** (Request changes): a note is required. Only available if the workflow allows it.
+</Step>
+<Step>
+### Send the answer
+
+Click **Kirim jawaban** (Send answer).
+</Step>
+</Steps>
+
+## Rules
+
+- The first answer decides. For an approval sent to a Role, one holder of the Role is enough.
+- You cannot answer your own request.
+- An approval cannot be changed through its status, only through its answer.
+- You cannot answer while using **Lihat sebagai** (View as).
+
+## If nobody answers
+
+It depends on the workflow settings: a reminder and then escalation, automatic rejection after a number of days (*Ditolak otomatis karena batas waktu habis*, rejected automatically because the deadline passed), or it simply keeps waiting.

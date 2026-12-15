@@ -97,6 +97,7 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
           <div className="nav__item"><a className="nav__link" href={href(lang, "keamanan")}>{L(lang, "Keamanan", "Security")}</a></div>
           <div className="nav__item"><a className="nav__link" href={href(lang, "preset-sekolah")}>{L(lang, "Preset", "Presets")}</a></div>
           <div className="nav__item"><a className="nav__link" href={href(lang, "index", "#faq")}>FAQ</a></div>
+          <div className="nav__item"><a className="nav__link" href={href(lang, "docs/getting-started")}>{L(lang, "Dokumentasi", "Docs")}</a></div>
         </nav>
         <div className="nav__actions">
           <LangSwitch lang={lang} page={page} />

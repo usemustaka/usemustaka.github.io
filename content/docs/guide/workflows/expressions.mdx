@@ -1,0 +1,39 @@
+---
+title: Ekspresi
+description: Menyisipkan nilai dari item, node sebelumnya, dan fungsi ke parameter node.
+---
+
+Hampir semua isian node bisa berisi **ekspresi** dalam kurung kurawal ganda: `{{ … }}`. Klik **Sisipkan nilai** untuk memilih dari:
+
+- **Field dari input**
+- **Variabel**
+- **Node sebelumnya**
+- **Fungsi**
+
+Pratinjau **Hasil** langsung tampil.
+
+## Mengambil nilai
+
+| Tulis | Mengambil |
+|---|---|
+| `{{ nama }}` | Field `nama` dari item saat ini |
+| `{{ alamat.kota }}` | Isian bertingkat |
+| `{{ $('Formulir PPDB').nisn }}` | Field dari node bernama *Formulir PPDB* |
+| `{{ $now }}` | Waktu sekarang |
+| `{{ $today }}` | Tanggal hari ini (WIB) |
+| `{{ $itemIndex }}` | Nomor item, mulai 0 |
+
+## Fungsi
+
+Fungsinya sama dengan [Rumus](/docs/guide/fields/formula): `IF`, `AND`, `OR`, `CONCAT`, `UPPER`, `DATEDIF`, `SETTING`, dan lainnya.
+
+```
+{{ IF(status = "active", "Diterima", "Ditolak") }}
+Halo {{ UPPER(nama) }}, pendaftaran Anda {{ keputusan }}.
+```
+
+## Tipe hasil
+
+Ekspresi yang berdiri sendiri, misalnya `{{ jumlah }}`, mempertahankan tipenya (angka tetap angka). Ekspresi yang dicampur teks selalu menjadi teks.
+
+Nama node harus unik dan tidak boleh memuat `]` atau `'`, karena dipakai di `$('…')`.

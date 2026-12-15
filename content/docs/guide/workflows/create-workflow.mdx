@@ -1,0 +1,85 @@
+---
+title: Membuat workflow
+description: Menyusun node di kanvas, menguji dengan aman, lalu mengaktifkan.
+---
+
+![Editor workflow Pendaftaran siswa baru](/images/guide/workflow-editor.png)
+
+<Steps>
+<Step>
+### Buat
+
+Buka **Workflow** lalu klik **Workflow baru**, atau pilih contoh di bawah **Atau mulai dari contoh**:
+
+- **Pengingat tiap hari**: Jadwal 07:00 › Cari Record › Kirim email.
+- **Saat record berubah**: Record berubah › IF › Ubah Record.
+- **Minta persetujuan**: Pemicu manual › Minta persetujuan › Edit Fields.
+</Step>
+<Step>
+### Susun node
+
+Tambah [pemicu](/docs/guide/workflows/triggers), lalu [node](/docs/guide/workflows/nodes) berikutnya, dan sambungkan. Klik node untuk mengisi parameternya. Nilai dari node sebelumnya disisipkan lewat [ekspresi](/docs/guide/workflows/expressions), misalnya `{{ nama }}`.
+</Step>
+<Step>
+### Uji
+
+Klik **Test workflow**. Hasilnya berjudul *Uji aman: tidak ada yang benar-benar terjadi*:
+
+- Node yang menulis hanya menampilkan kalimat seperti "Akan membuat Siswa: …" atau "Akan mengirim email ke …".
+- Minta persetujuan dianggap disetujui.
+- Wait tidak menunggu.
+
+Di panel node:
+
+- **Jalankan langkah ini** menguji satu node.
+- **Pin data** menyimpan contoh data agar uji berikutnya tidak perlu memicu ulang.
+- **Input** dan **Output** bisa dilihat dalam bentuk Schema, Tabel, atau JSON.
+</Step>
+<Step>
+### Simpan
+
+Klik **Simpan**. Setiap simpan menjadi satu versi di **Riwayat versi**; **Pulihkan** versi lama menyimpannya sebagai versi baru, jadi tidak ada yang hilang.
+</Step>
+<Step>
+### Aktifkan
+
+Klik **Aktifkan**, lalu pilih **Jalankan sebagai peran**. Workflow aktif berjalan sendiri di latar belakang dengan akses peran itu, bukan akses Anda. Semua node harus sudah lengkap.
+</Step>
+</Steps>
+
+## Jalankan sebagai
+
+Workflow aktif memakai akses sebuah peran lewat akun layanan tersembunyi, sehingga aturan izin tetap berlaku. Bila peran itu tidak boleh membuat record Siswa, node Buat Record Siswa gagal.
+
+Workflow aktif hanya bisa diubah oleh pemegang peran itu. Siapa pun yang bisa membuka workflow tetap bisa menonaktifkannya.
+
+## Pengaturan node
+
+Di tab **Pengaturan** pada panel node:
+
+| Pengaturan | Nilai |
+|---|---|
+| **Coba lagi saat gagal** | 0–5 kali |
+| **Jeda antar percobaan** | 0–5.000 milidetik |
+| **Batas waktu** | 1–600 detik |
+| **Bila node gagal** | **Hentikan workflow**, **Lanjut lewat output biasa**, atau **Lanjut lewat output Gagal** (menambah jalur Gagal) |
+| **Nonaktifkan node** | Melewati node ini |
+| **Catatan** | Penjelasan untuk perakit lain |
+
+## Pengaturan workflow
+
+Buka menu workflow › **Pengaturan workflow**:
+
+- **Simpan riwayat eksekusi**: 0–365 hari (bawaan 30).
+- **Data yang disimpan di riwayat**: semua eksekusi, hanya yang gagal, atau tanpa data node.
+- **Workflow penanganan gagal**: workflow lain yang berjalan bila workflow ini gagal; workflow itu harus diawali pemicu **Saat workflow lain gagal** dan aktif.
+
+Menu yang sama berisi **Impor dari berkas JSON**, **Ekspor sebagai JSON**, **Tata letak otomatis**, dan **Pintasan keyboard**.
+
+## Batas
+
+200 node dan 500 sambungan per workflow, tanpa sambungan melingkar. Satu node memproses maksimal 5.000 item. Semua jam memakai WIB.
+
+## Menghapus
+
+Nonaktifkan dulu. Menghapus workflow ikut menghapus versi, riwayat eksekusi, dan formulirnya, dan tidak bisa dibatalkan.

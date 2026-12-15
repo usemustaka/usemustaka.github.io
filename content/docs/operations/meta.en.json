@@ -1,0 +1,10 @@
+{
+  "title": "Operations",
+  "description": "Backup and restore",
+  "icon": "Server",
+  "root": true,
+  "pages": [
+    "index",
+    "backup-and-restore"
+  ]
+}

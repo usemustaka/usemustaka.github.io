@@ -1,0 +1,61 @@
+---
+title: Mengenal tampilan
+description: Rail modul, navigasi, pencarian, notifikasi, tema, dan Mode Developer.
+---
+
+Layar Mustaka terdiri dari empat bagian: **rail** di paling kiri, **navigasi modul** di sebelahnya, **konten** di tengah, dan **panel kanan** yang muncul saat membuka satu record.
+
+![Tampilan Mustaka: rel modul, navigasi, dan tabel record Siswa](/images/guide/records-table.png)
+
+## Rail dan modul
+
+Rail berisi modul. Modul yang tidak boleh Anda buka **disembunyikan**, bukan dikunci, jadi setiap orang bisa melihat rail yang berbeda.
+
+| Modul | Isi | Tampil bila Anda |
+|---|---|---|
+| **Dasbor** | Ringkasan angka dan grafik; halaman awal | selalu |
+| **Entity** | Record semua entity | boleh melihat minimal satu entity |
+| **Workflow** | Workflow, formulir, dan eksekusi | boleh membuat workflow atau merakit |
+| **Tugas** | Persetujuan dan pekerjaan yang menunggu Anda | selalu |
+| **Orang** | Daftar orang, peran, undangan | boleh melihat Orang atau mengelola akses |
+| **Integrations** | Kredensial layanan luar | boleh membuat workflow atau merakit |
+| **Log** | Catatan semua peristiwa | memegang kemampuan Lihat Log |
+| **Pengaturan** | Pengaturan sistem | memegang salah satu kemampuan pengaturan |
+
+Di bagian bawah rail ada saklar **Mode Developer**, lonceng **Notifikasi**, dan menu **Akun** (**Akun saya**, **Keluar**).
+
+## Ganti organisasi
+
+Bila Anda anggota beberapa organisasi, pilih organisasi lewat **Ganti organisasi** di atas navigasi. Daftarnya tersusun sebagai pohon; organisasi teratas bertanda **Organisasi utama**.
+
+## Navigasi modul Entity
+
+- **Favorit**: arahkan kursor ke sebuah entity lalu klik **Tandai favorit**. Favorit tampil paling atas dan hanya berlaku untuk akun Anda.
+- **Semua entity**: daftar lengkap entity yang boleh Anda lihat.
+- **Lainnya**: entity yang hanya dipakai di organisasi lain.
+
+## Cari (⌘K)
+
+Tekan **⌘K** (Mac) atau **Ctrl+K** (Windows) di mana saja. Kotak **Cari halaman, aksi, atau data…** menampilkan:
+
+- **Halaman**: modul dan entity.
+- **Aksi**: **Tanya Asisten**, **Akun saya**, **Ganti tema**, **Nyalakan Mode Developer**, **Keluar**.
+- **Data**: record yang cocok, mulai dari 2 huruf, hanya yang boleh Anda lihat.
+
+## Tema
+
+Pilih **Terang**, **Gelap**, atau **Ikuti perangkat** lewat **Ganti tema** di ⌘K atau di Akun saya. Pintasan: **Shift+D**.
+
+## Notifikasi
+
+Lonceng di rail menunjukkan jumlah kabar yang belum dibaca, misalnya workflow yang gagal atau tugas baru. Di dalamnya ada:
+
+- tab **Semua** dan **Belum dibaca**;
+- tombol **Tandai semua dibaca**;
+- **Lihat semua riwayat** (membuka Akun saya › Notifikasi).
+
+Notifikasi yang sudah dibaca dihapus setelah 90 hari.
+
+## Mode Developer
+
+Saklar untuk perakit. Saat menyala, menu **Buat**, aksi ubah field, dan bilah **Draf** muncul. Pengguna harian tidak perlu menyalakannya. Lihat [Mode Developer](/docs/guide/building/developer-mode).

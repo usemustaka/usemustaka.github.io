@@ -1,0 +1,49 @@
+---
+title: Relasi
+description: Menautkan record ke record di entity lain, misalnya Siswa ke Kelas.
+---
+
+Field **Relasi** menautkan sebuah record ke record di entity lain. Contoh: Penempatan kelas menautkan Siswa ke Kelas; Kelas menautkan Wali kelas ke Pegawai.
+
+## Membuat relasi
+
+<Steps>
+<Step>
+### Buka Struktur
+
+Buka [Struktur](/docs/guide/building/structure) tampilan **Kanvas** (Mode Developer menyala).
+</Step>
+<Step>
+### Tarik relasi
+
+Tarik dari tanda ⊕ di kanan judul entity asal ke entity tujuan.
+</Step>
+<Step>
+### Isi dialog relasi
+
+Di dialog relasi, isi:
+
+- **Jenis relasi**: **Many-to-one** (banyak siswa ke satu kelas) atau **Many-to-many** (banyak siswa ke banyak ekstrakurikuler; tabel penghubung dibuat otomatis).
+- **Nama relasi**.
+- **Wajib**: setiap record asal harus punya tujuan.
+</Step>
+<Step>
+### Tambah ke Draf
+
+Klik **Tambah ke Draf**, lalu terbitkan.
+</Step>
+</Steps>
+
+Relasi juga bisa dibuat dari dialog **Field baru** dengan tipe **Relasi**.
+
+## Saat record tujuan diarsipkan
+
+Khusus Many-to-many, pilih perilakunya:
+
+- **Relasi tetap tertaut** (bawaan).
+- **Cegah pengarsipan selama masih dirujuk**.
+
+## Batas
+
+- Many-to-many hanya untuk entity Daftar record dan tidak bisa dibuat unik.
+- Kanvas bisa menunjukkan jalur relasi antara dua entity (Shift+klik), yang juga dipakai cakupan record peran dan widget dasbor (maksimal 2 lompatan di dasbor).

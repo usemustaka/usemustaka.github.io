@@ -1,0 +1,32 @@
+---
+title: Domain dan HTTPS
+description: Memasang domain dan sertifikat HTTPS otomatis.
+---
+
+Server web Mustaka (Caddy) menerbitkan sertifikat HTTPS sendiri dari Let's Encrypt begitu domain mengarah ke server.
+
+<Steps>
+<Step>
+### Buat record DNS
+
+Buat record **A** di DNS yang mengarah ke IP server, misalnya `sekolah.example.id`.
+</Step>
+<Step>
+### Atur `APP_URL`
+
+Isi `APP_URL=https://sekolah.example.id` di `.env` (tanpa garis miring di akhir).
+</Step>
+<Step>
+### Jalankan Docker Compose
+
+Jalankan `docker compose up -d`. Sertifikat terbit dalam beberapa detik setelah DNS benar.
+</Step>
+</Steps>
+
+**Domain milik klien:** klien memasang **CNAME** dari domainnya ke subdomain Anda, dan subdomain Anda yang berisi record A.
+
+`APP_URL` yang berskema `http` (misalnya `http://192.0.2.10:3000`) melayani HTTP biasa. Server di belakang load balancer yang menghentikan HTTPS belum didukung lewat konfigurasi: Caddy akan meminta sertifikat sendiri.
+
+Server mengirim HSTS: setelah dibuka lewat HTTPS, browser menolak HTTP untuk domain itu selama setahun, jadi pastikan HTTPS sudah benar sebelum dibagikan ke pengguna.
+
+Status sertifikat tampil di **Pengaturan › Cadangan dan versi**.

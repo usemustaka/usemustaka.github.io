@@ -1,0 +1,44 @@
+---
+title: CSV import
+description: Add or update many records from a CSV file or a paste from Excel.
+---
+
+Click **Impor** (Import) in the entity toolbar, or **Impor CSV** in the entity menu in the navigation.
+
+![CSV import dialog](/images/guide/import-csv.png)
+
+<Steps>
+<Step>
+### Provide the data
+
+Drag a CSV file onto the box, click **Pilih berkas** (Choose file), or use **Tempel dari Excel** (Paste from Excel). No file yet? **Unduh templat CSV** (Download CSV template) gives you the right columns.
+</Step>
+<Step>
+### Set the options
+
+- **Baris pertama berisi judul kolom** (First row contains column headings).
+- **Pemisah desimal** (Decimal separator): Titik (period) or Koma (comma).
+- **Record yang sudah ada** (Existing records): **Selalu buat record baru** (Always create new records), or **Perbarui jika** (Update if) a field matches (for example NISN), so a re-import updates instead of duplicating.
+</Step>
+<Step>
+### Match the columns
+
+Pair each **Kolom berkas** (File column) with a **Field tujuan** (Target field), or choose **Lewati** (Skip).
+</Step>
+<Step>
+### Check
+
+Click **Periksa** (Check). Mustaka checks every row against the same field rules as normal input, then shows **Siap diimpor** (Ready to import) or a list of problem records (row, field, and the problem).
+</Step>
+<Step>
+### Import
+
+Click **Impor** to import all records, or import only the good ones and **lewati** (skip) the problem ones.
+</Step>
+</Steps>
+
+If any row fails and you did not choose to skip it, nothing is saved. An import can be reversed with **Urungkan** (Undo).
+
+## Limits
+
+At most 5,000 rows and 100 columns per import. Person values that differ from existing data become [change requests](/docs/guide/people/change-requests) instead of overwriting it.

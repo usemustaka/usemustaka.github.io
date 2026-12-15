@@ -15,3 +15,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Fumadocs
+
+The documentation under `/docs` is built with [Fumadocs](https://fumadocs.dev). Its APIs and conventions may differ from your training data, so check its docs for the task at hand:
+
+- Writing pages: https://fumadocs.dev/docs/next/markdown.md
+- Organizing pages and folders: https://fumadocs.dev/docs/next/page-conventions.md
+- Customizing the UI: https://fumadocs.dev/docs/next/guides/customize-ui.md
+- Other tasks: https://fumadocs.dev/llms.txt lists every docs page.

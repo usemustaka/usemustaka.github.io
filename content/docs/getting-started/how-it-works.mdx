@@ -1,0 +1,60 @@
+---
+title: Cara kerja
+description: Konsep dasar Mustaka dalam satu halaman.
+---
+
+```
+Instance
+└─ Organisasi (pohon: yayasan › sekolah › cabang)
+   ├─ Entity ── Field ── Record        data
+   ├─ Peran ── izin per entity         akses
+   ├─ Workflow ── Node                 perilaku
+   ├─ Formulir, Dasbor                 wajah
+   └─ Tugas                            pekerjaan manusia
+```
+
+| Konsep | Arti | Baca |
+|---|---|---|
+| **Instance** | Satu instalasi Mustaka di satu server | [Self-host](/docs/getting-started/self-host/install) |
+| **Organisasi** | Lembaga di dalam instance, tersusun sebagai pohon | [Organisasi](/docs/guide/access/organizations) |
+| **Entity** | Satu jenis data beserta tabelnya, misalnya Siswa | [Membuat entity](/docs/guide/building/create-entity) |
+| **Field** | Satu isian pada entity, misalnya NISN | [Field](/docs/guide/fields) |
+| **Record** | Satu isi entity, misalnya satu siswa | [Record](/docs/guide/records/table-and-layout) |
+| **Orang** | Satu manusia, dipakai bersama oleh semua entity | [Orang](/docs/guide/people/overview) |
+| **Peran** | Kumpulan izin yang diberikan ke anggota | [Peran dan izin](/docs/guide/access/roles-and-permissions) |
+| **Draf** | Tempat perubahan struktur sebelum diterbitkan | [Draf dan Terbitkan](/docs/guide/building/draft-and-publish) |
+| **Workflow** | Rangkaian node yang berjalan otomatis | [Workflow](/docs/guide/workflows) |
+| **Tugas** | Pekerjaan atau persetujuan yang menunggu seseorang | [Tugas](/docs/guide/tasks) |
+| **Preset** | Paket siap pakai untuk satu bidang | [Preset](/docs/guide/presets) |
+
+## Alur pertama kali
+
+<Steps>
+<Step>
+### Memasang instance
+
+Operator memasang instance di server. Lihat [Memasang](/docs/getting-started/self-host/install).
+</Step>
+<Step>
+### Setup pertama
+
+Orang pertama membuka alamatnya dan menyelesaikan [Setup pertama](/docs/guide/basics/first-setup): organisasi utama, Preset, Kunci Orang, dan akun Super Admin.
+</Step>
+<Step>
+### Mengundang anggota
+
+Super Admin mengundang anggota dan memberi peran.
+</Step>
+<Step>
+### Merakit sistem
+
+Perakit menyesuaikan entity, field, dan workflow dari Preset lewat Mode Developer.
+</Step>
+<Step>
+### Pemakaian harian
+
+Pengguna harian bekerja dengan record, formulir, tugas, dan dasbor.
+</Step>
+</Steps>
+
+Istilah lengkap ada di [Glosarium](/docs/reference/glossary).

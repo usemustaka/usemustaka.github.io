@@ -1,0 +1,73 @@
+---
+title: Jenis field
+description: Daftar semua tipe field di Mustaka dan kapan memakainya.
+---
+
+**Field** adalah satu isian pada entity, misalnya NISN atau Status. Setiap field punya **Tipe** yang menentukan isinya, dan **aturan** (wajib, unik, format) yang menempel pada field.
+
+| Tipe | Untuk | Halaman |
+|---|---|---|
+| **Teks** | Nama, nomor, kode; satu baris | [Teks](/docs/guide/fields/text) |
+| **Teks panjang** | Catatan, alamat, uraian | [Teks](/docs/guide/fields/text) |
+| **Angka** | Jumlah, nilai, nominal | [Angka dan Rating](/docs/guide/fields/number-and-rating) |
+| **Rating** | Penilaian bintang | [Angka dan Rating](/docs/guide/fields/number-and-rating) |
+| **Tanggal** | Tanggal lahir, tenggat | [Tanggal](/docs/guide/fields/date) |
+| **DateTime** | Tanggal dan jam | [Tanggal](/docs/guide/fields/date) |
+| **Ya/Tidak** | Centang | [Ya/Tidak](/docs/guide/fields/boolean) |
+| **Pilihan tunggal** | Status, jenis kelamin | [Pilihan](/docs/guide/fields/select) |
+| **Pilihan ganda** | Label, minat | [Pilihan](/docs/guide/fields/select) |
+| **Berkas** | Foto, PDF, dokumen | [Berkas](/docs/guide/fields/files) |
+| **Relasi** | Menautkan ke record entity lain | [Relasi](/docs/guide/fields/relation) |
+| **Orang** | Menautkan ke data Orang | [Orang dan Lookup Orang](/docs/guide/fields/person) |
+| **Lookup Orang** | Menampilkan isian Orang yang ditautkan | [Orang dan Lookup Orang](/docs/guide/fields/person) |
+| **Tabel anak** | Record berulang di dalam satu record | [Tabel anak](/docs/guide/fields/child-table) |
+| **Nomor otomatis** | Nomor urut berpola, misalnya PJM/2026/0001 | [Nomor otomatis](/docs/guide/fields/autonumber) |
+| **Rumus** | Hasil hitungan dari field lain | [Rumus](/docs/guide/fields/formula) |
+| **Sistem** | Dibuat/diubah pada dan oleh | [Field sistem](/docs/guide/fields/system-fields) |
+
+## Menambah field
+
+<Steps>
+<Step>
+### Buka dialog field
+
+Nyalakan Mode Developer. Di tabel record, buka menu header kolom lalu pilih **Sisipkan di kiri** atau **Sisipkan di kanan**; atau di [Struktur](/docs/guide/building/structure) klik **Tambah field**.
+</Step>
+<Step>
+### Isi nama dan tipe
+
+Di dialog **Field baru**, isi **Nama** dan **Key** (menjadi nama kolom; tidak bisa diganti setelah terbit), lalu pilih **Tipe**.
+</Step>
+<Step>
+### Isi pengaturan tipe
+
+Isi pengaturan tipe dan [aturan field](/docs/guide/fields/field-rules). **Deskripsi untuk pengisi** tampil sebagai petunjuk di formulir; **Bagian form** menempatkan field di satu bagian formulir.
+</Step>
+<Step>
+### Simpan ke Draf
+
+Klik **Simpan ke Draf**, lalu terbitkan.
+</Step>
+</Steps>
+
+## Field judul
+
+Satu field di tiap entity menjadi **field judul**, yaitu nama yang mewakili sebuah record di daftar, relasi, dan pencarian (misalnya Nama siswa). Pilih lewat **Jadikan field judul**.
+
+Field judul tidak bisa diarsipkan.
+
+Tipe yang bisa menjadi judul:
+
+- Teks
+- Angka
+- Tanggal
+- Pilihan tunggal
+- Orang
+- Nomor otomatis
+- Rumus
+
+## Mengarsipkan field
+
+**Arsipkan** menyembunyikan field dari tabel dan formulir setelah Draf diterbitkan; nilainya tetap tersimpan dan bisa dipulihkan. Field yang belum pernah terbit langsung dihapus.
+
+Bila field masih dipakai rumus, formulir aktif, workflow aktif, cakupan record, atau tampilan tersimpan, Mustaka menampilkan pemakaiannya. Yang bertanda **Memblokir** harus diganti dulu, misalnya lewat **Ganti dengan** field lain.

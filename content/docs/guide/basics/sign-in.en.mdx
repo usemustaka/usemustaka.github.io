@@ -1,0 +1,84 @@
+---
+title: Signing in and passwords
+description: Signing in, two-step verification, forgotten passwords, accepting an invitation, and signing up yourself.
+---
+
+## Signing in
+
+![The Masuk (Sign in) page](/images/guide/sign-in.png)
+
+Open the Mustaka address, fill in **Email** and **Kata sandi** (Password), then click **Masuk** (Sign in). Depending on the instance settings, this page can also show:
+
+- **Lupa kata sandi?** (Forgot password?): only when System email has been set up.
+- **Masuk dengan Google** (Sign in with Google): only for accounts that are already registered. Google accounts that are not registered are told to ask an admin for an invitation.
+- **Belum punya akun? Daftar** (Don't have an account? Sign up): only when self sign-up is open.
+
+## Two-step verification
+
+If the account uses two-step verification, after the password you are asked for the **Kode dari aplikasi autentikator** (Code from the authenticator app).
+
+Lost your phone? Click **Pakai kode pemulihan** (Use a recovery code) and enter one of the recovery codes you saved when enabling it.
+
+Check **Percayai perangkat ini selama 30 hari** (Trust this device for 30 days) so you are not asked again on the same device. Too many wrong codes lock the account for about 15 minutes.
+
+How to enable it is described in [My account › Security](/docs/guide/basics/my-account#keamanan).
+
+## Forgot password
+
+<Steps>
+<Step>
+### Open Forgot password
+
+Click **Lupa kata sandi?** on the Masuk page.
+</Step>
+<Step>
+### Send the link
+
+Fill in **Email**, click **Kirim tautan** (Send link), then open your email. The link is valid for 1 hour.
+</Step>
+<Step>
+### Choose a new password
+
+On the **Pilih kata sandi baru** (Choose a new password) page, fill in **Kata sandi baru** (New password) and **Ulangi kata sandi** (Repeat password), then click **Ganti kata sandi** (Change password).
+</Step>
+</Steps>
+
+After the password is changed, other devices are signed out automatically. A link that was already used or has expired shows **Tautan tidak berlaku** (Link is not valid); click **Minta tautan baru** (Request a new link).
+
+<Callout type="warn">
+  If the **Lupa kata sandi?** link is missing, System email has not been set up. Ask an admin to send a reset link via **Orang › Akun › Atur ulang kata sandi** (People › Account › Reset password).
+</Callout>
+
+## Accepting an invitation
+
+An invitation is a link from an admin (by email or sent manually).
+
+The **Bergabung di** (Join) page, followed by the organization name, asks for **Nama** (Name), **Kata sandi**, and **Ulangi kata sandi**; click **Buat akun dan masuk** (Create account and sign in).
+
+If your email already has an account, the button becomes **Terima undangan** (Accept invitation) and you are only added to that organization. A link that was already used, revoked, or has expired shows **Undangan tidak berlaku** (Invitation is not valid).
+
+Accounts created by an admin with a **Kata sandi sementara** (Temporary password) are asked to **Ganti kata sandi sementara** (Change temporary password) on first sign-in.
+
+## Signing up yourself
+
+If self sign-up is open:
+
+<Steps>
+<Step>
+### Open Sign up
+
+Click **Daftar** (Sign up).
+</Step>
+<Step>
+### Enter your email
+
+Fill in **Email**, then click **Kirim tautan**.
+</Step>
+<Step>
+### Open the link
+
+Open the link in the email. The link can only be used once.
+</Step>
+</Steps>
+
+The new account joins the main organization with the role the admin chose in **Pengaturan › Keamanan** (Settings › Security). That role opens no data at all until an admin assigns another role.

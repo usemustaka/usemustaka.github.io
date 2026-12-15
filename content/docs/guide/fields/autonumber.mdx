@@ -1,0 +1,25 @@
+---
+title: Nomor otomatis
+description: Nomor urut berpola yang terisi sendiri saat record dibuat.
+---
+
+Field **Nomor otomatis** memberi nomor urut pada setiap record baru, misalnya nomor peminjaman `PJM/2026/0001`.
+
+## Pola nomor
+
+Tulis **Pola nomor** dengan penanda berikut:
+
+| Penanda | Diganti dengan |
+|---|---|
+| `{seq:4}` | Nomor urut 4 digit, misalnya 0001 (1 sampai 10 digit) |
+| `{year}` | Tahun |
+
+Contoh: `PJM/{year}/{seq:4}` menghasilkan `PJM/2026/0001`, `PJM/2026/0002`, dan seterusnya. Setiap pola wajib memuat tepat satu `{seq:N}`.
+
+## Mengulang dari 1
+
+Pilih kapan nomor urut kembali ke 1: tidak pernah, setiap tahun, atau setiap bulan.
+
+## Batas
+
+Tidak tersedia di entity Pengaturan dan di Tabel anak. Nomor otomatis bisa menjadi field judul dan dicari.

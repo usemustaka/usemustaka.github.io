@@ -1,0 +1,55 @@
+---
+title: School Preset
+description: Students, staff, classes, subjects, placements, teaching assignments, roles, and example workflows.
+---
+
+The Sekolah (School) Preset is meant for secondary schools (Kelas 7–9, grades 7–9). The fiscal year start is set to **Juli** (July), following the school year.
+
+## Entities
+
+The menu is grouped into Akademik, Kepegawaian, Administrasi, and Lainnya (Academic, Staff, Administration, and Other).
+
+| Entity | Main fields |
+|---|---|
+| **Siswa** (Student) | Data diri (Orang), NISN, NIS, Tahun masuk, Status (Calon, Aktif, Pindah, Lulus, Ditolak), Nama wali, Telepon wali |
+| **Kelas** (Class) | Nama kelas, Tingkat (Kelas 7, 8, 9), Tahun ajaran, Wali kelas, Ruang, Kapasitas |
+| **Penempatan kelas** (Class placement) | Nomor, Siswa, Kelas, Tahun ajaran, Semester, Tanggal masuk kelas, Status (Aktif, Pindah kelas, Selesai), Periode berjalan (formula), Catatan |
+| **Mata pelajaran** (Subject) | Kode, Nama, Kelompok (Umum, Muatan lokal), Jam per minggu |
+| **Penugasan mengajar** (Teaching assignment) | Kelas, Mata pelajaran, Guru, Tahun ajaran, Semester |
+| **Izin siswa** (Student leave) | Nama siswa, Kelas, Mulai tanggal, Sampai tanggal, Alasan (Sakit, Keperluan keluarga, Lainnya), Keterangan, Status (Menunggu, Disetujui, Ditolak) |
+| **Pegawai** (Employee) | Data diri, NIP, Jenis pegawai (Guru, Tenaga kependidikan), Jabatan, Status kepegawaian (PNS, PPPK, Pegawai tetap yayasan, Honorer), Mulai bertugas, Kontrak berakhir, Aktif, Masa kerja (formula) |
+| **Pengaturan sekolah** (School settings) | Nama sekolah, NPSN, Kepala sekolah, Tahun ajaran aktif, Semester aktif, Alamat, Telepon |
+
+Family relation kinds: Ayah, Ibu, Wali, Kakek, Nenek, Saudara, Pasangan (father, mother, guardian, grandfather, grandmother, sibling, spouse).
+
+## Roles
+
+| Role | Access |
+|---|---|
+| **Kepala sekolah** (Principal) | Sees all school data without changing it; approves class placements |
+| **Staf Tata Usaha** (Administration staff) | Manages students, class placements, and leave; answers enrollment approvals |
+| **Admin Kepegawaian** (HR admin) | Manages staff data and contracts |
+| **Wali kelas** (Homeroom teacher) | Sees the class and students they are homeroom teacher for; answers student leave approvals |
+| **Guru** (Teacher) | Only sees the classes and students they teach |
+| **Wali murid** (Parent) | Sees their own child's data, through the family relation |
+
+Restrictions such as "kelas yang saya ajar" (classes I teach) and "siswa di kelas yang saya wali" (students in my homeroom class) are **row scopes** that ship with the Preset. See [Roles and permissions](/docs/guide/access/roles-and-permissions).
+
+## Workflows and forms
+
+| Workflow | Triggered by |
+|---|---|
+| Pendaftaran siswa baru (New student enrollment) | **Formulir PPDB** (personal data, guardian name and phone) |
+| Siswa aktif: tempatkan kelas dan sambut wali (Active student: place in class and welcome guardian) | Student status changes to Aktif |
+| Persetujuan izin siswa (Student leave approval) | **Formulir izin siswa** |
+| Persetujuan penempatan kelas (Class placement approval) | A class placement is created; the Kepala sekolah approves, rejected ones are archived |
+| Pengingat kontrak pegawai H-7 (Staff contract reminder, 7 days ahead) | The Kontrak berakhir date |
+| Pembaruan data wali (Guardian data update) | **Formulir pembaruan data wali** (NISN required) |
+| Tutup data galat otomatis (Close data errors automatically) | Active student without an NISN; the Data galat task closes itself once the NISN is filled in |
+
+The flows are explained in [Workflow examples](/docs/guide/workflows/examples). Additional Task kinds: **Data galat** (Data error) and **Tiket** (Ticket).
+
+## Dashboards
+
+- **Ringkasan sekolah** (School overview; the home page; shared with the Kepala sekolah): Siswa aktif, Pegawai, Siswa yang masih aktif, Siswa per kelas, Jam mengajar per guru dan kategori mapel, Siswa per wali kelas, Status kepegawaian, Pegawai baru per tahun, Siswa terbaru. Dashboard filter: Kelas.
+- **Kepegawaian** (Staff; shared with the Admin Kepegawaian and Guru): Guru, Rata-rata masa kerja, Jenis × status kepegawaian.

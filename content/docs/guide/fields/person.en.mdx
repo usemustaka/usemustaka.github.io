@@ -1,0 +1,22 @@
+---
+title: Person and Person Lookup
+description: Link a record to Person data and show its values.
+---
+
+## Person
+
+An **Orang** (Person) field links a record to one [Person](/docs/guide/people/overview). Example: the *Data diri* (Personal data) field on Students and Employees.
+
+When filling it in, you can pick an existing person or create a new Person; the key entered is matched through the [Identity check](/docs/guide/people/person-key-and-identity-check).
+
+The **Wajib kunci** (Key required) option (its label follows the instance's key name, for example *Wajib NIK*) requires the key to be filled in when a new Person is created.
+
+Person fields cannot be used in a Child table.
+
+## Person Lookup
+
+A read-only field that shows a value from the linked Person, for example Nama, Kunci, Umur (Name, Key, Age), or another Person field such as Telepon (Phone).
+
+The value is read directly from the Person data, not copied, so it is always current.
+
+Settings: **Orang dari field** (Person from field: which Person field) and **Tampilkan** (Show: which value).

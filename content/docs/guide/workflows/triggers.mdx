@@ -1,0 +1,83 @@
+---
+title: Pemicu
+description: Kapan workflow mulai berjalan.
+---
+
+Setiap workflow diawali satu **pemicu**.
+
+## Dipicu orang
+
+### Pemicu manual
+
+Mulai workflow dengan menekan **Test workflow**. Tanpa parameter. Cocok untuk mencoba, atau untuk workflow yang dijalankan sesekali lewat **Jalankan sekarang**.
+
+### Formulir
+
+Berjalan saat sebuah [formulir](/docs/guide/forms) dikirim. Pemicu ini dibuat otomatis bersama formulir dan diatur di tab Formulir. Output berisi jawaban dan data pengisi.
+
+## Dipicu data
+
+### Record berubah
+
+Berjalan saat record sebuah entity dibuat, diubah, atau diarsipkan.
+
+| Isian | Bawaan |
+|---|---|
+| **Entity** | |
+| **Saat record dibuat** | Ya |
+| **Saat record diubah** | Ya |
+| **Saat record diarsipkan** | Tidak |
+| **Tanggapi juga perubahan dari workflow** | Tidak |
+
+Output berisi isian record, ditambah `_event` yang menjelaskan jenis kejadian, pelaku, waktu, dan `changes` (nilai lama dan baru tiap field yang berubah). Contoh pemakaian: lanjut hanya bila Status berubah menjadi Aktif.
+
+Workflow berjalan beberapa detik setelah record tersimpan.
+
+<Callout type="warn">
+  Menyalakan **Tanggapi juga perubahan dari workflow** membuat workflow bisa memicu workflow lain. Rantainya dibatasi 3 tingkat agar tidak berputar tanpa henti.
+</Callout>
+
+### Tanggal di field
+
+Berjalan sekian hari sebelum tanggal di sebuah field, misalnya H-7 sebelum kontrak berakhir.
+
+| Isian | Contoh |
+|---|---|
+| **Entity** | Pegawai |
+| **Field tanggal** | Kontrak berakhir |
+| **Berapa hari sebelumnya** | 7 (0 berarti hari itu sendiri) |
+| **Jam** | 08:00 |
+
+Tiap record hanya memulai workflow sekali untuk satu tanggal.
+
+### Tugas berubah
+
+Berjalan saat tugas sebuah **Jenis** mengalami **Kejadian**: Dibuat, Status berubah, Selesai, atau Terlambat.
+
+## Dipicu waktu dan sistem lain
+
+### Jadwal
+
+Berjalan menurut waktu. **Seberapa sering**:
+
+- Tiap beberapa menit
+- Tiap beberapa jam (1–168 jam)
+- Setiap hari
+- Setiap minggu (pilih **Hari**)
+- Setiap bulan (pilih **Tanggal**, 1–28)
+
+**Jam** memakai waktu Jakarta (WIB).
+
+### Webhook
+
+Berjalan saat layanan luar mengirim permintaan HTTP ke alamat workflow.
+
+- **Metode**: bawaan POST.
+- **Pengamanan**: **Header berkunci (kredensial)** atau **Tanpa kunci**. Tanpa kunci, siapa pun yang tahu alamatnya bisa memulai workflow.
+- **Alamat produksi** hidup saat workflow aktif. **Alamat uji** dipakai saat merakit: klik **Dengarkan permintaan uji**, lalu kirim permintaan; permintaan pertama otomatis di-pin.
+
+Output: metode, query, header, dan isi permintaan.
+
+### Saat workflow lain gagal
+
+Dipakai sebagai **workflow penanganan gagal**. Output berisi workflow yang gagal, node tempat gagal, dan pesan galatnya. Contoh: kirim notifikasi ke admin TI setiap ada workflow yang gagal.

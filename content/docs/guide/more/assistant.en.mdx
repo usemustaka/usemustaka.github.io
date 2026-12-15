@@ -1,0 +1,44 @@
+---
+title: AI Assistant
+description: An AI helper that reads, navigates, and prepares proposals on your behalf.
+---
+
+The **Asisten** (Assistant) is an on-screen AI helper that works with your own account's permissions and only on Mustaka matters. Mustaka runs fully without the Assistant; anything the Assistant can do can also be done manually.
+
+Using the Assistant requires the **Pakai Asisten** (Use Assistant) capability, and an admin must turn it on in **Pengaturan › Asisten** (Settings › Assistant).
+
+## Opening it
+
+Click the Assistant mascot, or press **⌘K** and choose **Tanya Asisten** (Ask Assistant). Start a **Sesi baru** (New session) for a new topic, or **Perluas ke layar penuh** (Expand to full screen).
+
+## What it can do
+
+- Read data through your permissions (up to 200 rows per step).
+- Open pages and highlight the button you need to click.
+- Set table filters.
+- Prepare draft form entries.
+- **Propose** structure (goes into Draft), workflows (inactive version), and bulk record changes.
+
+## What it cannot do
+
+Export, delete, activate workflows, or send email. For those, the Assistant only highlights the button, and you press it.
+
+## Proposals
+
+Changes always come as a **Usulan** (Proposal) card with **Setujui** (Approve) and **Tolak** (Reject) buttons. A proposal expires after 24 hours or when its record changes.
+
+- Structure proposals go into **Tinjau Draf** (Review Draft); a human still presses Terbitkan (Publish).
+- Workflow and form proposals are created inactive.
+
+Every Assistant step is recorded in the Log under your name. The Assistant is not available while using **Lihat sebagai** (View as).
+
+## Settings (admin) [#pengaturan-admin]
+
+In **Pengaturan › Asisten**:
+
+- **Asisten aktif** (Assistant enabled)
+- **Model Asisten** (Assistant model)
+- **Batas langkah per permintaan** (Step limit per request; default 20, maximum 40)
+- 30-day usage
+
+The model API key is stored by the operator in the server's `.env` file, not on screen.

@@ -1,0 +1,171 @@
+---
+title: Pertanyaan umum dan pemecahan masalah
+description: Jawaban untuk masalah yang paling sering ditemui, dengan pesan persis seperti di layar.
+---
+
+Pesan dalam tanda kutip ditulis persis seperti yang tampil di aplikasi, jadi bisa dicari dengan Ctrl+F.
+
+## Masuk dan akun
+
+<Accordions type="multiple">
+<Accordion title='"Email atau kata sandi salah."'>
+Pesan ini tampil untuk semua kegagalan masuk dengan kata sandi, termasuk akun yang sedang ditangguhkan. Periksa ejaan email dan Caps Lock. Bila masih gagal, pakai **Lupa kata sandi?** atau minta admin memeriksa akun Anda di **Orang**.
+</Accordion>
+
+<Accordion title='Tautan "Lupa kata sandi?" tidak ada di halaman masuk'>
+Tautan ini hanya muncul bila admin sudah mengatur [Email sistem](/docs/guide/more/settings#email-sistem). Tanpa Email sistem, minta admin mengatur ulang kata sandi Anda. Tautan reset berlaku 1 jam.
+</Accordion>
+
+<Accordion title='Tidak ada tombol Daftar'>
+**Belum punya akun? Daftar** hanya muncul bila Email sistem sudah diatur **dan** pendaftaran mandiri dinyalakan di **Pengaturan › Keamanan**. Akun hasil daftar sendiri belum punya izin apa pun sampai admin memberinya peran.
+</Accordion>
+
+<Accordion title='"Undangan tidak berlaku"'>
+Tautannya sudah dipakai, dibatalkan, atau kedaluwarsa. Masa berlaku undangan diatur admin (1–30 hari). Minta pengundang mengirim ulang dari **Orang › Undangan**.
+</Accordion>
+
+<Accordion title='"Peran Anda mewajibkan verifikasi dua langkah."'>
+Admin mewajibkan 2FA untuk peran Anda. Semua halaman terkunci sampai Anda menyalakannya di **Akun saya › Keamanan**. Setelah itu, simpan kode pemulihan di tempat aman.
+</Accordion>
+
+<Accordion title='"Terlalu banyak percobaan. Coba lagi sekitar 15 menit lagi."'>
+Kode 2FA salah terlalu sering. Tunggu sekitar 15 menit. Bila ponsel hilang, masuk dengan **kode pemulihan**.
+</Accordion>
+
+<Accordion title='"Akun Google ini belum terdaftar di Mustaka."'>
+Masuk dengan Google hanya untuk akun yang sudah diundang. Minta undangan dari admin ke alamat Google tersebut.
+</Accordion>
+
+<Accordion title='Layar "Sedang pemeliharaan"'>
+Admin sedang menyalakan **Mode pemeliharaan**. Hanya Super Admin yang bisa bekerja. Halaman memeriksa ulang setiap menit dan kembali sendiri saat pemeliharaan selesai.
+</Accordion>
+</Accordions>
+
+## Merakit
+
+<Accordions type="multiple">
+<Accordion title='Tombol Struktur, Buat entity, atau menu field tidak muncul'>
+Alat merakit hanya tampil saat [Mode Developer](/docs/guide/building/developer-mode) menyala. Saklarnya ada di rail kiri, di atas lonceng, atau lewat ⌘K › **Nyalakan Mode Developer**.
+
+Bila saklar tidak bisa diklik ("Hanya perakit yang bisa menyalakan Mode Developer"), peran Anda belum punya kemampuan **Mode Developer**. Mode Developer disimpan per browser, jadi perlu dinyalakan lagi di perangkat lain.
+</Accordion>
+
+<Accordion title='Perubahan struktur tidak terlihat oleh orang lain'>
+Perubahan struktur masuk **Draf** dulu dan baru berlaku setelah **Terbitkan**. Hanya Super Admin yang bisa menerbitkan; perakit lain **meminta terbit**. Lihat [Draf dan Terbitkan](/docs/guide/building/draft-and-publish).
+</Accordion>
+
+<Accordion title='"Butir Draf baru saja diubah orang lain."'>
+Draf dipakai bersama oleh semua perakit. Draf sudah dimuat ulang; ulangi perubahan Anda di atas versi terbaru.
+</Accordion>
+
+<Accordion title='"Perlu diminta ulang"'>
+Draf berubah setelah permintaan terbit dikirim, jadi permintaan lama tidak berlaku. Tinjau Draf lalu minta terbit lagi.
+</Accordion>
+
+<Accordion title='Field tidak bisa diarsipkan: "masih dipakai"'>
+Field yang dipakai rumus, formulir aktif, workflow aktif, atau cakupan baris tidak bisa diarsipkan. Selesaikan yang bertanda **Memblokir** dulu, misalnya matikan workflow-nya atau ubah rumusnya, lalu arsipkan lagi. Tampilan tersimpan yang memakai field itu hanya diberi peringatan.
+</Accordion>
+</Accordions>
+
+## Record dan impor
+
+<Accordions type="multiple">
+<Accordion title='Bagaimana menghapus record?'>
+Record tidak dihapus, melainkan **diarsipkan**: hilang dari daftar tetapi bisa **Dipulihkan** kapan saja. Lihat [Arsip](/docs/guide/records/archive). Setelah mengarsipkan banyak record sekaligus, tombol **Urungkan** muncul sebentar.
+</Accordion>
+
+<Accordion title='Impor CSV ditolak'>
+Batasnya 5.000 baris, 100 kolom, dan 20 MB per berkas (.csv, .tsv, atau .txt).
+
+- "Berkas ini tidak berisi data." atau "Berkas tidak bisa dibaca.": simpan ulang dari spreadsheet sebagai CSV UTF-8.
+- "Petakan minimal satu kolom ke field.": pilih field tujuan untuk setidaknya satu kolom.
+- Tanggal ditulis `2026-07-13` atau `13/07/2026`.
+
+Bila ada record bermasalah, tidak ada yang disimpan, kecuali Anda memilih **Impor … record yang baik, lewati …**. Lihat [Impor CSV](/docs/guide/records/import-csv).
+</Accordion>
+
+<Accordion title='Impor salah, bisa dibatalkan?'>
+Selama 10 detik setelah impor, tombol **Urungkan** mengarsipkan record yang baru dibuat. Record yang sudah ada lalu diubah oleh impor tidak ikut dikembalikan; lihat tab **Riwayat** di panel record-nya.
+</Accordion>
+
+<Accordion title='"Field ini hanya bisa dibaca" atau "Field ini tersembunyi untuk Anda"'>
+Peran Anda tidak boleh mengubah atau melihat field itu. Minta admin memeriksa [Peran dan izin](/docs/guide/access/roles-and-permissions), atau pakai [Periksa akses](/docs/guide/access/check-access-and-view-as).
+</Accordion>
+
+<Accordion title='"Kunci Orang belum ditentukan."'>
+Entity dengan field Orang butuh Kunci Orang untuk mencocokkan identitas. Admin menentukannya di **Pengaturan › Ringkasan**. Lihat [Kunci Orang](/docs/guide/people/person-key-and-identity-check).
+</Accordion>
+
+<Accordion title='"Tidak ada yang berubah: …" saat ubah massal'>
+Ubah massal berlaku semua atau tidak sama sekali. Satu record yang menolak (misalnya karena aturan field) membatalkan seluruh perubahan. Perbaiki record yang disebut lalu ulangi.
+</Accordion>
+</Accordions>
+
+## Workflow dan Tugas
+
+<Accordions type="multiple">
+<Accordion title='Workflow tidak berjalan'>
+Periksa berurutan:
+
+1. Statusnya **Aktif**? Workflow baru dan dari Preset selalu Nonaktif.
+2. Pemicunya cocok? Contoh: **Record berubah** tidak bereaksi pada perubahan dari workflow lain, kecuali **Tanggapi juga perubahan dari workflow** dinyalakan.
+3. Buka **Workflow › Eksekusi**. Bila ada yang **Gagal**, baca pesannya; lihat [Eksekusi](/docs/guide/workflows/executions).
+</Accordion>
+
+<Accordion title='Tombol Aktifkan ditolak'>
+- "Workflow ini belum punya pemicu": tambahkan pemicu.
+- "Lengkapi dulu sebelum diaktifkan: …": isi node bertanda **Belum lengkap**.
+- "Anda tidak memegang peran apa pun di organisasi workflow ini…": workflow dijalankan sebagai sebuah peran, jadi Anda harus memegang peran di organisasi itu.
+</Accordion>
+
+<Accordion title='Tidak bisa mengubah workflow yang aktif'>
+Workflow aktif hanya bisa diubah pemegang peran **Jalankan sebagai**-nya. Anda tetap bisa menonaktifkannya. Lihat [Membuat workflow](/docs/guide/workflows/create-workflow#jalankan-sebagai).
+</Accordion>
+
+<Accordion title='Node gagal karena izin'>
+Workflow aktif memakai akses peran **Jalankan sebagai**, bukan akses Anda. Bila peran itu tidak boleh membuat atau mengubah record di entity tujuan, node-nya gagal. Pilih peran lain saat mengaktifkan, atau beri izin pada peran tersebut.
+</Accordion>
+
+<Accordion title='"Orang lain sudah mengubah workflow ini lebih dulu."'>
+Workflow disimpan oleh orang lain saat Anda sedang mengedit. Muat ulang halaman untuk melihat versi terbaru. Versi lama tetap ada di **Riwayat versi**.
+</Accordion>
+
+<Accordion title='Tidak bisa menjawab persetujuan'>
+- "Anda tidak bisa menjawab permintaan Anda sendiri.": persetujuan harus dijawab orang lain.
+- "Permintaan ini sudah dijawab orang lain.": untuk persetujuan ke peran, jawaban pertama yang berlaku.
+- Saat **Lihat sebagai**, semua jawaban dinonaktifkan.
+</Accordion>
+
+<Accordion title='"Tugas ini sudah diambil orang lain."'>
+Tugas antrean peran sudah diambil pemegang peran lain. Pilih tugas berikutnya, atau minta tugasnya **Dikembalikan** ke antrean.
+</Accordion>
+</Accordions>
+
+## Asisten dan notifikasi
+
+<Accordions type="multiple">
+<Accordion title='Asisten tidak muncul'>
+Asisten disembunyikan sepenuhnya bila salah satu syarat ini belum terpenuhi:
+
+1. Anda tidak sedang **Lihat sebagai**.
+2. **Asisten aktif** dinyalakan di **Pengaturan › Asisten** (bawaannya mati).
+3. Kunci model sudah dipasang operator di `.env` server.
+4. Peran Anda punya kemampuan **Pakai Asisten**.
+</Accordion>
+
+<Accordion title='Tidak menerima email notifikasi'>
+Email hanya terkirim bila Email sistem sudah diatur dan kolom **Email** dinyalakan di **Akun saya › Notifikasi**. Saat ini email dikirim untuk pengingat tenggat dan eskalasi tugas. Lihat [Notifikasi](/docs/guide/more/notifications).
+</Accordion>
+</Accordions>
+
+## Lainnya
+
+<Accordions type="multiple">
+<Accordion title='"Server tidak bisa dihubungi"'>
+Periksa sambungan internet Anda. Bila orang lain juga mengalaminya, hubungi operator; lihat [Operasi](/docs/operations).
+</Accordion>
+
+<Accordion title='Sebagian pesan galat tampil dalam bahasa Inggris'>
+Beberapa penolakan dari server masih tampil apa adanya, misalnya "You can only read this workflow" (hanya boleh membaca) atau "Viewing as another member is read-only" (sedang Lihat sebagai). Artinya sama dengan pesan izin lain: peran Anda tidak mengizinkan tindakan itu.
+</Accordion>
+</Accordions>

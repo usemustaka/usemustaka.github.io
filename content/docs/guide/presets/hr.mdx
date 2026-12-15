@@ -1,0 +1,38 @@
+---
+title: Preset Kepegawaian
+description: Pegawai, cuti dengan persetujuan atasan, absensi, pengingat kontrak, dan dasbor ringkas.
+---
+
+Preset Kepegawaian cocok untuk lembaga apa pun. Pasang sendiri atau di atas Preset lain yang sudah punya Pegawai, misalnya Sekolah.
+
+Pada kasus kedua, entity Pegawai yang ada dipakai, dan field yang kurang (seperti Unit kerja dan Jatah cuti tahunan) ditambahkan.
+
+## Entity
+
+| Entity | Field utama |
+|---|---|
+| **Pegawai** | Data diri, Nomor induk, Jabatan, Unit kerja, Jenis hubungan kerja (Tetap, Kontrak, Masa percobaan, Magang), Mulai bertugas, Kontrak berakhir, Jatah cuti tahunan (hari), Aktif, Masa kerja (rumus) |
+| **Pengajuan cuti** | Pegawai, Nomor induk pegawai, Jenis cuti (Cuti tahunan, Cuti sakit, Cuti melahirkan, Cuti alasan penting, Cuti di luar tanggungan), Mulai tanggal, Sampai tanggal, Lama (hari) (rumus), Keterangan, Status (Menunggu, Disetujui, Ditolak), Catatan keputusan |
+| **Absensi** | Pegawai, Tanggal, Kehadiran (Hadir, Terlambat, Tidak hadir, Sakit, Cuti), Catatan |
+
+## Peran
+
+| Peran | Akses |
+|---|---|
+| **Admin Kepegawaian** | Mengurus data pegawai, cuti, dan absensi |
+| **Atasan** | Menyetujui cuti dan melihat kehadiran tim |
+| **Karyawan** | Melihat data, cuti, dan absensinya sendiri |
+
+## Workflow dan formulir
+
+| Workflow | Dipicu oleh |
+|---|---|
+| Pengajuan cuti dengan persetujuan atasan | **Formulir cuti** (Nomor induk, Jenis cuti, tanggal, Keterangan) |
+| Pengingat kontrak pegawai H-7 | Tanggal Kontrak berakhir |
+| Tindak lanjut ketidakhadiran | Absensi berstatus Tidak hadir |
+
+Pengajuan cuti tahunan yang melebihi jatah langsung **ditolak otomatis** dengan catatan keputusan, tanpa sampai ke Atasan. Bila disetujui, jatah cuti berkurang sebanyak jumlah harinya. Rinciannya ada di [Contoh workflow](/docs/guide/workflows/examples#pengajuan-cuti-dengan-persetujuan-atasan-kepegawaian).
+
+## Dasbor
+
+**Ringkasan kepegawaian** (halaman awal; dibagikan ke Admin Kepegawaian dan Atasan): Pegawai, Cuti menunggu, Tidak hadir bulan ini, Pengajuan cuti menurut jenis, Kehadiran, dan Pegawai per unit kerja dan status.

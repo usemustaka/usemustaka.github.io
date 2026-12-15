@@ -1,0 +1,33 @@
+---
+title: Text and Long text
+description: Single-line and multi-line text, with built-in input formats.
+---
+
+## Text
+
+A single line, up to 1,000 characters (set the limit in the field settings). Suitable for names, NISN, codes, emails, phone numbers.
+
+**Format isian** (Input format) checks the value when saving:
+
+| Format | Accepts |
+|---|---|
+| **Bebas** (Free) | Anything |
+| **Email** | An email address |
+| **No. HP Indonesia** (Indonesian mobile number) | An Indonesian mobile number |
+| **Nomor telepon** (Phone number) | A general phone number |
+| **NIK (16 digit)** (National ID, 16 digits) | 16 digits |
+| **Hanya angka** (Digits only) | Digits without letters, for example an NISN starting with 0 |
+| **Alamat web (URL)** (Web address) | A link |
+| **Pola khusus** (Custom pattern) | Your own regex pattern, up to 200 characters |
+
+Click **Coba nilai** (Try value) to test the format. Mustaka also shows how many existing records **di data nyata** (in real data) do not match the new format, before you publish it.
+
+Text can be set to **Tidak boleh sama** (Must be unique) and used as a search field.
+
+<Callout>
+  Store numbers such as NISN, NIK or phone numbers as **Teks** (Text) with the **Hanya angka** format or another suitable format, not as Angka (Number), so leading zeros are not lost.
+</Callout>
+
+## Long text
+
+Multiple lines, up to 50,000 characters. Suitable for notes, descriptions and addresses. It can be searched, but cannot be the title field or be made unique.

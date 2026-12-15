@@ -1,0 +1,21 @@
+---
+title: Date and DateTime
+description: A date only, or a date with a time.
+---
+
+| Type | Contents | Example |
+|---|---|---|
+| **Tanggal** (Date) | Date only | Date of birth, deadline |
+| **DateTime** | Date and time | Time of an incident, check-in time |
+
+Both can be set to **Tidak boleh sama** (Must be unique).
+
+## Time zone
+
+DateTime values are shown and entered in the instance's **Zona waktu** (Time zone) (Asia/Jakarta by default) in **Pengaturan › Umum** (Settings › General). Changing the time zone shifts how all DateTime values are displayed; the stored data does not change.
+
+## Used elsewhere
+
+- **Formula**: `YEAR`, `MONTH`, `DAY`, `TODAY` and `DATEDIF` to calculate age or length of service ([Formula](/docs/guide/fields/formula)).
+- **Workflow**: the [Tanggal di field](/docs/guide/workflows/triggers#tanggal-di-field) (Date in field) trigger runs a workflow a number of days before a given date, for example a contract reminder 7 days ahead.
+- **Dashboards**: group by Hari, Minggu, Bulan, Kuartal, Tahun or Tahun buku (Day, Week, Month, Quarter, Year or Fiscal year).

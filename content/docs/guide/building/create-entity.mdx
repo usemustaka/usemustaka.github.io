@@ -1,0 +1,74 @@
+---
+title: Membuat entity
+description: Membuat jenis data baru dari kosong, templat, CSV, atau salinan entity lain.
+---
+
+**Entity** adalah satu jenis data beserta tabelnya, misalnya Siswa atau Peminjaman Buku. Satu isinya disebut **record**, dan setiap isiannya disebut **field**.
+
+![Jendela Entity baru](/images/guide/new-entity.png)
+
+<Steps>
+<Step>
+### Buka dialog Entity baru
+
+Nyalakan [Mode Developer](/docs/guide/building/developer-mode), lalu klik **Buat › Entity** di navigasi. Dialog **Entity baru** terbuka.
+</Step>
+<Step>
+### Pilih titik awal
+
+Pilih titik awal:
+
+| Pilihan | Hasil |
+|---|---|
+| **Kosong** | Entity tanpa field selain judul |
+| **Templat** | Entity contoh: Peminjaman buku, Prestasi siswa, Catatan tata tertib, Ekstrakurikuler |
+| **Dari CSV** | Field ditebak dari isi berkas CSV |
+| **Salinan** | Salin dari entity yang sudah ada |
+</Step>
+<Step>
+### Isi nama dan key
+
+Isi **Nama** (yang tampil di layar) dan **Key** (nama teknis, menjadi nama tabel). Key tidak bisa diganti setelah terbit.
+</Step>
+<Step>
+### Pilih jenis
+
+Pilih **Jenis**:
+
+- **Daftar record**: banyak record, misalnya Siswa.
+- **Pengaturan**: satu record per organisasi, misalnya Pengaturan sekolah.
+</Step>
+<Step>
+### Pilih grup menu
+
+Pilih **Grup menu** tempat entity tampil, lalu klik **Simpan ke Draf**.
+</Step>
+<Step>
+### Tambah field
+
+Tambah field ([Jenis field](/docs/guide/fields)), lalu [terbitkan Draf](/docs/guide/building/draft-and-publish).
+</Step>
+</Steps>
+
+## Aturan key
+
+Key 2–41 karakter, hanya huruf kecil, angka, dan garis bawah; diawali huruf, tidak diakhiri `_`, tidak memuat `__`, dan belum dipakai. Contoh: `peminjaman_buku`.
+
+## Dari CSV
+
+Dialog **Entity baru dari CSV** membaca berkas, menebak tipe tiap kolom, dan meminta Anda memilih **Field judul**.
+
+- Maksimal 5.000 baris.
+- Entity masuk ke Draf.
+- Setelah Draf diterbitkan, berkas yang sama langsung siap [diimpor](/docs/guide/records/import-csv) sebagai record.
+
+## Batas
+
+Satu entity paling banyak 300 field, 30 bagian formulir, dan 10 field pencarian.
+
+## Jenis entity lain
+
+Selain Daftar record dan Pengaturan, ada dua jenis yang dibuat dengan cara lain:
+
+- **Tabel anak**: record berulang di dalam satu record induk, misalnya riwayat pendidikan pegawai. Dibuat lewat field bertipe [Tabel anak](/docs/guide/fields/child-table).
+- **Orang**: entity bawaan untuk data [Orang](/docs/guide/people/overview).

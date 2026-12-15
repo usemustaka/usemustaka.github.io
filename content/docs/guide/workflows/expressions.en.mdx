@@ -1,0 +1,39 @@
+---
+title: Expressions
+description: Insert values from the item, earlier nodes, and functions into node parameters.
+---
+
+Almost every node input can contain an **expression** in double curly braces: `{{ … }}`. Click **Sisipkan nilai** (Insert value) to choose from:
+
+- **Field dari input** (Fields from input)
+- **Variabel** (Variables)
+- **Node sebelumnya** (Previous nodes)
+- **Fungsi** (Functions)
+
+A **Hasil** (Result) preview appears right away.
+
+## Getting values
+
+| Write | Gets |
+|---|---|
+| `{{ nama }}` | The `nama` field of the current item |
+| `{{ alamat.kota }}` | A nested value |
+| `{{ $('Formulir PPDB').nisn }}` | A field from the node named *Formulir PPDB* |
+| `{{ $now }}` | The current time |
+| `{{ $today }}` | Today's date (WIB) |
+| `{{ $itemIndex }}` | The item number, starting at 0 |
+
+## Functions
+
+The functions are the same as in [Formula](/docs/guide/fields/formula): `IF`, `AND`, `OR`, `CONCAT`, `UPPER`, `DATEDIF`, `SETTING`, and more.
+
+```
+{{ IF(status = "active", "Diterima", "Ditolak") }}
+Halo {{ UPPER(nama) }}, pendaftaran Anda {{ keputusan }}.
+```
+
+## Result type
+
+An expression on its own, for example `{{ jumlah }}`, keeps its type (a number stays a number). An expression mixed with text always becomes text.
+
+Node names must be unique and must not contain `]` or `'`, because they are used in `$('…')`.
