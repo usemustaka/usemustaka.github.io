@@ -4,6 +4,7 @@ import { Icon, type IconName } from '@/components/Icon';
 import { AccessMock, AppWindow, AssistantMock, ChartMock, FlowMock, FormMock, InboxMock, LogMock, TableMock } from '@/components/mocks/Mocks';
 import { L, href, type Lang } from '@/lib/i18n';
 import { LINKS } from '@/lib/site';
+import { Hero } from './Hero';
 import s from './Home.module.css';
 import { Questions } from './Questions';
 
@@ -22,38 +23,17 @@ export function Home({ lang }: { lang: Lang }) {
   );
 }
 
-function Hero({ lang }: { lang: Lang }) {
+/** The product on a laptop, right under the hero. */
+function Showcase({ lang }: { lang: Lang }) {
   return (
-    <section className={s.hero}>
-      <div className={`container ${s.heroText}`}>
-        <span className={s.pill}>
-          <Icon name="solar:shield-keyhole-bold-duotone" size={16} />
-          {L(lang, 'Data milik Anda, sepenuhnya', 'Your data, fully yours')}
-        </span>
-        <h1 className="h-display">{L(lang, 'Data dan pekerjaan Anda, rapi di satu tempat.', 'Your data and your work, neatly in one place.')}</h1>
-        <p className="lead">
-          {L(lang,
-            'Catat, atur, dan pakai data Anda sendiri: tabel, formulir, persetujuan, tugas, dan laporan dalam satu aplikasi. Anda yang memegang datanya, Anda yang menentukan siapa boleh melihat.',
-            'Record, organise, and use your own data: tables, forms, approvals, tasks, and reports in one app. You hold the data, and you decide who gets to see it.')}
-        </p>
-        <div className={`btn-row ${s.heroCtas}`}>
-          <a className="btn btn--primary btn--lg" href={LINKS.register}>
-            {L(lang, 'Mulai sekarang', 'Get started')}
-            <Icon name="solar:arrow-right-linear" size={18} />
-          </a>
-          <a className="btn btn--secondary btn--lg" href={L(lang, LINKS.demo.id, LINKS.demo.en)}>{L(lang, 'Minta demo', 'Request a demo')}</a>
+    <div className={`container ${s.laptopWrap}`}>
+      <div className={s.laptop}>
+        <div className={s.lid}>
+          <div className={s.screen}><AppWindow lang={lang} /></div>
         </div>
-        <p className={s.heroNote}>{L(lang, 'Di server sendiri atau di Mustaka Cloud.', 'On your own server or on Mustaka Cloud.')}</p>
+        <div className={s.base}><span /></div>
       </div>
-      <div className={`container ${s.laptopWrap}`}>
-        <div className={s.laptop}>
-          <div className={s.lid}>
-            <div className={s.screen}><AppWindow lang={lang} /></div>
-          </div>
-          <div className={s.base}><span /></div>
-        </div>
-      </div>
-    </section>
+    </div>
   );
 }
 
@@ -76,7 +56,8 @@ function Explain({ lang }: { lang: Lang }) {
     },
   ];
   return (
-    <section className="section" id="about">
+    <section className={`section ${s.about}`} id="about">
+      <Showcase lang={lang} />
       <div className={`container ${s.explain}`}>
         <div className={s.explainHead}>
           <span className="eyebrow">{L(lang, 'Apa itu Mustaka', 'What Mustaka is')}</span>
