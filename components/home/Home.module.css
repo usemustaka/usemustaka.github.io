@@ -1,0 +1,440 @@
+/* ---------- hero */
+.hero {
+  position: relative;
+  padding-top: clamp(56px, 9vw, 112px);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 900px;
+  background: radial-gradient(60% 50% at 50% 0%, var(--brand-soft), transparent 70%);
+  pointer-events: none;
+}
+
+.heroText {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  max-width: 980px;
+  text-align: center;
+}
+
+.heroText .lead {
+  max-width: 680px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.pill svg {
+  color: var(--brand);
+}
+
+.heroCtas {
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.heroNote {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.laptopWrap {
+  position: relative;
+  margin-top: clamp(48px, 7vw, 80px);
+}
+
+.laptop {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.lid {
+  padding: 1.4%;
+  border-radius: clamp(10px, 2vw, 22px) clamp(10px, 2vw, 22px) 0 0;
+  background: #0d0f14;
+  box-shadow: 0 0 0 1px #2a2f3a inset, var(--shadow-lg);
+}
+
+.screen {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: clamp(4px, 0.8vw, 8px);
+  container-type: inline-size;
+}
+
+/* the app mock is built in em; this makes it scale with the screen width */
+.screen > * {
+  font-size: 1.32cqw;
+}
+
+.base {
+  position: relative;
+  height: clamp(10px, 1.8vw, 20px);
+  width: 112%;
+  margin-left: -6%;
+  border-radius: 0 0 clamp(10px, 2vw, 22px) clamp(10px, 2vw, 22px);
+  background: linear-gradient(#e2e5ea, #aeb3bc);
+}
+
+[data-theme='dark'] .base {
+  background: linear-gradient(#3a404c, #20242c);
+}
+
+.base span {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 14%;
+  height: 40%;
+  transform: translateX(-50%);
+  border-radius: 0 0 10px 10px;
+  background: rgb(0 0 0 / 0.14);
+}
+
+/* ---------- explanation */
+.explain {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(40px, 7vw, 96px);
+  align-items: center;
+}
+
+.explainHead {
+  display: grid;
+  gap: 18px;
+}
+
+.points {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.points h3 {
+  margin-bottom: 4px;
+  font-size: 1.2rem;
+}
+
+.pointIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+/* ---------- bento */
+.bentoSection {
+  padding-block: clamp(48px, 7vw, 88px);
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-areas:
+    'data data flow ai'
+    'chart inbox form ai'
+    'access access log log';
+  gap: 20px;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  min-width: 0;
+}
+
+.visual {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.visual[data-accent] {
+  border-color: transparent;
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 60%),
+    var(--brand-soft);
+}
+
+.cell figcaption {
+  padding-inline: 4px;
+}
+
+.cell h3 {
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+}
+
+.cell figcaption p {
+  margin-top: 2px;
+  font-size: 0.925rem;
+  line-height: 1.45;
+}
+
+.bentoMore {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+/* the slide-in kept from the earlier hero: once per card as it enters, driven by scroll, off for reduced motion */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cell {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+/* ---------- assistant */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 7vw, 96px);
+  align-items: center;
+}
+
+.list {
+  display: grid;
+  gap: 24px;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  gap: 16px;
+}
+
+.list h3 {
+  font-size: 1.1rem;
+  margin-bottom: 2px;
+}
+
+.listIcon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--brand);
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 460px;
+  padding: clamp(24px, 5vw, 56px);
+  border-radius: 32px;
+  background:
+    radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--brand) 35%, transparent), transparent 65%),
+    radial-gradient(70% 60% at 0% 100%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 65%),
+    var(--bg-soft);
+}
+
+.stageCard {
+  width: min(100%, 400px);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- privacy */
+.privacyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--line);
+  list-style: none;
+}
+
+.privacyGrid li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--bg);
+}
+
+.privacyGrid h3 {
+  margin-top: 8px;
+  font-size: 1.15rem;
+}
+
+.privacyIcon {
+  color: var(--brand);
+}
+
+.privacyMore {
+  margin-top: 32px;
+  text-align: center;
+}
+
+/* ---------- pricing */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.plan[data-featured] {
+  border: 2px solid var(--brand);
+  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--brand) 55%, transparent);
+}
+
+.plan h3 {
+  font-size: 1.6rem;
+}
+
+.plan ul {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 28px;
+  list-style: none;
+}
+
+.plan li {
+  display: flex;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.plan .btn {
+  margin-top: auto;
+}
+
+.check {
+  flex: none;
+  margin-top: 2px;
+  color: var(--brand);
+}
+
+.planIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.badge {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.planNote {
+  margin-top: 28px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.925rem;
+}
+
+/* ---------- responsive */
+@media (max-width: 1080px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+      'data data'
+      'flow ai'
+      'chart ai'
+      'inbox form'
+      'access access'
+      'log log';
+  }
+}
+
+@media (max-width: 900px) {
+  .explain,
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .privacyGrid,
+  .plans {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .bento {
+    grid-template-columns: 1fr;
+    grid-template-areas: none;
+  }
+
+  .bento .cell {
+    grid-area: auto !important;
+  }
+}
