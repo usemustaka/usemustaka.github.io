@@ -301,7 +301,7 @@ function Updates({ lang }: { lang: Lang }) {
   const steps = [
     L(lang, 'Cadangkan dulu', 'Back up first'),
     L(lang, 'Ambil versi baru', 'Get the new version'),
-    L(lang, 'Bangun ulang dan nyalakan', 'Rebuild and start'),
+    L(lang, 'Tarik image dan nyalakan', 'Pull the image and start'),
     L(lang, 'Periksa kesehatan', 'Check health'),
   ];
   return (
