@@ -3,7 +3,6 @@ import { L, href, type Lang } from '@/lib/i18n';
 import { LINKS, MODULES, type Tone } from '@/lib/site';
 import s from './Footer.module.css';
 import { Icon, type IconName } from './Icon';
-import { LangSwitch } from './LangSwitch';
 import { LogoMark } from './Logo';
 
 // the product's own icons scattered across the board, each with a spot and a tilt
@@ -111,7 +110,6 @@ export function Footer({ lang, page }: { lang: Lang; page: string }) {
 
         <div className={`container ${s.base}`}>
           <p>© {new Date().getFullYear()} Mustaka. {L(lang, 'Produk closed-source.', 'Closed-source product.')}</p>
-          <LangSwitch lang={lang} page={page} />
           <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
         </div>
       </div>
