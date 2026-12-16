@@ -77,15 +77,19 @@
   list-style: none;
 }
 
+/* the arrow sits on the first line, so a label that wraps stays aligned */
 .links a {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
-  min-height: 30px;
+  padding-block: 4px;
   font-size: 0.95rem;
+  line-height: 1.4;
 }
 
 .arrow {
+  flex: none;
+  margin-top: 0.2em;
   color: var(--muted);
   transition: color 0.15s;
 }
@@ -170,12 +174,44 @@
     border-radius: 22px;
   }
 
+  /* phones: the scatter becomes an even 4 × 2 grid, every other tile dropped a little, so it fills the width */
   .tiles {
-    min-height: 220px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    gap: 14px 8px;
+    flex: none;
+    min-height: 0;
+    margin-block: 40px 28px;
+    padding-bottom: 20px;
   }
 
-  .tile:nth-child(n + 8) {
+  .tile {
+    position: static;
+  }
+
+  /* margin, not translate: the scroll reveal owns translate */
+  .tile:nth-child(even) {
+    margin-top: 20px;
+  }
+
+  .tile:nth-child(n + 9) {
     display: none;
+  }
+
+  .links {
+    gap: 28px 20px;
+  }
+
+  .links a {
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+
+  .base {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
 }
 
