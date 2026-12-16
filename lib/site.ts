@@ -1,8 +1,7 @@
 import type { IconName } from '@/components/Icon';
 
 export const LINKS = {
-  login: 'https://app.mustaka.id/login',
-  register: 'https://app.mustaka.id/register',
+  login: 'https://cloud.mustaka.id/sign-in',
   email: 'info@sekeco.id',
   demo: 'mailto:info@sekeco.id?subject=Mustaka%20demo%20request',
   quote: {
@@ -40,6 +39,8 @@ export const MODULES: Module[] = [
 // Built in: what Mustaka ships with. Everything in CONNECTED is reached through an HTTP request or a webhook,
 // never claimed as a native integration (mustaka.md section 6).
 export const CONNECTED: { icon: IconName; name: string }[] = [
+  { icon: 'brand:google-docs', name: 'Google Docs' },
+  { icon: 'brand:google-sheets', name: 'Google Sheets' },
   { icon: 'logos:slack-icon', name: 'Slack' },
   { icon: 'logos:telegram', name: 'Telegram' },
   { icon: 'logos:whatsapp-icon', name: 'WhatsApp' },

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { L, href, type Lang } from '@/lib/i18n';
 import { searchIndex } from '@/lib/search';
 import { CONNECTED, LINKS, MODULES } from '@/lib/site';
@@ -5,7 +6,7 @@ import s from './Header.module.css';
 import { Icon } from './Icon';
 import { LangSwitch } from './LangSwitch';
 import { LogoMark } from './Logo';
-import { Search, type Tile } from './Search';
+import { Search } from './Search';
 import { ThemeToggle } from './Theme';
 
 export function Header({ lang, page }: { lang: Lang; page: string }) {
@@ -13,8 +14,8 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
   const productMenu = (
     <>
       <ul className={s.modules}>
-        {MODULES.map((m) => (
-          <li key={m.slug}>
+        {MODULES.map((m, i) => (
+          <li key={m.slug} style={{ '--i': i } as CSSProperties}>
             <a className={s.module} href={`${features}#${m.slug}`}>
               <span className={s.moduleIcon} data-tone={m.tone}><Icon name={m.icon} size={20} /></span>
               <span>
@@ -46,15 +47,8 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
   );
 
   const hits = searchIndex(lang);
-  // the grid beside the results: every module, then the other places worth a visit
-  const tiles: Tile[] = [
-    ...MODULES.map((m) => ({ t: L(lang, m.name.id, m.name.en), s: L(lang, m.short.id, m.short.en), url: `${features}#${m.slug}`, icon: m.icon, tone: m.tone })),
-    { t: L(lang, 'Integrasi', 'Integrations'), s: L(lang, 'Email, webhook, dan aplikasi lain', 'Email, webhooks, and other apps'), url: `${features}#integrations`, icon: 'solar:plug-circle-bold-duotone', tone: 'blue' },
-    { t: 'Preset', s: L(lang, 'Mulai dari contoh yang sudah jalan', 'Start from a working example'), url: `${features}#presets`, icon: 'solar:widget-add-bold-duotone', tone: 'violet' },
-    { t: L(lang, 'Privasi dan keamanan', 'Privacy and security'), s: L(lang, 'Siapa melihat apa', 'Who sees what'), url: href(lang, 'privacy'), icon: 'solar:shield-keyhole-bold-duotone', tone: 'teal' },
-  ];
-  // one copy of each icon the results and tiles use, so the index stays plain text
-  const icons = Object.fromEntries([...new Set([...hits, ...tiles].map((h) => h.icon))].map((n) => [n, <Icon key={n} name={n} size={18} />]));
+  // one copy of each icon the results use, so the index stays plain text
+  const icons = Object.fromEntries([...new Set(hits.map((h) => h.icon))].map((n) => [n, <Icon key={n} name={n} size={18} />]));
   icons.search = <Icon name="solar:magnifier-linear" size={20} />;
   const searchLabel = L(lang, 'Cari', 'Search');
 
@@ -98,6 +92,7 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
             </div>
           </div>
           <a className={s.link} href={href(lang, 'privacy')} aria-current={page === 'privacy' ? 'page' : undefined}>{L(lang, 'Privasi', 'Privacy')}</a>
+          <a className={s.link} href={href(lang, 'docs/getting-started')}>Docs</a>
         </nav>
 
         <div className={s.actions}>
@@ -106,14 +101,10 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
             <span>{searchLabel}</span>
             <kbd>Ctrl K</kbd>
           </button>
-          <a className={s.link} href={href(lang, 'docs/getting-started')} data-tone="blue">
-            <Icon name="solar:book-bookmark-bold-duotone" size={18} className={s.docsIcon} />
-            Docs
-          </a>
           <LangSwitch lang={lang} page={page} />
           {toggle}
           <a className="btn btn--ghost btn--sm" href={LINKS.login}>{L(lang, 'Masuk', 'Log in')}</a>
-          <a className="btn btn--primary btn--sm" href={LINKS.register}>{L(lang, 'Mulai sekarang', 'Get started')}</a>
+          <a className="btn btn--primary btn--sm" href={LINKS.demo}>{L(lang, 'Minta demo', 'Request a demo')}</a>
         </div>
 
         <div className={s.mobileBar}>
@@ -140,9 +131,16 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
                 <a href={href(lang, 'docs/getting-started')}>Docs</a>
               </div>
               <div className={s.sheetFoot}>
-                <LangSwitch lang={lang} page={page} />
-                <a className="btn btn--secondary" href={LINKS.login}>{L(lang, 'Masuk', 'Log in')}</a>
-                <a className="btn btn--primary" href={LINKS.register}>{L(lang, 'Mulai sekarang', 'Get started')}</a>
+                <div className={s.sheetLang}>
+                  {L(lang, 'Bahasa', 'Language')}
+                  <LangSwitch lang={lang} page={page} />
+                </div>
+                {/* the same pair as the page's calls to action: the demo first, log in under it */}
+                <a className="btn btn--primary btn--lg btn--icon" href={LINKS.demo}>
+                  {L(lang, 'Minta demo', 'Request a demo')}
+                  <span className="btn__icon"><Icon name="solar:arrow-right-up-linear" size={18} /></span>
+                </a>
+                <a className="btn btn--secondary btn--lg" href={LINKS.login}>{L(lang, 'Masuk', 'Log in')}</a>
               </div>
             </div>
           </details>
@@ -150,7 +148,6 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
       </div>
       <Search
         hits={hits}
-        tiles={tiles}
         icons={icons}
         text={{
           label: L(lang, 'Pencarian situs', 'Site search'),
@@ -158,7 +155,6 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
           empty: L(lang, 'Tidak ada yang cocok. Coba kata lain.', 'Nothing matches. Try another word.'),
           hint: L(lang, '↑ ↓ untuk memilih, Enter untuk membuka, Esc untuk menutup', '↑ ↓ to move, Enter to open, Esc to close'),
           close: 'Esc',
-          explore: L(lang, 'Jelajahi Mustaka', 'Explore Mustaka'),
         }}
       />
     </header>

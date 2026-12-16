@@ -29,19 +29,32 @@ export function Integrations({ lang }: { lang: Lang }) {
           <h3>{L(lang, 'Aplikasi yang bisa dihubungkan.', 'Apps you can connect.')}</h3>
           <p className="muted">{L(lang, 'Layanan berikut bisa dihubungkan lewat langkah HTTP Request atau Webhook di alur kerja. Ini bukan integrasi bawaan.', 'These services can be connected with an HTTP Request or Webhook step in a flow. They are not built-in integrations.')}</p>
         </div>
-        <ul className={s.grid} data-stagger>
-          {CONNECTED.map((c) => (
-            <li key={c.name}>
-              <span className={s.tile}><Icon name={c.icon} size={26} /></span>
-              {c.name}
+        {/* phones show the first eight; a CSS-only toggle (checkbox + label) reveals the rest, so this stays a server component */}
+        <div className={s.connected}>
+          <input type="checkbox" id="connected-all" className={`sr-only ${s.toggle}`} />
+          <ul className={s.grid} data-stagger>
+            {CONNECTED.map((c) => (
+              <li key={c.name}>
+                <span className={s.tile}><Icon name={c.icon} size={26} /></span>
+                {c.name}
+              </li>
+            ))}
+            <li className={s.more}>
+              <span className={s.tile}><Icon name="solar:menu-dots-bold" size={22} /></span>
+              {L(lang, 'Lainnya', 'And more')}
             </li>
-          ))}
-        </ul>
+          </ul>
+          <label htmlFor="connected-all" className={`btn btn--secondary ${s.expand}`}>
+            <span className={s.closed}>{L(lang, 'Lihat semua', 'Show all')}</span>
+            <span className={s.open}>{L(lang, 'Lihat lebih sedikit', 'Show less')}</span>
+            <Icon name="solar:alt-arrow-down-linear" size={18} />
+          </label>
+        </div>
         <p className={s.legal}>{L(lang, 'Nama dan logo adalah merek dagang pemiliknya masing-masing. Mustaka tidak berafiliasi dengan mereka.', 'Names and logos are trademarks of their owners. Mustaka is not affiliated with them.')}</p>
 
         <div className={s.sub}>
           <span className="eyebrow">{L(lang, 'Cara menghubungkan', 'How to connect')}</span>
-          <h3>{L(lang, 'Tiga langkah, tanpa menulis kode.', 'Three steps, no code to write.')}</h3>
+          <h3>{L(lang, 'Tiga langkah.', 'Three steps.')}</h3>
         </div>
         <ol className={s.steps} data-stagger>
           {steps.map((x, i) => (

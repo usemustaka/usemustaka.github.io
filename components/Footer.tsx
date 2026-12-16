@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { L, href, type Lang } from '@/lib/i18n';
-import { LINKS, MODULES, type Tone } from '@/lib/site';
+import { LINKS, type Tone } from '@/lib/site';
 import s from './Footer.module.css';
 import { Icon, type IconName } from './Icon';
 import { LogoMark } from './Logo';
@@ -21,36 +21,20 @@ const TILES: { icon?: IconName; tone?: Tone; text?: string; x: string; y: string
 
 export function Footer({ lang, page }: { lang: Lang; page: string }) {
   const home = page === 'index';
-  const features = href(lang, 'features');
-  const columns = [
+  // real pages only: the modules live on the features page, and demo, contact and log in already sit in the buttons and the header
+  const columns: { title: string; links: { label: string; url: string }[] }[] = [
     {
       title: L(lang, 'Produk', 'Product'),
-      links: MODULES.map((m) => ({ label: L(lang, m.name.id, m.name.en), url: `${features}#${m.slug}` })),
-    },
-    {
-      title: 'Platform',
       links: [
-        { label: L(lang, 'Semua fitur', 'All features'), url: features },
-        { label: L(lang, 'Preset siap pakai', 'Ready-made presets'), url: `${features}#presets` },
-        { label: L(lang, 'Integrasi', 'Integrations'), url: `${features}#integrations` },
+        { label: L(lang, 'Fitur', 'Features'), url: href(lang, 'features') },
         { label: L(lang, 'Privasi dan keamanan', 'Privacy and security'), url: href(lang, 'privacy') },
         { label: L(lang, 'Harga', 'Pricing'), url: href(lang, 'index', '#pricing') },
-      ],
-    },
-    {
-      title: L(lang, 'Sumber daya', 'Resources'),
-      links: [
         { label: 'Docs', url: href(lang, 'docs/getting-started') },
-        { label: L(lang, 'Masuk', 'Log in'), url: LINKS.login },
-        { label: L(lang, 'Daftar', 'Sign up'), url: LINKS.register },
-        { label: L(lang, 'Tanya jawab', 'Questions'), url: href(lang, 'index', '#questions') },
       ],
     },
     {
-      title: L(lang, 'Perusahaan', 'Company'),
+      title: 'Legal',
       links: [
-        { label: L(lang, 'Kontak', 'Contact'), url: `mailto:${LINKS.email}` },
-        { label: L(lang, 'Minta demo', 'Request a demo'), url: LINKS.demo },
         { label: L(lang, 'Kebijakan Privasi', 'Privacy Policy'), url: href(lang, 'privacy-policy') },
         { label: L(lang, 'Ketentuan Layanan', 'Terms of Service'), url: href(lang, 'legal') },
       ],
@@ -72,13 +56,13 @@ export function Footer({ lang, page }: { lang: Lang; page: string }) {
             ) : (
               <>
                 <h2 className="h-section">{L(lang, 'Mulai rapikan data Anda hari ini.', 'Start organising your data today.')}</h2>
-                <p className="lead">{L(lang, 'Daftar ke Mustaka Cloud, atau minta demo untuk kebutuhan Anda.', 'Sign up for Mustaka Cloud, or request a demo for your needs.')}</p>
+                <p className="lead">{L(lang, 'Minta demo untuk kebutuhan Anda, di Mustaka Cloud atau server sendiri.', 'Request a demo for your needs, on Mustaka Cloud or your own server.')}</p>
                 <div className="btn-row">
-                  <a className="btn btn--primary btn--lg btn--icon" href={LINKS.register}>
-                    {L(lang, 'Mulai sekarang', 'Get started')}
+                  <a className="btn btn--primary btn--lg btn--icon" href={LINKS.demo}>
+                    {L(lang, 'Minta demo', 'Request a demo')}
                     <span className="btn__icon"><Icon name="solar:arrow-right-up-linear" size={18} /></span>
                   </a>
-                  <a className="btn btn--secondary btn--lg" href={LINKS.demo}>{L(lang, 'Minta demo', 'Request a demo')}</a>
+                  <a className="btn btn--secondary btn--lg" href={`mailto:${LINKS.email}`}>{L(lang, 'Hubungi kami', 'Contact us')}</a>
                 </div>
               </>
             )}
@@ -91,7 +75,7 @@ export function Footer({ lang, page }: { lang: Lang; page: string }) {
                 <ul>
                   {c.links.map((l) => (
                     <li key={l.url + l.label}>
-                      <a href={l.url}><Icon name="solar:arrow-right-linear" size={14} className={s.arrow} />{l.label}</a>
+                      <a href={l.url}>{l.label}</a>
                     </li>
                   ))}
                 </ul>
@@ -110,7 +94,7 @@ export function Footer({ lang, page }: { lang: Lang; page: string }) {
 
         <div className={`container ${s.base}`}>
           <p>© {new Date().getFullYear()} Mustaka. {L(lang, 'Produk closed-source.', 'Closed-source product.')}</p>
-          <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
+          <a className={s.mail} href={`mailto:${LINKS.email}`}><Icon name="solar:letter-bold-duotone" size={18} />{LINKS.email}</a>
         </div>
       </div>
     </footer>

@@ -12,7 +12,7 @@
 
 **Kategori yang ingin ditempel di kepala pembaca.** Aplikasi produktivitas dan pengelolaan data yang umum, mudah, dan menjaga privasi. Bukan sekadar database, bukan alat otomasi untuk teknisi, bukan aplikasi khusus sekolah.
 
-**Status komersial.** Closed-source. Dua cara pakai: Mustaka Cloud (daftar dan masuk di `app.mustaka.id`) dan pasang sendiri (self-host). Demo dan penawaran lewat [info@sekeco.id](mailto:info@sekeco.id).
+**Status komersial.** Closed-source. Dua cara pakai: Mustaka Cloud (masuk di `cloud.mustaka.id`; tidak ada pendaftaran mandiri, akses lewat demo) dan pasang sendiri (self-host). Demo dan penawaran lewat [info@sekeco.id](mailto:info@sekeco.id).
 
 **Audiens**
 
@@ -26,12 +26,11 @@
 
 1. Dalam 10 detik: paham ini apa dan apa manfaatnya.
 2. Dalam 60 detik: percaya produknya nyata dan lengkap (lewat tampilan produk, bukan klaim).
-3. Dalam 3 menit: mendaftar ke Mustaka Cloud atau meminta demo.
+3. Dalam 3 menit: meminta demo.
 
-**CTA utama:** `Mulai sekarang` / `Get started` → `https://app.mustaka.id/register`
-**CTA kedua:** `Minta demo` / `Request a demo` → [info@sekeco.id](mailto:info@sekeco.id)
-**Masuk:** `Masuk` / `Log in` → `https://app.mustaka.id/login`
-**Docs:** `https://app.mustaka.id/docs`
+**CTA utama:** `Minta demo` / `Request a demo` → [info@sekeco.id](mailto:info@sekeco.id). Tidak ada `Mulai sekarang` / daftar: produk closed-source, akses lewat demo.
+**Masuk:** `Masuk` / `Log in` → `https://cloud.mustaka.id/sign-in`
+**Docs:** `/docs` di situs ini (`/en/docs` untuk English)
 
 ---
 
@@ -95,7 +94,7 @@ Situs punya tiga halaman utama ditambah dua halaman utilitas:
 **Sub (ID):** Catat, atur, dan pakai data Anda sendiri: tabel, formulir, persetujuan, tugas, dan laporan dalam satu aplikasi. Anda yang memegang datanya, Anda yang menentukan siapa boleh melihat.
 **Sub (EN):** Record, organise, and use your own data: tables, forms, approvals, tasks, and reports in one app. You hold the data, and you decide who gets to see it.
 
-**CTA:** `Mulai sekarang` · `Minta demo`
+**CTA:** `Minta demo` · `Semua fitur`
 **Visual:** tampilan aplikasi di dalam laptop.
 
 ### Beranda 2: Penjelasan lanjutan
@@ -149,24 +148,24 @@ Situs punya tiga halaman utama ditambah dua halaman utilitas:
 
 | Paket | Untuk | CTA |
 | ----- | ----- | --- |
-| **Cloud** (disorot) | Mulai tanpa memasang apa pun. Kami urus server, pembaruan, dan cadangan. | Mulai sekarang |
+| **Cloud** (disorot) | Mulai tanpa memasang apa pun. Kami urus server, pembaruan, dan cadangan. | Minta demo |
 | **Self-host** | Pasang di server sendiri. Data tidak pernah keluar dari server Anda. | Minta penawaran |
 | **Enterprise** | Banyak unit dalam satu sistem dan kebutuhan khusus. | Hubungi kami |
 
 Catatan di bawah: Harga menyesuaikan kebutuhan. Hubungi info@sekeco.id untuk penawaran.
 
-### Beranda 7: Tanya jawab (grid kartu, semua jawaban terlihat)
+### Beranda 7: Tanya jawab (dropdown besar selebar halaman, satu terbuka sekaligus; jawaban boleh panjang dan bergambar)
 
 Kelompok: Mulai, Data dan privasi, Asisten, Harga. Naskah final ada di komponen `components/home/Questions.tsx`; isinya harus mengikuti bagian 4 dan 6.
 
 ### Beranda 8: CTA penutup
 
-**ID:** Mulai rapikan data Anda hari ini. / Daftar ke Mustaka Cloud, atau minta demo untuk kebutuhan Anda.
-**EN:** Start organising your data today. / Sign up for Mustaka Cloud, or request a demo for your needs.
+**ID:** Mulai rapikan data Anda hari ini. / Minta demo untuk kebutuhan Anda, di Mustaka Cloud atau server sendiri.
+**EN:** Start organising your data today. / Request a demo for your needs, on Mustaka Cloud or your own server.
 
 ### Footer
 
-Sitemap: Produk (modul di halaman Fitur), Platform (Integrasi, Preset, Privasi dan keamanan, Harga), Sumber daya (Docs, Masuk, Daftar), Perusahaan (Kontak, Kebijakan Privasi, Ketentuan Layanan). Pilihan bahasa ID/EN.
+Sitemap: Produk (modul di halaman Fitur), Platform (Integrasi, Preset, Privasi dan keamanan, Harga), Sumber daya (Docs, Masuk), Perusahaan (Kontak, Kebijakan Privasi, Ketentuan Layanan). Pilihan bahasa hanya di navbar.
 
 
 ---
@@ -409,8 +408,7 @@ Sitemap: Produk (modul di halaman Fitur), Platform (Integrasi, Preset, Privasi d
 
 | EN              | ID              | Kapan dipakai                    |
 | --------------- | --------------- | -------------------------------- |
-| Get started     | Mulai sekarang  | Utama: navbar, hero, harga, CTA  |
-| Request a demo  | Minta demo      | Kedua: hero, CTA penutup         |
+| Request a demo  | Minta demo      | Utama: navbar, hero, harga, CTA  |
 | Log in          | Masuk           | Navbar                           |
 | Read the docs   | Baca di Docs    | Halaman Fitur dan Integrasi      |
 | Contact us      | Hubungi kami    | Paket Enterprise, Tanya jawab    |

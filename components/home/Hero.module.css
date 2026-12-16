@@ -177,11 +177,13 @@
   40% { opacity: 1; }
 }
 
+/* a highlight never splits across two lines: it moves down whole */
 .markSoft,
 .markDark {
   padding: 0.04em 0.42em 0.08em;
   border-radius: 0.45em;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .markSoft {
@@ -281,37 +283,69 @@
   font-weight: 500;
 }
 
-.rows i {
+/* workflow: an arrow leads from each step into the next, the last row invites one more */
+.flow {
+  gap: 16px;
+}
+
+.flow span {
+  position: relative;
+}
+
+/* the shaft hangs under a step ... */
+.flow span:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 17px;
+  height: 10px;
+  border-left: 2px solid color-mix(in srgb, var(--muted) 70%, transparent);
+}
+
+/* ... and the head sits on top of the next one */
+.flow span + span::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 13px;
+  border: 5px solid transparent;
+  border-top: 6px solid color-mix(in srgb, var(--muted) 70%, transparent);
+  border-bottom: 0;
+}
+
+.flow svg {
+  flex: none;
+  color: var(--tone-ink, var(--brand));
+}
+
+.flow .add {
+  justify-content: center;
+  border: 1px dashed var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+}
+
+/* integrations: the logos in a row, each on a white plate so it keeps its colours in both themes */
+.apps {
+  display: flex;
+  justify-content: space-between;
+}
+
+.apps span {
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: #e6dfcf;
-  color: #1d2433;
-  font-size: 9px;
-  font-style: normal;
-  font-weight: 600;
+  width: 54px;
+  height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
 }
 
-.rows i[data-tone='2'] { background: #ffd8b5; }
-.rows i[data-tone='3'] { background: #bfe8d2; }
-
-.rows em,
-.kpi em {
-  margin-left: auto;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--ok-soft);
-  color: var(--ok);
-  font-size: 11px;
-  font-style: normal;
-  font-weight: 600;
-}
-
-.rows em[data-st='warn'] {
-  background: var(--warn-soft);
-  color: var(--warn);
+.via {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .inner {
@@ -376,39 +410,6 @@
   font-weight: 500;
 }
 
-.kpi {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-heading);
-  font-size: 22px;
-  letter-spacing: -0.02em;
-}
-
-.kpi em {
-  margin-left: 0;
-  font-family: var(--font-body);
-  letter-spacing: 0;
-}
-
-.bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 5px;
-  height: 46px;
-  margin-top: 6px;
-}
-
-.bars i {
-  flex: 1;
-  border-radius: 4px 4px 2px 2px;
-  background: color-mix(in srgb, var(--tone, var(--brand)) 25%, transparent);
-}
-
-.bars i:last-child {
-  background: var(--tone, var(--brand));
-}
-
 /* white tiles that hang over a card's corner */
 .tile {
   position: absolute;
@@ -459,7 +460,7 @@
   .deco { scale: 0.8; }
 }
 
-/* below this only the customers card stays, tucked into the top left corner and cut by the stage's edge */
+/* below this only the workflow card stays, tucked into the top left corner and cut by the stage's edge */
 @media (max-width: 1100px) {
   .hero {
     --reserve: 0px;
@@ -484,6 +485,12 @@
     left: -46px;
     scale: 1;
     zoom: 0.82;
+  }
+
+  /* the corner peek keeps the three steps; "add a step" would run into the badge */
+  .flow .add,
+  .flow span:nth-child(3)::after {
+    display: none;
   }
 
   .center {
@@ -522,21 +529,6 @@
   .ctas :global(.btn) {
     justify-content: center;
   }
-}
-
-/* a status that changes during the loop: still, only the first shows */
-.swap {
-  display: inline-grid;
-  margin-left: auto;
-}
-
-.swap > * {
-  grid-area: 1 / 1;
-  justify-self: end;
-}
-
-.swap > :last-child {
-  visibility: hidden;
 }
 
 /* ---------- the entrance, once on load; nothing moves under reduced motion */
@@ -592,20 +584,13 @@
   .bl .card { animation-delay: -3.6s; }
   .br .card { animation-delay: -5.2s; }
 
-  /* customers: the highlight walks down the rows, Arif's review turns Active */
-  .rows span {
+  /* workflow: the run walks down the steps, one after another */
+  .flow span:not(.add) {
     animation: row-focus 6s ease-in-out infinite;
   }
 
-  .rows span:nth-child(2) { animation-delay: -4s; }
-  .rows span:nth-child(3) { animation-delay: -2s; }
-
-  .swap > :last-child {
-    visibility: visible;
-  }
-
-  .swap > :first-child { animation: swap-old 6s steps(1) infinite; }
-  .swap > :last-child { animation: swap-new 6s steps(1) infinite; }
+  .flow span:nth-child(2) { animation-delay: -4s; }
+  .flow span:nth-child(3) { animation-delay: -2s; }
 
   .tileCheck {
     animation: tile-pop 6s ease-in-out infinite;
@@ -634,17 +619,14 @@
   .bl .inner { animation-delay: 1.2s; }
   .bl .actions b { animation-delay: 2.4s; }
 
-  /* dashboard: the bars move with the numbers, the shield breathes */
-  .bars i {
-    transform-origin: bottom;
-    animation: wave 2.4s ease-in-out infinite alternate;
+  /* integrations: each app's logo nudges in turn, the plug breathes */
+  .apps svg {
+    animation: tile-pop 6s ease-in-out infinite;
   }
 
-  .bars i:nth-child(2) { animation-delay: -0.4s; }
-  .bars i:nth-child(3) { animation-delay: -0.8s; }
-  .bars i:nth-child(4) { animation-delay: -1.2s; }
-  .bars i:nth-child(5) { animation-delay: -1.6s; }
-  .bars i:nth-child(6) { animation-delay: -2s; }
+  .apps span:nth-child(2) svg { animation-delay: 0.6s; }
+  .apps span:nth-child(3) svg { animation-delay: 1.2s; }
+  .apps span:nth-child(4) svg { animation-delay: 1.8s; }
 
   .tileLock {
     animation: breathe 4s ease-in-out infinite;
@@ -658,18 +640,6 @@
 @keyframes row-focus {
   0%, 30% { background: var(--tone-bg, var(--brand-soft)); box-shadow: inset 0 0 0 1px var(--line-strong); }
   36%, 100% { background: var(--surface-2); box-shadow: none; }
-}
-
-@keyframes swap-old {
-  0% { opacity: 1; }
-  45% { opacity: 0; }
-  95% { opacity: 1; }
-}
-
-@keyframes swap-new {
-  0% { opacity: 0; }
-  45% { opacity: 1; }
-  95% { opacity: 0; }
 }
 
 @keyframes tile-pop {
@@ -696,11 +666,6 @@
   0% { opacity: 0; translate: 0 8px; }
   10%, 86% { opacity: 1; translate: 0 0; }
   96%, 100% { opacity: 0; translate: 0 0; }
-}
-
-@keyframes wave {
-  from { transform: scaleY(0.72); }
-  to { transform: scaleY(1); }
 }
 
 @keyframes breathe {

@@ -1,21 +1,12 @@
 import type { CSSProperties } from 'react';
-import { Icon } from '@/components/Icon';
+import { Icon, type IconName } from '@/components/Icon';
+import { LogoMark } from '@/components/Logo';
 import { L, type Lang } from '@/lib/i18n';
-import { MODULES } from '@/lib/site';
+import { MODULES, type Tone } from '@/lib/site';
 import s from './Mocks.module.css';
 
 // HTML stand-ins for product screenshots. Swap each one for a real screenshot when it arrives.
 // The data is generic on purpose: customers, leave requests, stock, never one industry.
-
-const CUSTOMERS = [
-  { name: 'Rina Wulandari', city: 'Bandung', st: 'active', value: '12.400.000', at: '2m', tone: 1 },
-  { name: 'Arif Rahman', city: 'Surabaya', st: 'review', value: '8.150.000', at: '18m', tone: 2 },
-  { name: 'Citra Lestari', city: 'Jakarta', st: 'active', value: '21.900.000', at: '1h', tone: 3 },
-  { name: 'Dimas Ardiansyah', city: 'Medan', st: 'new', value: '3.200.000', at: '2h', tone: 4 },
-  { name: 'Fitri Nurhaliza', city: 'Makassar', st: 'active', value: '15.750.000', at: '3h', tone: 5 },
-  { name: 'Galih Saputra', city: 'Semarang', st: 'active', value: '6.480.000', at: '5h', tone: 1 },
-  { name: 'Hana Kurnia', city: 'Denpasar', st: 'review', value: '9.900.000', at: '1d', tone: 2 },
-];
 
 const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
 
@@ -28,72 +19,125 @@ function Avatar({ name, tone }: { name: string; tone: number }) {
   return <span className={s.avatar} data-tone={tone}>{initials(name)}</span>;
 }
 
-/** The full app window shown on the laptop in the hero. Sized in em so it scales with its container. */
+/** The full app window shown on the laptop in the hero, drawn after the real Mustaka screens (an icon rail, the
+    menu, the work area, the side panel). It shows the Assistant: asked for a leave form, it proposes a table, a form
+    and an approval flow, and nothing changes until you approve; approved changes land in the draft, because the
+    Assistant never publishes (mustaka.md 3 and 4.9). Sized in em so it scales with its container; the pointer's
+    path in Mocks.module.css is measured on this layout. */
 export function AppWindow({ lang }: { lang: Lang }) {
+  const sessions: { group: string; items: { t: string; on?: boolean }[] }[] = [
+    { group: L(lang, 'Hari ini', 'Today'), items: [
+      { t: L(lang, 'Formulir pengajuan cuti', 'Leave request form'), on: true },
+      { t: L(lang, 'Cari cuti bulan ini', 'Find this month’s leave') },
+    ] },
+    { group: L(lang, 'Minggu ini', 'This week'), items: [
+      { t: L(lang, 'Tabel inventaris kantor', 'Office inventory table') },
+      { t: L(lang, 'Alur pembelian barang', 'Purchase approval flow') },
+      { t: L(lang, 'Ringkas laporan bulanan', 'Sum up the monthly report') },
+    ] },
+  ];
+  const changes: { icon: IconName; t: string; d: string }[] = [
+    { icon: 'solar:database-linear', t: L(lang, 'Tabel Cuti', 'Leave table'), d: L(lang, '5 kolom', '5 columns') },
+    { icon: 'solar:clipboard-list-linear', t: L(lang, 'Formulir Pengajuan cuti', 'Leave request form'), d: L(lang, '5 pertanyaan', '5 questions') },
+    { icon: 'solar:routing-2-linear', t: L(lang, 'Alur persetujuan atasan', 'Manager approval flow'), d: L(lang, '2 langkah', '2 steps') },
+  ];
+  const fields = [L(lang, 'Nama karyawan', 'Employee name'), L(lang, 'Tanggal mulai', 'Start date'), L(lang, 'Tanggal selesai', 'End date'), L(lang, 'Alasan', 'Reason')];
+  const dot = (st: string, t: string) => <span className={s.dotSt} data-st={st}>{t}</span>;
   return (
-    <div className={s.app} data-tone="blue" role="img" aria-label={L(lang,
-      'Tampilan Mustaka: tabel Pelanggan di tengah, detail Rina Wulandari terbuka di kanan dengan riwayat perubahan.',
-      'Mustaka screen: the Customers table in the middle, Rina Wulandari open on the right with her change history.')}>
+    <div className={s.app} role="img" aria-label={L(lang,
+      'Tampilan Mustaka: Asisten AI mengusulkan tabel, formulir, dan alur persetujuan cuti, dan menunggu persetujuan Anda sebelum ada yang berubah.',
+      'Mustaka screen: the AI Assistant proposes a leave table, form, and approval flow, and waits for your approval before anything changes.')}>
+      <nav className={s.rail}>
+        <span className={s.railLogo}><LogoMark /></span>
+        <span className={s.railItem}><Icon name="solar:chart-square-linear" size={18} /></span>
+        <span className={s.railItem}><Icon name="solar:database-linear" size={18} /></span>
+        <span className={s.railItem}><Icon name="solar:routing-2-linear" size={18} /></span>
+        <span className={s.railItem}><Icon name="solar:checklist-minimalistic-linear" size={18} /><em className={s.swap}><span>5</span><span>4</span></em></span>
+        <span className={s.railItem} data-on><Icon name="solar:magic-stick-3-linear" size={18} /></span>
+        <span className={s.railGap} />
+        <span className={s.railItem}><Icon name="solar:history-linear" size={18} /></span>
+        <span className={s.railItem}><Icon name="solar:settings-linear" size={18} /></span>
+        <span className={s.railMe}>D</span>
+      </nav>
+
       <aside className={s.side}>
-        <div className={s.sideOrg}><span className={s.orgDot}>M</span> Mustaka Demo</div>
-        {MODULES.filter((m) => m.slug !== 'access').map((m) => (
-          <span key={m.slug} className={s.sideItem} data-tone={m.tone} data-on={m.slug === 'data' || undefined}>
-            <Icon name={m.icon} size={16} />
-            {L(lang, m.name.id, m.name.en)}
-            {m.slug === 'tasks' && <em className={s.swap}><span>5</span><span>4</span></em>}
-          </span>
+        <div className={s.sideOrg}><span className={s.orgDot}>MD</span><b>Mustaka Demo</b><Icon name="solar:sort-vertical-linear" size={14} /></div>
+        <span className={s.sideNew}><Icon name="solar:add-circle-linear" size={14} />{L(lang, 'Sesi baru', 'New session')}</span>
+        {sessions.map((g) => (
+          <div key={g.group} className={s.sideGroup}>
+            <small>{g.group}</small>
+            {g.items.map((m) => (
+              <span key={m.t} className={s.sideItem} data-on={m.on || undefined}><Icon name="solar:chat-round-line-linear" size={16} /><span>{m.t}</span></span>
+            ))}
+          </div>
         ))}
+        <span className={s.sideFoot}><Icon name="solar:double-alt-arrow-left-linear" size={14} />{L(lang, 'Ciutkan navigasi', 'Collapse menu')}</span>
       </aside>
+
       <div className={s.main}>
         <div className={s.top}>
-          <span className={s.crumb}>{L(lang, 'Data', 'Data')} <i>/</i> <b>{L(lang, 'Pelanggan', 'Customers')}</b></span>
-          <span className={s.search}><Icon name="solar:magnifer-linear" size={14} /> {L(lang, 'Cari apa saja', 'Search anything')} <kbd>⌘K</kbd></span>
+          <span className={s.ghost}><Icon name="solar:sidebar-minimalistic-linear" size={16} /></span>
+          <span className={s.tab}><Icon name="solar:magic-stick-3-linear" size={14} />{L(lang, 'Formulir pengajuan cuti', 'Leave request form')}</span>
+          <span className={s.topActions}>
+            <span className={s.btn}><Icon name="solar:history-linear" size={14} />{L(lang, 'Riwayat', 'History')}</span>
+          </span>
         </div>
-        <div className={s.tabs}>
-          <span data-on>{L(lang, 'Semua', 'All')} <em>248</em></span>
-          <span>{L(lang, 'Perlu ditinjau', 'Needs review')} <em>12</em></span>
-          <span>{L(lang, 'Bulan ini', 'This month')} <em>37</em></span>
-        </div>
-        <div className={s.table}>
-          <div className={s.thead}>
-            <span>{L(lang, 'Nama', 'Name')}</span><span>{L(lang, 'Kota', 'City')}</span><span>Status</span><span>{L(lang, 'Nilai (Rp)', 'Value (IDR)')}</span><span>{L(lang, 'Diubah', 'Edited')}</span>
-          </div>
-          {CUSTOMERS.map((c, i) => (
-            <div key={c.name} className={s.trow} data-on={i === 0 || undefined}>
-              <span className={s.who}><Avatar name={c.name} tone={c.tone} />{c.name}</span>
-              <span>{c.city}</span>
-              {i === 1
-                ? <span className={s.swap}><Status lang={lang} st={c.st} /><Status lang={lang} st="active" /></span>
-                : <span><Status lang={lang} st={c.st} /></span>}
-              {i === 0
-                ? <span className={`${s.num} ${s.editCell}`}><span className={s.swap}><span>{c.value}</span><span>13.150.000</span></span></span>
-                : <span className={s.num}>{c.value}</span>}
-              <span className="muted">{c.at}</span>
+        <div className={s.thread}>
+          <p className={s.msgMe}>{L(lang, 'Buatkan formulir pengajuan cuti untuk karyawan.', 'Make a leave request form for our staff.')}</p>
+          <div className={s.msgBot}>
+            <span className={s.botMark}><Icon name="solar:magic-stick-3-linear" size={14} /></span>
+            <div className={s.botBody}>
+              <p>{L(lang, 'Ini drafnya: 5 pertanyaan, jawaban masuk ke tabel Cuti, lalu atasan diminta menyetujui.', 'Here is a draft: 5 questions, answers go to the Leave table, then the manager is asked to approve.')}</p>
+              <div className={s.proposal}>
+                <span className={s.proposalHead}>{L(lang, 'Usulan perubahan', 'Proposed changes')} <em>3</em></span>
+                {changes.map((c) => (
+                  <span key={c.t} className={s.change}>
+                    <Icon name="solar:add-square-linear" size={14} className={s.plus} />
+                    <span className={s.logo}><Icon name={c.icon} size={14} /></span>
+                    <b>{c.t}</b>
+                    <small>{c.d}</small>
+                  </span>
+                ))}
+                <span className={s.proposalActions}>
+                  <span className={s.btn}><Icon name="solar:pen-linear" size={14} />{L(lang, 'Ubah', 'Edit')}</span>
+                  <span className={`${s.btnDark} ${s.approve}`}>
+                    <Icon name="solar:check-read-linear" size={14} />
+                    <span className={s.swap}><span>{L(lang, 'Setujui', 'Approve')}</span><span>{L(lang, 'Disetujui', 'Approved')}</span></span>
+                  </span>
+                </span>
+              </div>
+              <p className={s.safe}><Icon name="solar:shield-check-linear" size={13} />{L(lang, 'Belum ada yang berubah sampai Anda setuju.', 'Nothing changes until you approve.')}</p>
             </div>
-          ))}
+          </div>
+          <div className={`${s.msgBot} ${s.newLog}`}>
+            <span className={s.botMark}><Icon name="solar:magic-stick-3-linear" size={14} /></span>
+            <p className={s.botBody}>{L(lang, 'Disetujui. Perubahan masuk ke draf, terbitkan kapan Anda siap.', 'Approved. The changes are in your draft; publish whenever you are ready.')}</p>
+          </div>
         </div>
-        <span className={s.appToast}><Icon name="solar:check-circle-bold" size={14} />{L(lang, 'Tersimpan', 'Saved')}</span>
+        <div className={s.composer}>
+          <span>{L(lang, 'Tanya atau minta sesuatu…', 'Ask or request something…')}</span>
+          <Icon name="solar:paperclip-linear" size={14} />
+          <span className={s.send}><Icon name="solar:arrow-up-linear" size={14} /></span>
+        </div>
+        <span className={s.appToast}><Icon name="solar:check-circle-bold" size={14} />{L(lang, 'Usulan disetujui', 'Proposal approved')}</span>
       </div>
+
       <div className={s.panel}>
+        <div className={s.panelBar}><b>{L(lang, 'Pratinjau draf', 'Draft preview')}</b><Icon name="solar:close-linear" size={15} /></div>
         <div className={s.panelHead}>
-          <Avatar name="Rina Wulandari" tone={1} />
-          <span><b>Rina Wulandari</b><small>{L(lang, 'Pelanggan sejak Mar 2024', 'Customer since Mar 2024')}</small></span>
+          <span className={`${s.logo} ${s.logoLg}`}><Icon name="solar:clipboard-list-linear" size={20} /></span>
+          <span>
+            <b>{L(lang, 'Pengajuan cuti', 'Leave request')}</b>
+            <small className={s.swap}>{dot('warn', L(lang, 'Menunggu persetujuan', 'Waiting for approval'))}{dot('ok', L(lang, 'Masuk ke draf', 'In the draft'))}</small>
+          </span>
         </div>
-        <div className={s.panelTabs}><span data-on>{L(lang, 'Ringkasan', 'Summary')}</span><span>{L(lang, 'Terkait', 'Related')}</span><span>{L(lang, 'Riwayat', 'History')}</span></div>
-        <dl className={s.fields}>
-          <dt>Email</dt><dd>rina@contoh.id</dd>
-          <dt>{L(lang, 'Kota', 'City')}</dt><dd>Bandung</dd>
-          <dt>{L(lang, 'Penanggung jawab', 'Owner')}</dt><dd>Dedi K.</dd>
-          <dt>Status</dt><dd><Status lang={lang} st="active" /></dd>
-        </dl>
-        <ul className={s.history}>
-          <li className={s.newLog}><Icon name="solar:pen-new-square-bold-duotone" size={14} />{L(lang, 'Nilai diubah oleh Anda', 'Value changed by you')}<time>{L(lang, 'baru', 'now')}</time></li>
-          <li><Icon name="solar:pen-new-square-bold-duotone" size={14} />{L(lang, 'Status diubah ke Aktif oleh Dedi', 'Status set to Active by Dedi')}<time>2m</time></li>
-          <li><Icon name="solar:check-circle-bold" size={14} />{L(lang, 'Disetujui oleh Sari', 'Approved by Sari')}<time>1h</time></li>
-          <li><Icon name="solar:clipboard-list-bold-duotone" size={14} />{L(lang, 'Masuk lewat formulir', 'Came in through a form')}<time>1d</time></li>
-        </ul>
+        <div className={s.panelTabs}><span data-on>{L(lang, 'Formulir', 'Form')}</span><span>{L(lang, 'Tabel', 'Table')}</span><span>{L(lang, 'Alur', 'Flow')}</span></div>
+        <div className={s.fields}>
+          {fields.map((f) => <label key={f}>{f}<span /></label>)}
+          <span className={s.submitPreview}>{L(lang, 'Kirim pengajuan', 'Send request')}</span>
+        </div>
       </div>
-      {/* a pointer that works the screen: edits a value, saves it, approves a review */}
+      {/* a pointer that works the screen: approves the proposal, then checks the draft */}
       <span className={s.cursor} aria-hidden="true"><Icon name="solar:cursor-bold" size={22} /></span>
     </div>
   );
@@ -123,12 +167,10 @@ export function TableMock({ lang }: { lang: Lang }) {
   );
 }
 
-export function FlowMock({ lang }: { lang: Lang }) {
-  const steps = [
-    { icon: 'solar:clipboard-list-bold-duotone', tone: 'amber', t: L(lang, 'Pengajuan cuti masuk', 'Leave request arrives'), st: 'done' },
-    { icon: 'solar:user-check-rounded-bold-duotone', tone: 'violet', t: L(lang, 'Minta persetujuan atasan', 'Ask the manager to approve'), st: 'run' },
-    { icon: 'solar:letter-linear', tone: 'blue', t: L(lang, 'Kirim email ke karyawan', 'Email the employee'), st: 'wait' },
-  ] as const;
+type Step = { icon: IconName; tone: Tone; t: string; st: 'done' | 'run' | 'wait' };
+
+/** Steps one after another, the first done, the second running, the rest waiting. */
+function Steps({ steps }: { steps: Step[] }) {
   return (
     <div className={`${s.mini} ${s.flow}`}>
       {steps.map((x) => (
@@ -139,6 +181,16 @@ export function FlowMock({ lang }: { lang: Lang }) {
         </div>
       ))}
     </div>
+  );
+}
+
+export function FlowMock({ lang }: { lang: Lang }) {
+  return (
+    <Steps steps={[
+      { icon: 'solar:clipboard-list-bold-duotone', tone: 'amber', t: L(lang, 'Pengajuan cuti masuk', 'Leave request arrives'), st: 'done' },
+      { icon: 'solar:user-check-rounded-bold-duotone', tone: 'violet', t: L(lang, 'Minta persetujuan atasan', 'Ask the manager to approve'), st: 'run' },
+      { icon: 'solar:letter-linear', tone: 'blue', t: L(lang, 'Kirim email ke karyawan', 'Email the employee'), st: 'wait' },
+    ]} />
   );
 }
 
@@ -303,5 +355,156 @@ export function PeopleMock({ lang }: { lang: Lang }) {
       </div>
       <p className={s.dup}><Icon name="solar:users-group-rounded-bold-duotone" size={14} /> {L(lang, '1 kemungkinan data ganda ditemukan', '1 possible duplicate found')} <u>{L(lang, 'Gabungkan', 'Merge')}</u></p>
     </div>
+  );
+}
+
+/* ---------- the questions' illustrations: one small scene per answer */
+
+/** What it is for: the answer's own examples. */
+export function UsesMock({ lang }: { lang: Lang }) {
+  const uses = [
+    { icon: 'solar:users-group-rounded-bold-duotone', tone: 'blue', t: L(lang, 'Pelanggan', 'Customers') },
+    { icon: 'solar:box-bold-duotone', tone: 'amber', t: L(lang, 'Stok', 'Stock') },
+    { icon: 'solar:calendar-bold-duotone', tone: 'green', t: L(lang, 'Cuti karyawan', 'Staff leave') },
+    { icon: 'solar:clipboard-list-bold-duotone', tone: 'violet', t: L(lang, 'Pendaftaran', 'Sign-ups') },
+    { icon: 'solar:wallet-money-bold-duotone', tone: 'pink', t: L(lang, 'Pengajuan dana', 'Expense requests') },
+    { icon: 'solar:add-circle-bold-duotone', tone: 'slate', t: L(lang, 'Dan banyak lagi', 'And much more') },
+  ] as const;
+  return (
+    <div className={`${s.mini} ${s.uses}`}>
+      {uses.map((u) => (
+        <span key={u.t} className={s.use} data-tone={u.tone}><Icon name={u.icon} size={22} />{u.t}</span>
+      ))}
+    </div>
+  );
+}
+
+/** Old data: a spreadsheet comes in, its columns are matched, the rows to fix are flagged. */
+export function ImportMock({ lang }: { lang: Lang }) {
+  const cols = [[L(lang, 'Nama', 'Name'), L(lang, 'Nama', 'Name')], [L(lang, 'Kota', 'City'), L(lang, 'Kota', 'City')], [L(lang, 'No. HP', 'Mobile'), L(lang, 'Telepon', 'Phone')]];
+  return (
+    <div className={`${s.mini} ${s.sheet}`} data-tone="blue">
+      <span className={s.file}><Icon name="solar:file-text-bold-duotone" size={18} /> {L(lang, 'pelanggan.xlsx', 'customers.xlsx')}<em>{L(lang, '248 baris', '248 rows')}</em></span>
+      <div className={s.map}>
+        {cols.map(([a, b]) => (
+          <span key={a + b}><i>{a}</i><Icon name="solar:arrow-right-linear" size={14} /><b>{b}</b><Icon name="solar:check-circle-bold" size={16} className={s.ok} /></span>
+        ))}
+      </div>
+      <p className={s.dup}><Icon name="solar:danger-triangle-bold-duotone" size={14} /> {L(lang, '2 baris perlu diperbaiki', '2 rows need fixing')} <u>{L(lang, 'Lihat', 'Show')}</u></p>
+    </div>
+  );
+}
+
+/** Where the data lives: your server or Mustaka Cloud, backed up every day. */
+export function WhereMock({ lang }: { lang: Lang }) {
+  return (
+    <div className={`${s.mini} ${s.where}`}>
+      <span className={s.place} data-tone="violet"><Icon name="solar:server-square-bold-duotone" size={30} /><b>{L(lang, 'Server sendiri', 'Your own server')}</b></span>
+      <span className={s.or}>{L(lang, 'atau', 'or')}</span>
+      <span className={s.place} data-tone="blue"><Icon name="solar:cloud-bold-duotone" size={30} /><b>Mustaka Cloud</b></span>
+      <p className={s.note}><Icon name="solar:shield-check-bold-duotone" size={14} /> {L(lang, 'Cadangan otomatis setiap hari', 'Backed up automatically every day')}</p>
+    </div>
+  );
+}
+
+/** AI is optional: the switch is off and everything else keeps working. */
+export function AiOffMock({ lang }: { lang: Lang }) {
+  const rest = MODULES.filter((m) => m.slug !== 'assistant').slice(0, 4);
+  return (
+    <div className={`${s.mini} ${s.sheet}`} data-tone="indigo">
+      <div className={s.setting}>
+        <Icon name="solar:magic-stick-3-bold-duotone" size={20} />
+        <span><b>{L(lang, 'Asisten AI', 'AI Assistant')}</b><small>{L(lang, 'Mati untuk semua orang', 'Off for everyone')}</small></span>
+        <i className={s.switch} />
+      </div>
+      <div className={s.running}>
+        {rest.map((m) => (
+          <span key={m.slug} data-tone={m.tone}><Icon name={m.icon} size={16} />{L(lang, m.name.id, m.name.en)}<Icon name="solar:check-circle-bold" size={14} className={s.ok} /></span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** The price: three ways to run it, each priced on request. */
+export function PriceMock({ lang }: { lang: Lang }) {
+  const plans = [
+    { icon: 'solar:cloud-bold-duotone', tone: 'blue', t: 'Cloud' },
+    { icon: 'solar:server-square-bold-duotone', tone: 'violet', t: 'Self-host' },
+    { icon: 'solar:buildings-2-bold-duotone', tone: 'orange', t: 'Enterprise' },
+  ] as const;
+  return (
+    <div className={`${s.mini} ${s.sheet}`} data-tone="amber">
+      {plans.map((p) => (
+        <span key={p.t} className={s.plan} data-tone={p.tone}><Icon name={p.icon} size={20} /><b>{p.t}</b><em>{L(lang, 'Minta penawaran', 'Request a quote')}</em></span>
+      ))}
+    </div>
+  );
+}
+
+/** What Mustaka is: the scattered spreadsheet, chat and monthly report, brought into one place. */
+export function TogetherMock({ lang }: { lang: Lang }) {
+  const loose = [
+    { icon: 'brand:google-sheets', tone: 'green', t: 'Spreadsheet', r: '-6deg' },
+    { icon: 'logos:whatsapp-icon', tone: 'green', t: L(lang, 'Persetujuan di chat', 'Approvals in chat'), r: '4deg' },
+    { icon: 'brand:google-docs', tone: 'blue', t: L(lang, 'Laporan bulanan', 'Monthly report'), r: '-3deg' },
+  ] as const;
+  const one = [L(lang, 'Data', 'Data'), L(lang, 'Persetujuan', 'Approvals'), L(lang, 'Laporan', 'Reports')];
+  return (
+    <div className={`${s.mini} ${s.together}`}>
+      <div className={s.loose}>
+        {loose.map((x) => (
+          <span key={x.t} data-tone={x.tone} style={{ rotate: x.r }}><Icon name={x.icon} size={18} />{x.t}</span>
+        ))}
+      </div>
+      <Icon name="solar:arrow-right-linear" size={22} className={s.into} />
+      <div className={s.one}>
+        <b><LogoMark className={s.oneMark} /> Mustaka</b>
+        {one.map((t) => <span key={t}>{t}<Icon name="solar:check-circle-bold" size={14} className={s.ok} /></span>)}
+      </div>
+    </div>
+  );
+}
+
+/** One app on a laptop, a tablet and a phone, drawn like the hero's screen: the laptop shows the rail, the menu and
+    the table; the tablet the table alone; the phone the rows as cards. The devices overlap like a product shot and
+    are sized in container units, so the set scales as one on any screen. The second row turns from review to
+    active on all three at once: the same data, current everywhere. */
+export function DevicesMock() {
+  const rows = (n: number) => ['ok', 'warn', 'ok', 'new', 'ok', 'ok', 'ok'].slice(0, n).map((st, i) => <i key={i} data-st={st} />);
+  return (
+    <div className={`${s.mini} ${s.devices}`}>
+      <div className={s.laptop}>
+        <div className={s.bezel}>
+          <div className={s.scr}>
+            <span className={s.dRail}><b /></span>
+            <span className={s.dSide}><b /><b data-on /><b /><b /><b /></span>
+            <span className={s.dMain}><span className={s.dBar} /><span className={s.dRows}>{rows(7)}</span></span>
+          </div>
+        </div>
+        <span className={s.base} />
+      </div>
+      <div className={s.tablet}>
+        <div className={s.bezel}>
+          <div className={s.scr}><span className={s.dMain}><span className={s.dBar} /><span className={s.dRows}>{rows(7)}</span></span></div>
+        </div>
+      </div>
+      <div className={s.phoneDevice}>
+        <div className={s.bezel}>
+          <div className={s.scr}><span className={s.dMain}><span className={s.dBar} /><span className={s.dRows} data-cards>{rows(4)}</span></span></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** How to start: ask for a demo, see it for your needs, then run it on the cloud or your own server. */
+export function StartMock({ lang }: { lang: Lang }) {
+  return (
+    <Steps steps={[
+      { icon: 'solar:letter-bold-duotone', tone: 'amber', t: L(lang, 'Minta demo', 'Request a demo'), st: 'done' },
+      { icon: 'solar:presentation-graph-bold-duotone', tone: 'violet', t: L(lang, 'Demo sesuai kebutuhan Anda', 'A demo for your needs'), st: 'run' },
+      { icon: 'solar:rocket-2-bold-duotone', tone: 'blue', t: L(lang, 'Mulai di Cloud atau server sendiri', 'Start on the cloud or your own server'), st: 'wait' },
+    ]} />
   );
 }

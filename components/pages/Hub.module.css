@@ -141,11 +141,15 @@
   white-space: nowrap;
 }
 
-/* on a phone the map becomes four cards: the branch on top, its data as chips */
+/* on a phone the map becomes a tree: a trunk drops from Mustaka, an elbow runs into each branch card,
+   and a short line leads to its data. A bright pulse still travels outwards along every line. */
 @media (max-width: 760px) {
   .board {
+    --trunk: 28px; /* the trunk's x inside the board */
+    --elbow: 33px; /* the spoke's centre inside its card */
+    --gap: 14px;
     display: grid;
-    gap: 10px;
+    gap: var(--gap);
     aspect-ratio: auto;
     padding: 16px;
     border-radius: 22px;
@@ -162,31 +166,102 @@
   }
 
   .core {
-    justify-self: center;
-    margin-bottom: 6px;
+    justify-self: start;
   }
 
   .branch {
+    position: relative;
     display: grid;
-    gap: 8px;
+    gap: 10px;
+    margin-left: 26px;
     padding: 12px;
     border: 1px solid var(--line);
     border-radius: 18px;
     background: var(--surface);
   }
 
+  /* trunk: from the box above down past this card; the last one stops at its own elbow */
+  .branch::before,
+  .branch::after,
+  .kids::before {
+    content: '';
+    position: absolute;
+    background:
+      linear-gradient(var(--dir, 180deg), transparent, var(--tone), transparent) no-repeat,
+      color-mix(in srgb, var(--tone) 45%, transparent);
+    background-size: var(--pulse, 2px 36px);
+    background-position: var(--from, 0 -36px);
+  }
+
+  .branch::before {
+    top: calc(-1 * var(--gap) - 1px);
+    bottom: -1px;
+    left: calc(var(--trunk) - 42px - 1px); /* 16 board padding + 26 margin */
+    width: 2px;
+  }
+
+  .branch:last-child::before {
+    bottom: auto;
+    height: calc(var(--gap) + var(--elbow) + 2px);
+  }
+
+  .branch::after {
+    --dir: 90deg;
+    --pulse: 24px 2px;
+    --from: -24px 0;
+    top: var(--elbow);
+    left: calc(var(--trunk) - 42px);
+    width: calc(42px - var(--trunk) + 13px); /* through the card's padding, up to the spoke */
+    height: 2px;
+  }
+
   .spoke {
     justify-self: start;
   }
 
+  /* the branch's data hangs off a short line under the spoke */
   .kids {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+    padding-left: 18px;
+  }
+
+  .kids::before {
+    top: -10px;
+    bottom: 18px;
+    left: 6px;
+    width: 2px;
   }
 
   .kids .node {
     box-shadow: none;
     background: var(--surface-2);
   }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .branch::before,
+  .kids::before {
+    animation: drop 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  .branch::after {
+    animation: across 2.8s cubic-bezier(0.45, 0, 0.55, 1) 0.9s infinite;
+  }
+
+  .kids::before {
+    animation-delay: 1.4s;
+  }
+}
+
+@keyframes drop {
+  0% { background-position: 0 -36px, 0 0; }
+  60%, 100% { background-position: 0 calc(100% + 36px), 0 0; }
+}
+
+@keyframes across {
+  0% { background-position: -24px 0, 0 0; }
+  50%, 100% { background-position: calc(100% + 24px) 0, 0 0; }
 }

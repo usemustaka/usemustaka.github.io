@@ -1,12 +1,12 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { privacyPoints } from '@/components/home/Home';
-import c from '@/components/home/Cta.module.css';
 import h from '@/components/home/Hero.module.css';
 import home from '@/components/home/Home.module.css';
 import { Icon, type IconName } from '@/components/Icon';
 import { L, href, type Lang } from '@/lib/i18n';
 import { LINKS, type Tone } from '@/lib/site';
 import s from './Privacy.module.css';
+import c from './PrivacyStage.module.css';
 
 /** Privacy and security: where the data lives, who sees what, and how it stays safe on Cloud, Self-host, and Enterprise. */
 export function Privacy({ lang }: { lang: Lang }) {
@@ -119,7 +119,7 @@ function Access({ lang }: { lang: Lang }) {
           <p className={s.fine}>{L(lang, 'Aturannya dijaga di database, bukan hanya disembunyikan di layar.', 'The rules are enforced in the database, not just hidden on screen.')}</p>
         </div>
 
-        {/* wrapped: the scroll reveal sets animation: none on the block it reveals, which would stop the demo */}
+        {/* wrapped: the scroll reveal's blur and lift land on this box, not on the demo itself */}
         <div>
           <figure className={s.demo} aria-label={L(lang, 'Tabel yang sama dilihat oleh tiga peran', 'The same table seen by three roles')}>
             <div className={s.roles} role="presentation">
@@ -167,7 +167,7 @@ function Modes({ lang }: { lang: Lang }) {
         L(lang, 'Cadangan setiap hari: 7 harian, 4 mingguan, 6 bulanan.', 'Daily backups: 7 daily, 4 weekly, 6 monthly.'),
         L(lang, 'Verifikasi dua langkah dan kendali perangkat yang masuk.', 'Two-step verification and control over signed-in devices.'),
       ],
-      cta: L(lang, 'Mulai sekarang', 'Get started'), url: LINKS.register, visual: <CloudVisual />,
+      cta: L(lang, 'Minta demo', 'Request a demo'), url: LINKS.demo, visual: <CloudVisual />,
     },
     {
       id: 'self-host', tone: 'green', icon: 'solar:server-square-bold-duotone', name: 'Self-host',
