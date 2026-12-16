@@ -252,12 +252,8 @@
 }
 
 .menuFoot a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--brand);
+  --arrow: 16px; /* the .link underline stops before this arrow */
   font-size: 0.875rem;
-  font-weight: 600;
 }
 
 .iconBtn {

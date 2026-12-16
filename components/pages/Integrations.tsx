@@ -112,7 +112,7 @@ export function Integrations({ lang }: { lang: Lang }) {
         </ol>
         <div className={s.foot}>
           <p className="muted"><Icon name="solar:shield-check-bold-duotone" size={18} /> {L(lang, 'Mustaka otomatis menolak koneksi ke jaringan internal Anda, jadi alur kerja tidak bisa dipakai untuk mengintip sistem lain.', 'Mustaka automatically blocks connections to your internal network, so a flow cannot be used to peek into other systems.')}</p>
-          <a className="link" href={LINKS.docs}>{L(lang, 'Panduan lengkap di Docs', 'Full guide in the docs')} <Icon name="solar:arrow-right-up-linear" size={16} /></a>
+          <a className="link" href={href(lang, 'docs/getting-started')}>{L(lang, 'Panduan lengkap di Docs', 'Full guide in the docs')} <Icon name="solar:arrow-right-linear" size={18} /></a>
         </div>
       </div>
     </section>

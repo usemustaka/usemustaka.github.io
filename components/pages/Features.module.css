@@ -23,11 +23,18 @@
   background: var(--surface);
   font-size: 0.925rem;
   font-weight: 600;
-  transition: border-color 0.15s;
+  transition: background-color 0.2s, box-shadow 0.25s, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), scale 0.2s;
 }
 
+/* soft hover, as everywhere: a faint tint and a small lift, never a hard outline */
 .jump a:hover {
-  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--ink) 4%, var(--surface));
+  box-shadow: 0 12px 26px -18px rgb(12 15 22 / 0.4);
+  transform: translateY(-2px); /* transform, not translate: the scroll reveal owns translate */
+}
+
+.jump a:active {
+  scale: 0.97;
 }
 
 .jump svg {

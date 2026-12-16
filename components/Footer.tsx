@@ -5,17 +5,18 @@ import s from './Footer.module.css';
 import { Icon, type IconName } from './Icon';
 import { LogoMark } from './Logo';
 
-// the product's own icons scattered across the board, each with a spot and a tilt
-const TILES: { icon?: IconName; tone?: Tone; text?: string; x: string; y: string; r: string }[] = [
-  { text: '02.00', x: '12%', y: '4%', r: '-12deg' },
-  { icon: 'solar:chat-round-dots-bold-duotone', tone: 'indigo', x: '1%', y: '42%', r: '-6deg' },
+// the product's own icons and the services it connects to, scattered across the board, each with a spot and a tilt
+// (phones show the first eight, so the logos come early)
+const TILES: { icon: IconName; tone?: Tone; x: string; y: string; r: string }[] = [
+  { icon: 'brand:google-sheets', x: '12%', y: '4%', r: '-12deg' },
+  { icon: 'logos:whatsapp-icon', x: '1%', y: '42%', r: '-6deg' },
   { icon: 'solar:check-circle-bold', tone: 'green', x: '11%', y: '70%', r: '12deg' },
   { icon: 'solar:clock-circle-bold-duotone', tone: 'amber', x: '27%', y: '40%', r: '6deg' },
   { icon: 'solar:shield-keyhole-bold-duotone', tone: 'teal', x: '40%', y: '8%', r: '0deg' },
   { icon: 'solar:pie-chart-2-bold-duotone', tone: 'pink', x: '50%', y: '62%', r: '-8deg' },
-  { icon: 'solar:calendar-bold-duotone', tone: 'orange', x: '61%', y: '6%', r: '-6deg' },
+  { icon: 'brand:google-docs', x: '61%', y: '6%', r: '-6deg' },
   { icon: 'solar:magic-stick-3-bold-duotone', tone: 'violet', x: '70%', y: '48%', r: '9deg' },
-  { icon: 'solar:qr-code-bold-duotone', tone: 'slate', x: '82%', y: '10%', r: '5deg' },
+  { icon: 'logos:telegram', x: '82%', y: '10%', r: '5deg' },
   { icon: 'solar:database-bold-duotone', tone: 'blue', x: '90%', y: '58%', r: '-10deg' },
 ];
 
@@ -87,7 +88,7 @@ export function Footer({ lang, page }: { lang: Lang; page: string }) {
         <div className={`container ${s.tiles}`} aria-hidden="true" data-stagger>
           {TILES.map((t, i) => (
             <span key={i} className={s.tile} data-tone={t.tone} style={{ '--x': t.x, '--y': t.y, '--r': t.r } as CSSProperties}>
-              {t.icon ? <Icon name={t.icon} size={40} /> : <b>{t.text}</b>}
+              <Icon name={t.icon} size={40} />
             </span>
           ))}
         </div>
