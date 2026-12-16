@@ -1,21 +1,12 @@
-import type { Metadata } from 'next';
 import { Home } from '@/components/home/Home';
 import { SitePage } from '@/components/Shell';
 import type { Lang } from '@/lib/i18n';
-import { featuresMeta, homeMeta, legalMeta, privacyMeta, privacyPolicyMeta } from '@/lib/meta';
 import { Features } from './Features';
 import { LegalPage } from './LegalPage';
 import { Privacy } from './Privacy';
 
+export { pageMeta } from '@/lib/meta';
 export const SUBPAGES = ['features', 'privacy', 'privacy-policy', 'legal'];
-
-export function pageMeta(lang: Lang, page: string): Metadata {
-  if (page === 'features') return featuresMeta(lang);
-  if (page === 'privacy') return privacyMeta(lang);
-  if (page === 'privacy-policy') return privacyPolicyMeta(lang);
-  if (page === 'legal') return legalMeta(lang);
-  return homeMeta(lang);
-}
 
 function Body({ lang, page }: { lang: Lang; page: string }) {
   if (page === 'features') return <Features lang={lang} />;

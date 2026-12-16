@@ -51,6 +51,12 @@ Indonesian stays at `/`, English at `/en/` (switch in `lib/i18n.ts` if that chan
 
 **Features:** each module has a benefit line, three "how it works" steps, a mock, related presets, and a "Read the docs" link; then the integrations section (`#integrations`: built in, connects through HTTP or Webhook, how to connect); then the presets. No separate Integrations page and no feature catalogue section.
 
+## SEO
+
+- Titles, descriptions, and the share-image text of every page live in one table, `lib/meta.ts` (`PAGES`); it also sets canonical, hreflang (id, en, x-default), Open Graph, and the large Twitter card.
+- Share images: `app/og/[lang]/[file]/route.tsx` draws `/og/<lang>/<page>.png` (1200 × 630) at build time; its fonts come from Google Fonts during the build. The docs draw their own under `/og/docs/`.
+- `app/sitemap.ts` lists every product and docs page with its other language; `app/robots.ts` points to it. The home page carries JSON-LD (Organization, WebSite, SoftwareApplication) from `components/Shell.tsx`.
+
 ## Links
 
 - Docs: `https://app.mustaka.id/docs`

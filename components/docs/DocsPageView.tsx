@@ -59,11 +59,20 @@ export function docsParams(lang: Locale) {
 }
 
 export function docsPageMetadata(lang: Locale, slug: string[] | undefined): Metadata {
-  if (!slug?.length) return {};
+  // the same page in each language: /docs/... in Indonesian, /en/docs/... in English (trailing slash: the export's form)
+  const path = ['/docs', ...(slug ?? [])].join('/') + '/';
+  const alternates = {
+    canonical: localizeHref(path, lang),
+    languages: { id: path, en: localizeHref(path, 'en'), 'x-default': path },
+  };
+  if (!slug?.length) return { alternates };
   const page = findPage(lang, slug);
+  const image = getPageImageUrl(page).url;
   return {
     title: page.data.title,
     description: page.data.description,
-    openGraph: { images: getPageImageUrl(page).url },
+    alternates,
+    openGraph: { type: 'article', siteName: 'Mustaka', url: alternates.canonical, images: image },
+    twitter: { card: 'summary_large_image', images: image },
   };
 }
