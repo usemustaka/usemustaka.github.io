@@ -114,7 +114,7 @@ export function Features({ lang }: { lang: Lang }) {
       <section className={s.hero}>
         <div className="container">
           <div className="head">
-            <span className="eyebrow">{L(lang, 'Fitur', 'Features')}</span>
+            <span className="eyebrow" data-tone="indigo"><Icon name="solar:widget-5-bold-duotone" size={18} /> {L(lang, 'Fitur', 'Features')}</span>
             <h1 className="h-page">{L(lang, 'Semua yang Anda butuhkan untuk mengelola data dan pekerjaan.', 'Everything you need to run your data and your work.')}</h1>
             <p className="lead">{L(lang, 'Setiap bagian Mustaka, cara kerjanya, dan contoh siap pakai untuk memulai.', 'Every part of Mustaka, how it works, and ready-made examples to start from.')}</p>
           </div>
@@ -133,7 +133,7 @@ export function Features({ lang }: { lang: Lang }) {
           <section key={m.slug} id={m.slug} className={`${s.feature} ${i % 2 ? 'section--soft' : ''}`}>
             <div className={`container ${s.row}`} data-flip={i % 2 || undefined}>
               <div className={s.text}>
-                <span className={s.name}><span className={s.nameIcon} data-tone={m.tone}><Icon name={m.icon} size={20} /></span>{L(lang, m.name.id, m.name.en)}</span>
+                <span className="eyebrow" data-tone={m.tone}><Icon name={m.icon} size={18} /> {L(lang, m.name.id, m.name.en)}</span>
                 <h2>{x.benefit}</h2>
                 <ol className={s.steps}>
                   {x.steps.map((step, n) => (
@@ -158,7 +158,7 @@ export function Features({ lang }: { lang: Lang }) {
       <section className="section" id="presets">
         <div className="container">
           <div className="head">
-            <span className="eyebrow">{L(lang, 'Preset', 'Presets')}</span>
+            <span className="eyebrow" data-tone="violet"><Icon name="solar:layers-minimalistic-bold-duotone" size={18} /> {L(lang, 'Preset', 'Presets')}</span>
             <h2 className="h-section">{L(lang, 'Mulai dari contoh yang sudah jalan.', 'Start from an example that already works.')}</h2>
             <p className="lead">{L(lang, 'Preset membawa tabel, peran, alur, formulir, dan dasbor sekaligus. Setelah dipasang, semuanya bebas Anda ubah, dan preset bisa digabung.', 'A preset brings tables, roles, flows, forms, and dashboards in one go. Once installed, you can change everything, and presets can be combined.')}</p>
           </div>

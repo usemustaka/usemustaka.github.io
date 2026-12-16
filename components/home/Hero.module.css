@@ -260,9 +260,7 @@
   font-weight: 600;
 }
 
-.cardHead svg {
-  color: var(--tone, var(--brand));
-}
+
 
 .padLeft {
   padding-left: 46px;
@@ -315,7 +313,7 @@
 
 .flow svg {
   flex: none;
-  color: var(--tone-ink, var(--brand));
+  color: var(--app);
 }
 
 .flow .add {
@@ -381,22 +379,21 @@
   margin-top: 8px;
 }
 
+/* buttons in the cards follow the laptop screen: squared corners, the logo's ink, or a plain outline */
 .actions b,
 .actions u {
-  padding: 5px 12px;
-  border-radius: 999px;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 0.45em;
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
 }
 
 .actions b {
-  background: var(--tone, var(--brand));
-  color: var(--tone-on, var(--brand-ink));
-}
-
-.actions u {
-  border: 1px solid var(--line-strong);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .ask {
@@ -422,7 +419,7 @@
   border-radius: 20px;
   background: var(--surface);
   box-shadow: 0 16px 30px -12px rgb(12 15 22 / 0.35);
-  color: var(--tone, var(--brand));
+  color: var(--tone-ink, var(--brand));
 }
 
 .tileCheck { left: 48px; bottom: -46px; rotate: 9deg; color: var(--ok); }
@@ -638,7 +635,7 @@
 }
 
 @keyframes row-focus {
-  0%, 30% { background: var(--tone-bg, var(--brand-soft)); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  0%, 30% { background: color-mix(in srgb, var(--ink) 7%, var(--surface)); box-shadow: inset 0 0 0 1px var(--line-strong); }
   36%, 100% { background: var(--surface-2); box-shadow: none; }
 }
 
@@ -672,8 +669,11 @@
   50% { scale: 1.06; }
 }
 
-/* tones */
-.cardHead svg,
+/* icons inside a card follow the laptop screen, in the theme's ink; the tiles hanging outside the cards keep their tone */
+.cardHead svg {
+  color: var(--app);
+}
+
 .tile {
   color: var(--tone-ink, var(--brand));
 }

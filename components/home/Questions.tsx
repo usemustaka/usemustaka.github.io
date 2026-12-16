@@ -138,7 +138,7 @@ export function Questions({ lang }: { lang: Lang }) {
       <div className="container">
         <div className={s.head}>
           <div className={s.intro}>
-            <span className="eyebrow">{L(lang, 'Tanya jawab', 'Questions')}</span>
+            <span className="eyebrow" data-tone="orange"><Icon name="solar:question-circle-bold-duotone" size={18} /> {L(lang, 'Tanya jawab', 'Questions')}</span>
             <h2 className="h-section">{L(lang, 'Yang sering ditanyakan.', 'What people ask us.')}</h2>
             <p className="lead">{L(lang, 'Tidak menemukan jawabannya? Kami senang membantu.', 'Not finding your answer? We are happy to help.')}</p>
           </div>

@@ -17,6 +17,7 @@
   --brand-soft: #eef0f3;
   --ok: #18794e;
   --ok-soft: #e6f6ee;
+  --app: #059669; /* the product's own default accent, emerald: icons in tiles inside the mocks */
   --warn: #a35200;
   --warn-soft: #fff1e0;
   --danger: #c4302b;
@@ -57,6 +58,7 @@
   --brand-soft: rgb(238 240 243 / 0.08);
   --ok: #4cc38a;
   --ok-soft: rgb(76 195 138 / 0.14);
+  --app: #34d399;
   --warn: #f0a04b;
   --warn-soft: rgb(240 160 75 / 0.14);
   --danger: #ff6b66;
@@ -457,10 +459,8 @@ html.reveal [data-reveal][data-in] {
 [data-tone='teal'] { --tone: #0d9488; }
 [data-tone='slate'] { --tone: #64748b; }
 
+/* a tone colours icons and small marks only; the corner glow stays the theme's own ink (REDESIGN.md, Product mocks) */
 [data-tone] {
-  /* redeclared here: a custom property resolves var() where it is declared, so the glow must be built on the
-     element that carries the tone */
-  --glow: radial-gradient(85% 75% at 100% 0%, color-mix(in srgb, var(--tone) 18%, transparent), transparent 70%);
   --tone-on: #ffffff; /* text on a solid tone */
   --tone-ink: var(--tone);
   --tone-bg: color-mix(in srgb, var(--tone) 13%, var(--surface));

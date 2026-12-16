@@ -143,6 +143,8 @@
   flex-direction: column;
   gap: 0.1em;
   padding: 0.6em 0.55em;
+  min-width: 0;
+  overflow: hidden;
   border-right: 1px solid var(--line);
   background: var(--surface-2);
   font-size: 0.86em;
@@ -157,8 +159,11 @@
 
 .sideOrg b {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
   font-weight: 600;
   white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .sideOrg svg {
@@ -179,6 +184,7 @@
 
 .sideGroup {
   display: grid;
+  min-width: 0;
   gap: 0.1em;
   margin-top: 0.7em;
 }
@@ -194,15 +200,20 @@
   align-items: center;
   gap: 0.55em;
   padding: 0.42em 0.55em;
+  min-width: 0;
   border-radius: 0.45em;
   white-space: nowrap;
 }
 
 .sideItem svg {
+  flex: none;
   color: var(--muted);
 }
 
+/* a title too long for the menu ends in an ellipsis, as the real app does */
 .sideItem span {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -354,7 +365,7 @@
 .dotSt[data-st='review']::before { background: var(--warn); }
 .dotSt[data-st='new']::before { background: #6366f1; }
 
-/* the Approve button: keeps its dark face, a ring shows the click */
+/* the Approve button: keeps its dark face; the click is one press, in step with the pointer */
 .approve {
   border-radius: 0.45em;
 }
@@ -414,6 +425,7 @@
 
 /* the side panel */
 .panel {
+  position: relative;
   display: flex;
   flex-direction: column;
   border-left: 1px solid var(--line);
@@ -459,6 +471,12 @@
   color: var(--muted);
 }
 
+/* the status swaps in place: both states share one grid cell, not a row */
+.panelHead small.swap {
+  display: grid;
+  justify-items: start;
+}
+
 .panelHead small i {
   font-style: normal;
   opacity: 0.6;
@@ -488,7 +506,7 @@
 
 .fields {
   display: grid;
-  gap: 0.7em;
+  gap: 0.6em;
   padding: 0.9em;
 }
 
@@ -507,6 +525,40 @@
   border: 1px solid var(--line);
   border-radius: 0.5em;
   font-weight: 400;
+}
+
+/* the placeholder, and the control's own icon at the end: the dropdown's arrow, the date's calendar */
+.fields label span em {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-style: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fields label span svg {
+  flex: none;
+  color: var(--muted);
+}
+
+/* the reason is a text area: taller, the placeholder on top, a resize grip in the corner */
+.fields label span[data-kind='area'] {
+  position: relative;
+  align-items: flex-start;
+  height: 4.4em;
+  padding-top: 0.55em;
+}
+
+.fields label span[data-kind='area']::after {
+  content: '';
+  position: absolute;
+  right: 0.3em;
+  bottom: 0.3em;
+  width: 0.6em;
+  height: 0.6em;
+  background: linear-gradient(135deg, transparent 45%, var(--line-strong) 45% 55%, transparent 55% 70%, var(--line-strong) 70% 80%, transparent 80%);
 }
 
 /* the assistant: a new-session button in the menu, the conversation, the proposal card, the composer */
@@ -528,6 +580,7 @@
 }
 
 .thread {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -660,6 +713,90 @@
   flex: 1;
 }
 
+/* the field holds the placeholder and the typed request in one cell */
+.field {
+  display: grid;
+  min-width: 0;
+}
+
+.field > * {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.typing {
+  display: none;
+  color: var(--ink);
+}
+
+/* empty states: the new chat and the draft panel before anything is proposed. Still (reduced motion) they stay
+   hidden, since the finished conversation shows; in motion they cover their area until the first step lands. */
+.empty {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  place-content: center;
+  justify-items: center;
+  gap: 0.45em;
+  padding: 2em;
+  background: var(--surface);
+  text-align: center;
+}
+
+.empty b {
+  font-size: 1.12em;
+  font-weight: 600;
+}
+
+.empty small {
+  max-width: 24em;
+  color: var(--muted);
+  font-size: 0.95em;
+}
+
+.emptyMark {
+  display: grid;
+  place-items: center;
+  width: 2.6em;
+  height: 2.6em;
+  margin-bottom: 0.35em;
+  border: 1px solid var(--line);
+  border-radius: 0.75em;
+  color: var(--app);
+}
+
+/* the panel's empty state sits under its bar */
+.panelEmpty {
+  top: 3em;
+}
+
+/* the Assistant thinking: a label and three dots */
+.thinking {
+  display: none !important;
+}
+
+.dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  padding-top: 0.2em;
+  color: var(--muted);
+}
+
+.dots i {
+  width: 0.32em;
+  height: 0.32em;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.dots i:first-of-type {
+  margin-left: 0.2em;
+}
+
 .send {
   display: grid;
   place-items: center;
@@ -776,27 +913,21 @@
   position: absolute;
   right: 10px;
   bottom: -22px;
+  /* the same toast as the laptop's (.appToast): a squared dark chip, a green check, one plain line */
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: 999px;
+  gap: 0.5em;
+  padding: 0.55em 1em;
+  border-radius: 0.6em;
   background: var(--ink);
   color: var(--bg);
-  font-size: 12px;
-  font-weight: 600;
-  box-shadow: var(--shadow);
+  font-weight: 500;
 }
 
 .toast svg {
   color: var(--ok);
 }
 
-.toast u {
-  margin-left: 4px;
-  text-decoration: none;
-  opacity: 0.7;
-}
 
 /* flow */
 .flow {
@@ -833,8 +964,9 @@
   width: 30px;
   height: 30px;
   border-radius: 9px;
-  background: var(--tone-bg, var(--brand-soft));
-  color: var(--tone, var(--brand));
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--app); /* an icon in a tile wears the app's emerald */
 }
 
 .nodeDot {
@@ -848,6 +980,99 @@
 .node[data-st='done'] .nodeDot { background: var(--ok); }
 .node[data-st='run'] { border-color: var(--tone, var(--brand)); }
 .node[data-st='run'] .nodeDot { background: var(--tone, var(--brand)); box-shadow: 0 0 0 4px var(--tone-bg, var(--brand-soft)); }
+
+/* flow canvas: nodes at percent positions over an SVG of links in the same 0 to 100 space */
+.canvas {
+  container-type: inline-size;
+}
+
+.board {
+  position: relative;
+  height: 200px;
+}
+
+.links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.links path {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.live {
+  stroke: color-mix(in srgb, var(--ink) 45%, transparent);
+  stroke-dasharray: 5 4;
+}
+
+.idle {
+  stroke: var(--line-strong);
+  stroke-dasharray: 2 4;
+}
+
+.tall {
+  display: none;
+}
+
+.cnode {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 18px -12px rgb(12 15 22 / 0.35);
+  font-weight: 600;
+  white-space: nowrap;
+  translate: -50% -50%;
+}
+
+.cnode svg {
+  flex: none;
+  color: var(--app);
+}
+
+.cnode small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.cnode[data-id='form'] { --x: 16; --y: 50; }
+.cnode[data-id='boss'] { --x: 46; --y: 50; border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 10%, transparent), 0 8px 18px -12px rgb(12 15 22 / 0.35); }
+.cnode[data-id='ok'] { --x: 80; --y: 24; }
+.cnode[data-id='no'] { --x: 80; --y: 76; color: var(--muted); }
+.cnode[data-id='no'] svg { color: var(--muted); }
+
+/* the approved node's status: a ring that fills green when the run reaches it */
+.tick {
+  width: 12px;
+  height: 12px;
+  margin-left: 2px;
+  border: 1.5px solid var(--ok);
+  border-radius: 999px;
+  background: var(--ok);
+}
+
+/* narrow card: the tree stands up, form on top, the two outcomes side by side below */
+@container (max-width: 400px) {
+  .board { height: 230px; }
+  .wide { display: none; }
+  .tall { display: inline; }
+  .cnode[data-id='form'] { --x: 50; --y: 14; }
+  .cnode[data-id='boss'] { --x: 50; --y: 44; }
+  .cnode[data-id='ok'] { --x: 26; --y: 80; }
+  .cnode[data-id='no'] { --x: 74; --y: 80; }
+}
 
 /* chart */
 .chart {
@@ -931,7 +1156,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--tone, var(--brand));
+  color: var(--ink);
   font-size: 12px;
   font-weight: 600;
 }
@@ -955,19 +1180,6 @@
   gap: 6px;
 }
 
-.botActions span {
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.botActions .approve {
-  border-color: var(--tone, var(--brand));
-  background: var(--tone, var(--brand));
-  color: var(--tone-on, var(--brand-ink));
-}
 
 .note {
   display: flex;
@@ -981,52 +1193,61 @@
   color: var(--ok);
 }
 
-/* inbox */
+/* inbox: a stream of notifications, the newest with its own button */
 .inbox {
   display: grid;
   gap: 8px;
 }
 
-.task {
-  min-width: 0;
+.note {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
-  font-weight: 500;
+  box-shadow: 0 8px 18px -14px rgb(12 15 22 / 0.3);
 }
 
-.task > svg {
-  flex: none;
-  color: var(--tone, var(--brand));
+.note .avatar {
+  font-size: 11px;
 }
 
-.task span {
+.noteText {
+  display: grid;
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
-.task em {
-  margin-left: auto;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  color: var(--muted);
-  font-size: 11px;
-  font-style: normal;
+.noteText b {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  overflow: hidden;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.task em[data-late] {
-  background: var(--warn-soft);
-  color: var(--warn);
+.noteText time {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.noteText small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* the oldest note fades into the card's edge */
+.note:last-child {
+  opacity: 0.55;
 }
 
 /* form */
@@ -1034,7 +1255,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
 }
 
 .phone {
@@ -1068,27 +1288,27 @@
   background: var(--surface-2);
 }
 
+/* the form's send button: the laptop's dark button, full width */
 .submit {
-  display: grid;
-  place-items: center;
   height: 30px;
-  border-radius: 8px;
-  background: var(--tone, var(--brand));
-  color: var(--tone-on, var(--brand-ink));
-  font-size: 12px;
   font-weight: 600;
 }
 
+/* the QR overlaps the form's right edge, in front of it and clear of the send button, drawn in the theme's ink */
 .qr {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   flex: none;
-  width: 64px;
-  height: 64px;
+  width: 76px;
+  height: 76px;
+  margin: 0 0 24px -34px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
   color: var(--ink);
+  box-shadow: 0 18px 32px -14px rgb(12 15 22 / 0.4);
 }
 
 /* access */
@@ -1117,47 +1337,73 @@
 .perm[data-p='view'] { color: var(--tone, var(--brand)); }
 .perm[data-p='hide'] { color: var(--muted); background: var(--surface-2); }
 
-/* log */
+/* log: a timeline, avatars on one line, the newest change with the value it moved from and to */
 .log {
+  position: relative;
   display: grid;
+  gap: 4px;
+  padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
-  overflow: hidden;
+}
+
+.log::before {
+  content: '';
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  left: calc(14px + 13px);
+  border-left: 1px dashed var(--line-strong);
 }
 
 .logRow {
+  position: relative;
   display: grid;
   grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
+  align-items: start;
+  gap: 10px;
+  padding: 6px 0;
 }
 
-.logRow + .logRow {
-  border-top: 1px solid var(--line);
+.logRow .avatar {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  font-size: 10px;
+  box-shadow: 0 0 0 3px var(--surface);
 }
 
-.logRow time {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-  font-size: 12px;
+.logText {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding-top: 4px;
 }
 
-.logRow span {
+.logText > span:first-child {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-.logRow em {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--tone-bg, var(--brand-soft));
-  color: var(--tone, var(--brand));
-  font-size: 11px;
-  font-style: normal;
-  font-weight: 600;
+.logRow time {
+  padding-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.diff {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.diff s {
+  text-decoration-color: color-mix(in srgb, var(--muted) 70%, transparent);
 }
 
 /* people */
@@ -1264,8 +1510,9 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: var(--tone-bg);
-  color: var(--tone-ink);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--app); /* an icon in a tile wears the app's emerald */
 }
 
 /* import */
@@ -1275,9 +1522,16 @@
   gap: 8px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: var(--tone-bg, var(--brand-soft));
-  color: var(--tone-ink, var(--ink));
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
   font-weight: 600;
+}
+
+.file svg,
+.botHead svg {
+  flex: none;
+  color: var(--app);
 }
 
 .file em {
@@ -1341,8 +1595,9 @@
   width: 46px;
   height: 46px;
   border-radius: 14px;
-  background: var(--tone-bg);
-  color: var(--tone-ink);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--app); /* an icon in a tile wears the app's emerald */
 }
 
 .or {
@@ -1367,7 +1622,7 @@
 }
 
 .setting > svg {
-  color: var(--tone-ink, var(--brand));
+  color: var(--app);
 }
 
 .setting span {
@@ -1417,7 +1672,7 @@
 }
 
 .running span > svg:first-child {
-  color: var(--tone-ink);
+  color: var(--app);
 }
 
 .running .ok {
@@ -1435,15 +1690,11 @@
 }
 
 .plan > svg {
-  color: var(--tone-ink);
+  color: var(--app);
 }
 
 .plan em {
   margin-left: auto;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  font-size: 12px;
   font-style: normal;
   font-weight: 600;
 }
@@ -1476,9 +1727,6 @@
   white-space: nowrap;
 }
 
-.loose svg {
-  color: var(--tone-ink);
-}
 
 .into {
   color: var(--muted);
@@ -1877,9 +2125,31 @@
   .gr > .perm:nth-child(3) { animation-delay: -5.7s; }
   .gr > .perm:nth-child(4) { animation-delay: -5.4s; }
 
-  /* log: the newest event lands on top */
+  /* log: the newest change lands on top, and its new value is stamped */
   .logRow:first-child {
-    animation: arrive 5s ease-in-out infinite;
+    animation: land 6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  .diff .status {
+    animation: stamp 6s ease-in-out infinite;
+  }
+
+  /* inbox: a new task slides in on top, the rest make room */
+  .note:first-child {
+    animation: land 6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  /* flow canvas: the run flows along the live links, the manager is asked, then Approved fills in */
+  .live {
+    animation: flow-dash 1s linear infinite;
+  }
+
+  .cnode[data-id='boss'] {
+    animation: ask 3s ease-in-out infinite;
+  }
+
+  .tick {
+    animation: tick 3s ease-in-out infinite;
   }
 
   /* people: the duplicate hint asks for attention now and then */
@@ -1929,6 +2199,32 @@
   50% { opacity: 0.7; }
 }
 
+@keyframes land {
+  0% { opacity: 0; translate: 0 -10px; }
+  8%, 100% { opacity: 1; translate: 0 0; }
+}
+
+@keyframes stamp {
+  0%, 12% { scale: 0.6; opacity: 0; }
+  18% { scale: 1.12; opacity: 1; }
+  24%, 100% { scale: 1; opacity: 1; }
+}
+
+@keyframes flow-dash {
+  to { stroke-dashoffset: -9; }
+}
+
+@keyframes ask {
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 10%, transparent), 0 8px 18px -12px rgb(12 15 22 / 0.35); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--ink) 4%, transparent), 0 8px 18px -12px rgb(12 15 22 / 0.35); }
+}
+
+@keyframes tick {
+  0%, 45% { background: transparent; scale: 1; }
+  55% { background: var(--ok); scale: 1.25; }
+  62%, 100% { background: var(--ok); scale: 1; }
+}
+
 @keyframes arrive {
   0% { opacity: 0; translate: 0 -6px; background-color: var(--tone-bg, var(--brand-soft)); }
   10% { opacity: 1; translate: 0 0; background-color: var(--tone-bg, var(--brand-soft)); }
@@ -1969,15 +2265,15 @@
   95% { translate: -2px 0; }
 }
 
-/* ---------- the hero laptop: a pointer works the app on a 12 s loop.
-   It approves the Assistant's proposal (outline, "Approved", a toast, the Assistant's reply), then checks the draft
-   preview (its status turns to In the draft, the Tasks badge on the icon rail drops from 5 to 4), rests, and
-   everything resets while it is hidden.
-   Positions are in em, measured on the mock, so the path scales with the laptop. */
+/* ---------- the hero laptop: one conversation on a 20 s loop. The request types itself into the field and is sent,
+   the Assistant thinks, types its answer word by word and proposes three changes; the pointer approves them (one
+   press, "Approved", a toast, the Assistant's reply), checks the draft preview (its status turns to In the draft,
+   the Tasks badge drops from 5 to 4), rests, and everything resets while it is hidden. Still (reduced motion), the
+   finished conversation shows. Positions are in em, measured on the mock, so the path scales with the laptop. */
 @media (prefers-reduced-motion: no-preference) {
   .cursor {
     display: block;
-    animation: cursor-path 12s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+    animation: cursor-path 20s cubic-bezier(0.45, 0, 0.2, 1) infinite;
   }
 
   .cursor::after {
@@ -1991,112 +2287,254 @@
     border-radius: 999px;
     border: 2px solid var(--ink);
     opacity: 0;
-    animation: cursor-ring 12s ease-out infinite;
+    animation: cursor-ring 20s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
 
+  /* 0. the chat and the draft panel open empty */
+  .empty {
+    display: grid;
+  }
+
+  .thread > .empty {
+    animation: chat-empty 20s ease-in-out infinite;
+  }
+
+  .panelEmpty {
+    animation: panel-empty 20s ease-in-out infinite;
+  }
+
+  /* 1. the request types itself into the field, then Send is pressed */
+  .typing {
+    display: block;
+    animation: type-in 20s linear infinite;
+  }
+
+  .typing::after {
+    content: '';
+    display: inline-block;
+    width: 1px;
+    height: 1.05em;
+    margin-left: 1px;
+    vertical-align: -0.15em;
+    background: var(--ink);
+    animation: caret 0.9s steps(1) infinite;
+  }
+
+  .hint {
+    animation: hint 20s linear infinite;
+  }
+
+  .send {
+    animation: send-press 20s ease-in-out infinite;
+  }
+
+  /* 2. the request lands in the thread, the Assistant thinks, then types its answer word by word */
+  .msgMe {
+    overflow: hidden;
+    animation: msg-in 20s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  .app .thinking {
+    display: flex !important;
+    overflow: hidden;
+    animation: think 20s ease-in-out infinite;
+  }
+
+  .dots i {
+    animation: dot 1s ease-in-out infinite;
+  }
+
+  .dots i:nth-of-type(2) { animation-delay: 0.15s; }
+  .dots i:nth-of-type(3) { animation-delay: 0.3s; }
+
+  .answer {
+    overflow: hidden;
+    animation: answer 20s ease-in-out infinite;
+  }
+
+  .typed > span {
+    animation: word 20s linear infinite both;
+    animation-delay: calc(var(--i) * 45ms);
+  }
+
+  .answer .proposal,
+  .answer .safe {
+    overflow: hidden;
+    animation: proposal 20s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  /* 3. the pointer approves: one press, the label crossfades, a toast, the Assistant confirms */
   .app .swap > :last-child {
     visibility: visible;
   }
 
   .approve {
-    animation: approve 12s ease-in-out infinite;
+    animation: approve 20s ease-in-out infinite;
   }
 
-  .approve .swap > :first-child { animation: old-at-25 12s steps(1) infinite; }
-  .approve .swap > :last-child { animation: new-at-25 12s steps(1) infinite; }
-  .panelHead .swap > :first-child,
-  .railItem .swap > :first-child { animation: old-at-51 12s steps(1) infinite; }
-  .panelHead .swap > :last-child,
-  .railItem .swap > :last-child { animation: new-at-51 12s steps(1) infinite; }
+  .approve .swap > :first-child { animation: old-at-approve 20s ease-in-out infinite; }
+  .approve .swap > :last-child { animation: new-at-approve 20s ease-in-out infinite; }
 
   .appToast {
-    animation: app-toast 12s ease-in-out infinite;
+    animation: app-toast 20s ease-in-out infinite;
   }
 
   .app .newLog {
     display: flex !important;
     overflow: hidden;
-    animation: bot-reply 12s ease-in-out infinite;
+    animation: bot-reply 20s ease-in-out infinite;
   }
+
+  /* 4. it checks the draft: the status turns to In the draft, the Tasks badge drops from 5 to 4 */
+  .panelHead .swap > :first-child,
+  .railItem .swap > :first-child { animation: old-at-check 20s ease-in-out infinite; }
+  .panelHead .swap > :last-child,
+  .railItem .swap > :last-child { animation: new-at-check 20s ease-in-out infinite; }
 }
 
+/* 20 s loop (1 s = 5%): type 0.4 to 2 s, Send 2.55 s, request lands 2.7 s, thinking 3.1 to 5 s, the answer types
+   from 5.2 s, the proposal 6.4 s, Approve 8.75 s, the draft 12.35 s, the Tasks badge 14.6 s, everything resets
+   from 18.4 s while the pointer is gone. A press goes down and up in 0.15 s each way, in step with its button. */
 @keyframes cursor-path {
   0% { translate: 58em 34em; scale: 1; opacity: 0; }
-  4% { translate: 58em 34em; opacity: 1; }
-  16% { translate: 42.7em 20.6em; scale: 1; }
-  18% { scale: 0.82; }
-  20% { translate: 42.7em 20.6em; scale: 1; }
-  32% { translate: 42.7em 20.6em; }
-  46% { translate: 59.9em 5.3em; scale: 1; }
-  48% { scale: 0.82; }
-  50% { translate: 59.9em 5.3em; scale: 1; }
-  58% { translate: 59.9em 5.3em; }
-  70% { translate: 1.1em 10.8em; }
+  6% { translate: 58em 34em; opacity: 1; }
+  12% { translate: 47.4em 38.6em; scale: 1; }
+  12.75% { translate: 47.4em 38.6em; scale: 0.85; }
+  13.5% { translate: 47.4em 38.6em; scale: 1; }
+  35% { translate: 47.4em 38.6em; }
+  43% { translate: 42.7em 20.6em; scale: 1; }
+  43.75% { translate: 42.7em 20.6em; scale: 0.85; }
+  44.5% { translate: 42.7em 20.6em; scale: 1; }
+  52.5% { translate: 42.7em 20.6em; }
+  61% { translate: 59.9em 5.3em; scale: 1; }
+  61.75% { translate: 59.9em 5.3em; scale: 0.85; }
+  62.5% { translate: 59.9em 5.3em; scale: 1; }
+  66% { translate: 59.9em 5.3em; }
+  73% { translate: 1.1em 10.8em; }
   80% { translate: 1.1em 10.8em; opacity: 1; }
-  90% { translate: 24em 32em; opacity: 0; }
+  88% { translate: 24em 32em; opacity: 0; }
   100% { translate: 58em 34em; opacity: 0; }
 }
 
+@keyframes chat-empty {
+  0%, 13% { opacity: 1; visibility: visible; }
+  14.5%, 95% { opacity: 0; visibility: hidden; }
+  97%, 100% { opacity: 1; visibility: visible; }
+}
+
+/* the preview fills in as the proposal appears (6.4 s) and empties again at the reset */
+@keyframes panel-empty {
+  0%, 32% { opacity: 1; visibility: visible; }
+  35%, 95% { opacity: 0; visibility: hidden; }
+  97%, 100% { opacity: 1; visibility: visible; }
+}
+
 @keyframes cursor-ring {
-  0%, 17% { opacity: 0; scale: 0.4; }
-  18% { opacity: 0.6; scale: 0.4; }
-  23% { opacity: 0; scale: 1.4; }
-  47% { opacity: 0; scale: 0.4; }
-  48% { opacity: 0.6; scale: 0.4; }
-  53%, 100% { opacity: 0; scale: 1.4; }
+  0%, 12.5% { opacity: 0; scale: 0.3; }
+  12.75% { opacity: 0.45; scale: 0.3; }
+  16% { opacity: 0; scale: 1.5; }
+  43.5% { opacity: 0; scale: 0.3; }
+  43.75% { opacity: 0.45; scale: 0.3; }
+  47% { opacity: 0; scale: 1.5; }
+  61.5% { opacity: 0; scale: 0.3; }
+  61.75% { opacity: 0.45; scale: 0.3; }
+  65%, 100% { opacity: 0; scale: 1.5; }
+}
+
+@keyframes type-in {
+  0%, 2% { clip-path: inset(0 100% 0 0); opacity: 1; animation-timing-function: steps(32, end); }
+  10% { clip-path: inset(0 0 0 0); opacity: 1; }
+  13.5% { clip-path: inset(0 0 0 0); opacity: 1; }
+  14%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+
+@keyframes hint {
+  0%, 1.5% { opacity: 1; }
+  2%, 13.5% { opacity: 0; }
+  14.5%, 100% { opacity: 1; }
+}
+
+@keyframes send-press {
+  0%, 12% { scale: 1; }
+  12.75% { scale: 0.88; }
+  13.5%, 100% { scale: 1; }
+}
+
+@keyframes msg-in {
+  0%, 13.5% { max-height: 0; margin-bottom: -1em; padding-block: 0; opacity: 0; translate: 0 0.4em; }
+  15.5%, 92% { max-height: 6em; margin-bottom: 0; padding-block: 0.6em; opacity: 1; translate: 0 0; }
+  95%, 100% { max-height: 0; margin-bottom: -1em; padding-block: 0; opacity: 0; translate: 0 0; }
+}
+
+@keyframes think {
+  0%, 15.5% { max-height: 0; margin-bottom: -1em; opacity: 0; }
+  16.5%, 24.5% { max-height: 3em; margin-bottom: 0; opacity: 1; }
+  25.5%, 100% { max-height: 0; margin-bottom: -1em; opacity: 0; }
+}
+
+@keyframes dot {
+  0%, 60%, 100% { opacity: 0.35; translate: 0 0; }
+  30% { opacity: 1; translate: 0 -0.2em; }
+}
+
+@keyframes answer {
+  0%, 25% { max-height: 0; margin-bottom: -1em; opacity: 0; }
+  26%, 92% { max-height: 26em; margin-bottom: 0; opacity: 1; }
+  95%, 100% { max-height: 0; margin-bottom: -1em; opacity: 0; }
+}
+
+@keyframes word {
+  0%, 26% { opacity: 0; }
+  26.4%, 100% { opacity: 1; }
+}
+
+@keyframes proposal {
+  0%, 32% { max-height: 0; opacity: 0; translate: 0 0.5em; }
+  35%, 100% { max-height: 14em; opacity: 1; translate: 0 0; }
 }
 
 @keyframes approve {
-  0%, 17% { box-shadow: 0 0 0 0 transparent; scale: 1; }
-  18% { scale: 0.94; }
-  19%, 30% { box-shadow: 0 0 0 0.25em color-mix(in srgb, var(--ink) 22%, transparent); scale: 1; }
-  33%, 100% { box-shadow: 0 0 0 0 transparent; scale: 1; }
+  0%, 43% { scale: 1; }
+  43.75% { scale: 0.95; }
+  44.5%, 100% { scale: 1; }
 }
 
-@keyframes old-at-25 {
-  0% { opacity: 1; }
-  25% { opacity: 0; }
-  95% { opacity: 1; }
+@keyframes old-at-approve {
+  0%, 44.5% { opacity: 1; }
+  46%, 93% { opacity: 0; }
+  96%, 100% { opacity: 1; }
 }
 
-@keyframes new-at-25 {
-  0% { opacity: 0; }
-  25% { opacity: 1; }
-  95% { opacity: 0; }
+@keyframes new-at-approve {
+  0%, 44.5% { opacity: 0; }
+  46%, 93% { opacity: 1; }
+  96%, 100% { opacity: 0; }
 }
 
-@keyframes old-at-51 {
-  0% { opacity: 1; }
-  51% { opacity: 0; }
-  95% { opacity: 1; }
+@keyframes old-at-check {
+  0%, 62.5% { opacity: 1; }
+  64%, 93% { opacity: 0; }
+  96%, 100% { opacity: 1; }
 }
 
-@keyframes new-at-51 {
-  0% { opacity: 0; }
-  51% { opacity: 1; }
-  95% { opacity: 0; }
+@keyframes new-at-check {
+  0%, 62.5% { opacity: 0; }
+  64%, 93% { opacity: 1; }
+  96%, 100% { opacity: 0; }
 }
 
 @keyframes app-toast {
-  0%, 31% { opacity: 0; translate: -50% 0.6em; }
-  34%, 48% { opacity: 1; translate: -50% 0; }
-  52%, 100% { opacity: 0; translate: -50% 0.6em; }
+  0%, 45.5% { opacity: 0; translate: -50% 0.6em; }
+  47%, 59% { opacity: 1; translate: -50% 0; }
+  61%, 100% { opacity: 0; translate: -50% 0.6em; }
 }
 
 @keyframes bot-reply {
-  0%, 32% { max-height: 0; margin-top: -1em; opacity: 0; }
-  38%, 92% { max-height: 6em; margin-top: 0; opacity: 1; }
-  96%, 100% { max-height: 0; margin-top: -1em; opacity: 0; }
+  0%, 46% { max-height: 0; margin-top: -1em; opacity: 0; }
+  50%, 92% { max-height: 6em; margin-top: 0; opacity: 1; }
+  95%, 100% { max-height: 0; margin-top: -1em; opacity: 0; }
 }
 
-/* tones: the app's sidebar icons wear their module colour */
-.sideItem svg {
-  color: var(--tone-ink, currentColor);
-}
-
-.qr {
-  color: var(--tone-ink, var(--ink));
-}
 
 /* ---------- the assistant's crew: three bots peeking up from the bottom edge */
 .crew {
@@ -2247,11 +2685,11 @@
   95% { background: var(--warn); }
 }
 
-/* a card lit for its turn: its tone on the border, lifted a little */
+/* a card lit for its turn: the ink on its border, lifted a little */
 @keyframes pick {
   0%, 14% {
-    border-color: var(--tone-ink, var(--ink));
-    box-shadow: 0 14px 24px -16px color-mix(in srgb, var(--tone, var(--ink)) 70%, transparent);
+    border-color: var(--ink);
+    box-shadow: 0 14px 24px -16px rgb(12 15 22 / 0.45);
     translate: 0 -3px;
   }
 
@@ -2263,8 +2701,8 @@
 
 @keyframes pick-half {
   0%, 40% {
-    border-color: var(--tone-ink, var(--ink));
-    box-shadow: 0 16px 28px -18px color-mix(in srgb, var(--tone, var(--ink)) 70%, transparent);
+    border-color: var(--ink);
+    box-shadow: 0 16px 28px -18px rgb(12 15 22 / 0.45);
     translate: 0 -3px;
   }
 
@@ -2276,8 +2714,8 @@
 
 @keyframes pick-third {
   0%, 26% {
-    border-color: var(--tone-ink, var(--ink));
-    background: var(--tone-bg, var(--surface-2));
+    border-color: var(--ink);
+    background: var(--surface-2);
   }
 
   34%, 100% {

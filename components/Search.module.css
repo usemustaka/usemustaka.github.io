@@ -46,6 +46,11 @@
   color: var(--muted);
 }
 
+/* alone (nothing typed yet) the field is the whole panel: no rule under it */
+.field:last-child {
+  border-bottom: 0;
+}
+
 .field input {
   flex: 1;
   min-width: 0;

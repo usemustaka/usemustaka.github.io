@@ -59,6 +59,16 @@ export const PAGES: Record<string, Copy> = {
 /** the page's share image, drawn at build time by app/og/[lang]/[file] */
 export const ogImage = (lang: Lang, page: string) => `/og/${lang}/${page}.png`;
 
+/** the brief's natural keywords (mustaka.md §7), for the home page */
+const KEYWORDS: Text[] = [
+  { id: 'aplikasi pengelolaan data', en: 'data management app' },
+  { id: 'aplikasi persetujuan', en: 'approval app' },
+  { id: 'aplikasi produktivitas tim', en: 'team productivity app' },
+  { id: 'dasbor bisnis', en: 'business dashboard' },
+  { id: 'aplikasi data privat', en: 'private data app' },
+  { id: 'self-host', en: 'self-hosted' },
+];
+
 export function pageMeta(lang: Lang, page: string): Metadata {
   const c = PAGES[page] ?? PAGES.index;
   const title = L(lang, c.title.id, c.title.en);
@@ -67,6 +77,9 @@ export function pageMeta(lang: Lang, page: string): Metadata {
   return {
     title,
     description,
+    ...(page === 'index' && { keywords: KEYWORDS.map((k) => L(lang, k.id, k.en)) }),
+    // large previews are allowed, so search results and AI answers can show the share image and a long snippet
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
     openGraph: {
       type: 'website',
       siteName: 'Mustaka',

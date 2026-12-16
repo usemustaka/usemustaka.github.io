@@ -20,9 +20,9 @@ function Avatar({ name, tone }: { name: string; tone: number }) {
 }
 
 /** The full app window shown on the laptop in the hero, drawn after the real Mustaka screens (an icon rail, the
-    menu, the work area, the side panel). It shows the Assistant: asked for a leave form, it proposes a table, a form
-    and an approval flow, and nothing changes until you approve; approved changes land in the draft, because the
-    Assistant never publishes (mustaka.md 3 and 4.9). Sized in em so it scales with its container; the pointer's
+    menu, the work area, the side panel). It plays one conversation with the Assistant: the request is typed and sent,
+    the Assistant thinks and types a draft (a table, a form and an approval flow), and nothing changes until you
+    approve; approved changes land in the draft, because the Assistant never publishes (mustaka.md 3 and 4.9). Sized in em so it scales with its container; the pointer's
     path in Mocks.module.css is measured on this layout. */
 export function AppWindow({ lang }: { lang: Lang }) {
   const sessions: { group: string; items: { t: string; on?: boolean }[] }[] = [
@@ -41,8 +41,19 @@ export function AppWindow({ lang }: { lang: Lang }) {
     { icon: 'solar:clipboard-list-linear', t: L(lang, 'Formulir Pengajuan cuti', 'Leave request form'), d: L(lang, '5 pertanyaan', '5 questions') },
     { icon: 'solar:routing-2-linear', t: L(lang, 'Alur persetujuan atasan', 'Manager approval flow'), d: L(lang, '2 langkah', '2 steps') },
   ];
-  const fields = [L(lang, 'Nama karyawan', 'Employee name'), L(lang, 'Tanggal mulai', 'Start date'), L(lang, 'Tanggal selesai', 'End date'), L(lang, 'Alasan', 'Reason')];
+  // the five questions the Assistant announces; the Leave table gets the same five columns
+  const fields: { t: string; kind: 'text' | 'select' | 'date' | 'area'; hint: string; icon?: IconName }[] = [
+    { t: L(lang, 'Nama karyawan', 'Employee name'), kind: 'text', hint: L(lang, 'Nama lengkap', 'Full name') },
+    { t: L(lang, 'Jenis cuti', 'Leave type'), kind: 'select', hint: L(lang, 'Pilih jenis cuti', 'Choose a type'), icon: 'solar:alt-arrow-down-linear' },
+    { t: L(lang, 'Tanggal mulai', 'Start date'), kind: 'date', hint: L(lang, 'hh/bb/tttt', 'dd/mm/yyyy'), icon: 'solar:calendar-linear' },
+    { t: L(lang, 'Tanggal selesai', 'End date'), kind: 'date', hint: L(lang, 'hh/bb/tttt', 'dd/mm/yyyy'), icon: 'solar:calendar-linear' },
+    { t: L(lang, 'Alasan', 'Reason'), kind: 'area', hint: L(lang, 'Tulis alasan cuti…', 'Write the reason…') },
+  ];
   const dot = (st: string, t: string) => <span className={s.dotSt} data-st={st}>{t}</span>;
+  const ask = L(lang, 'Buatkan formulir pengajuan cuti untuk karyawan.', 'Make a leave request form for our staff.');
+  const reply = L(lang, 'Ini drafnya: 5 pertanyaan, jawaban masuk ke tabel Cuti, lalu atasan diminta menyetujui.', 'Here is a draft: 5 questions, answers go to the Leave table, then the manager is asked to approve.');
+  // the reply is typed word by word: each word carries its place, the CSS staggers them
+  const typed = reply.split(' ').map((w, i) => <span key={i} style={{ '--i': i } as CSSProperties}>{w} </span>);
   return (
     <div className={s.app} role="img" aria-label={L(lang,
       'Tampilan Mustaka: Asisten AI mengusulkan tabel, formulir, dan alur persetujuan cuti, dan menunggu persetujuan Anda sebelum ada yang berubah.',
@@ -83,11 +94,21 @@ export function AppWindow({ lang }: { lang: Lang }) {
           </span>
         </div>
         <div className={s.thread}>
-          <p className={s.msgMe}>{L(lang, 'Buatkan formulir pengajuan cuti untuk karyawan.', 'Make a leave request form for our staff.')}</p>
-          <div className={s.msgBot}>
+          {/* before the first message: the empty chat, as the app opens a new session */}
+          <div className={s.empty}>
+            <span className={s.emptyMark}><Icon name="solar:magic-stick-3-linear" size={20} /></span>
+            <b>{L(lang, 'Apa yang ingin Anda buat hari ini?', 'What would you like to build today?')}</b>
+            <small>{L(lang, 'Minta tabel, formulir, atau alur. Tidak ada yang berubah sebelum Anda setuju.', 'Ask for a table, a form, or a flow. Nothing changes until you approve.')}</small>
+          </div>
+          <p className={s.msgMe}>{ask}</p>
+          <div className={`${s.msgBot} ${s.thinking}`}>
+            <span className={s.botMark}><Icon name="solar:magic-stick-3-linear" size={14} /></span>
+            <span className={s.dots}>{L(lang, 'Berpikir', 'Thinking')}<i /><i /><i /></span>
+          </div>
+          <div className={`${s.msgBot} ${s.answer}`}>
             <span className={s.botMark}><Icon name="solar:magic-stick-3-linear" size={14} /></span>
             <div className={s.botBody}>
-              <p>{L(lang, 'Ini drafnya: 5 pertanyaan, jawaban masuk ke tabel Cuti, lalu atasan diminta menyetujui.', 'Here is a draft: 5 questions, answers go to the Leave table, then the manager is asked to approve.')}</p>
+              <p className={s.typed}>{typed}</p>
               <div className={s.proposal}>
                 <span className={s.proposalHead}>{L(lang, 'Usulan perubahan', 'Proposed changes')} <em>3</em></span>
                 {changes.map((c) => (
@@ -115,7 +136,10 @@ export function AppWindow({ lang }: { lang: Lang }) {
           </div>
         </div>
         <div className={s.composer}>
-          <span>{L(lang, 'Tanya atau minta sesuatu…', 'Ask or request something…')}</span>
+          <span className={s.field}>
+            <span className={s.hint}>{L(lang, 'Tanya atau minta sesuatu…', 'Ask or request something…')}</span>
+            <span className={s.typing}>{ask}</span>
+          </span>
           <Icon name="solar:paperclip-linear" size={14} />
           <span className={s.send}><Icon name="solar:arrow-up-linear" size={14} /></span>
         </div>
@@ -124,6 +148,12 @@ export function AppWindow({ lang }: { lang: Lang }) {
 
       <div className={s.panel}>
         <div className={s.panelBar}><b>{L(lang, 'Pratinjau draf', 'Draft preview')}</b><Icon name="solar:close-linear" size={15} /></div>
+        {/* until the Assistant proposes something there is no draft to preview */}
+        <div className={`${s.empty} ${s.panelEmpty}`}>
+          <span className={s.emptyMark}><Icon name="solar:document-add-linear" size={20} /></span>
+          <b>{L(lang, 'Belum ada draf', 'No draft yet')}</b>
+          <small>{L(lang, 'Usulan dari Asisten akan tampil di sini.', 'What the Assistant proposes shows up here.')}</small>
+        </div>
         <div className={s.panelHead}>
           <span className={`${s.logo} ${s.logoLg}`}><Icon name="solar:clipboard-list-linear" size={20} /></span>
           <span>
@@ -133,7 +163,13 @@ export function AppWindow({ lang }: { lang: Lang }) {
         </div>
         <div className={s.panelTabs}><span data-on>{L(lang, 'Formulir', 'Form')}</span><span>{L(lang, 'Tabel', 'Table')}</span><span>{L(lang, 'Alur', 'Flow')}</span></div>
         <div className={s.fields}>
-          {fields.map((f) => <label key={f}>{f}<span /></label>)}
+          {/* each question drawn as its own kind of control: text, a dropdown, dates, a text area */}
+          {fields.map((f) => (
+            <label key={f.t}>
+              {f.t}
+              <span data-kind={f.kind}><em>{f.hint}</em>{f.icon && <Icon name={f.icon} size={14} />}</span>
+            </label>
+          ))}
           <span className={s.submitPreview}>{L(lang, 'Kirim pengajuan', 'Send request')}</span>
         </div>
       </div>
@@ -162,7 +198,7 @@ export function TableMock({ lang }: { lang: Lang }) {
           </div>
         ))}
       </div>
-      <span className={s.toast}><Icon name="solar:check-circle-bold" size={14} /> {L(lang, 'Tersimpan', 'Saved')} <u>{L(lang, 'Urungkan', 'Undo')}</u></span>
+      <span className={s.toast}><Icon name="solar:check-circle-bold" size={14} />{L(lang, 'Tersimpan', 'Saved')}</span>
     </div>
   );
 }
@@ -184,13 +220,36 @@ function Steps({ steps }: { steps: Step[] }) {
   );
 }
 
+/** A workflow on its canvas: a leave form reaches the manager, who approves it; the rejected branch waits unused.
+    Nodes sit at percent positions and the SVG draws the links in the same 0 to 100 space, centre to centre, behind
+    the nodes. A narrow card stacks the tree top to bottom, a wide one lays it out left to right (container query). */
 export function FlowMock({ lang }: { lang: Lang }) {
+  const nodes: { id: string; icon: IconName; t: string; meta?: string }[] = [
+    { id: 'form', icon: 'solar:clipboard-list-linear', t: L(lang, 'Formulir cuti', 'Leave form'), meta: L(lang, '3 hari', '3 days') },
+    { id: 'boss', icon: 'solar:user-check-rounded-linear', t: L(lang, 'Atasan', 'Manager') },
+    { id: 'ok', icon: 'solar:check-read-linear', t: L(lang, 'Disetujui', 'Approved') },
+    { id: 'no', icon: 'solar:close-circle-linear', t: L(lang, 'Ditolak', 'Rejected') },
+  ];
+  const link = (d: string, idle?: boolean) => <path d={d} className={idle ? s.idle : s.live} vectorEffect="non-scaling-stroke" />;
   return (
-    <Steps steps={[
-      { icon: 'solar:clipboard-list-bold-duotone', tone: 'amber', t: L(lang, 'Pengajuan cuti masuk', 'Leave request arrives'), st: 'done' },
-      { icon: 'solar:user-check-rounded-bold-duotone', tone: 'violet', t: L(lang, 'Minta persetujuan atasan', 'Ask the manager to approve'), st: 'run' },
-      { icon: 'solar:letter-linear', tone: 'blue', t: L(lang, 'Kirim email ke karyawan', 'Email the employee'), st: 'wait' },
-    ]} />
+    <div className={`${s.mini} ${s.canvas}`} role="img" aria-label={L(lang,
+      'Workflow: formulir cuti masuk ke atasan lalu disetujui; cabang ditolak tidak terpakai.',
+      'Workflow: a leave form goes to the manager and is approved; the rejected branch stays unused.')}>
+      <div className={s.board}>
+        <svg className={s.links} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <g className={s.wide}>{link('M16 50H46')}{link('M46 50H63V24H80')}{link('M63 50V76H80', true)}</g>
+          <g className={s.tall}>{link('M50 14V44')}{link('M50 44V62H26V80')}{link('M50 62H74V80', true)}</g>
+        </svg>
+        {nodes.map((n) => (
+          <span key={n.id} className={s.cnode} data-id={n.id}>
+            <Icon name={n.icon} size={15} />
+            {n.t}
+            {n.meta && <small>{n.meta}</small>}
+            {n.id === 'ok' && <i className={s.tick} />}
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -224,12 +283,14 @@ export function AssistantMock({ lang }: { lang: Lang }) {
         <p>{L(lang, 'Ini drafnya: 5 pertanyaan, jawaban masuk ke tabel Cuti.', 'Here is a draft: 5 questions, answers go to the Leave table.')}</p>
         <ul className={s.draft}>
           <li>{L(lang, 'Nama karyawan', 'Employee name')}</li>
-          <li>{L(lang, 'Tanggal mulai dan selesai', 'Start and end date')}</li>
+          <li>{L(lang, 'Jenis cuti', 'Leave type')}</li>
+          <li>{L(lang, 'Tanggal mulai', 'Start date')}</li>
+          <li>{L(lang, 'Tanggal selesai', 'End date')}</li>
           <li>{L(lang, 'Alasan', 'Reason')}</li>
         </ul>
         <div className={s.botActions}>
-          <span className={s.approve}>{L(lang, 'Setujui', 'Approve')}</span>
-          <span>{L(lang, 'Ubah', 'Edit')}</span>
+          <span className={s.btnDark}>{L(lang, 'Setujui', 'Approve')}</span>
+          <span className={s.btn}>{L(lang, 'Ubah', 'Edit')}</span>
         </div>
       </div>
       <p className={s.note}><Icon name="solar:shield-check-bold-duotone" size={14} /> {L(lang, 'Belum ada yang berubah sampai Anda setuju', 'Nothing changes until you approve')}</p>
@@ -268,19 +329,23 @@ export function Crew() {
   );
 }
 
+/** One inbox for every request: notifications stream in, the newest on top with its own button. */
 export function InboxMock({ lang }: { lang: Lang }) {
-  const items = [
-    { t: L(lang, 'Cuti 3 hari, Arif Rahman', '3 days leave, Arif Rahman'), d: L(lang, 'Hari ini', 'Today'), late: true },
-    { t: L(lang, 'Pembelian laptop baru', 'New laptop purchase'), d: L(lang, 'Besok', 'Tomorrow') },
-    { t: L(lang, 'Perbaikan data pelanggan', 'Customer data fix'), d: L(lang, '18 Des', 'Dec 18') },
+  const notes = [
+    { who: 'Arif Rahman', tone: 2, t: L(lang, 'Tugas baru: setujui cuti', 'New task: approve leave'), d: L(lang, 'Arif Rahman, 3 hari, menunggu Anda', 'Arif Rahman, 3 days, waiting for you'), at: L(lang, 'baru', 'now'), open: true },
+    { who: 'Sari Putri', tone: 5, t: L(lang, 'Sari menyetujui pembelian', 'Sari approved a purchase'), d: L(lang, 'Laptop kantor, bagian Umum', 'Office laptop, General affairs'), at: '4m' },
+    { who: 'Dedi Kurnia', tone: 3, t: L(lang, 'Data pelanggan diperbarui', 'Customer data updated'), d: L(lang, '12 baris diubah oleh Dedi', '12 rows changed by Dedi'), at: '12m' },
   ];
   return (
-    <div className={`${s.mini} ${s.inbox}`} data-tone="green">
-      {items.map((x) => (
-        <div key={x.t} className={s.task}>
-          <Icon name="solar:inbox-bold-duotone" size={16} />
-          <span>{x.t}</span>
-          <em data-late={x.late || undefined}>{x.d}</em>
+    <div className={`${s.mini} ${s.inbox}`}>
+      {notes.map((n) => (
+        <div key={n.t} className={s.note}>
+          <Avatar name={n.who} tone={n.tone} />
+          <span className={s.noteText}>
+            <b>{n.t}{!n.open && <time>{n.at}</time>}</b>
+            <small>{n.d}</small>
+          </span>
+          {n.open && <span className={s.btnDark}>{L(lang, 'Buka', 'Open')}</span>}
         </div>
       ))}
     </div>
@@ -294,9 +359,9 @@ export function FormMock({ lang }: { lang: Lang }) {
         <b>{L(lang, 'Pendaftaran acara', 'Event sign-up')}</b>
         <label>{L(lang, 'Nama lengkap', 'Full name')}<span /></label>
         <label>Email<span /></label>
-        <span className={s.submit}>{L(lang, 'Kirim', 'Submit')}</span>
+        <span className={`${s.btnDark} ${s.submit}`}>{L(lang, 'Kirim', 'Submit')}</span>
       </div>
-      <span className={s.qr}><Icon name="solar:qr-code-bold-duotone" size={44} /></span>
+      <span className={s.qr}><Icon name="solar:qr-code-bold" size={48} /></span>
     </div>
   );
 }
@@ -324,19 +389,29 @@ export function AccessMock({ lang }: { lang: Lang }) {
   );
 }
 
+/** Every change on record: a timeline of who did what and when, the newest on top with the value it changed. */
 export function LogMock({ lang }: { lang: Lang }) {
   const rows = [
-    { who: 'Dedi K.', t: L(lang, 'mengubah Status pelanggan Rina Wulandari', 'changed the status of customer Rina Wulandari'), at: '09.41', tag: L(lang, 'Data', 'Data'), tone: 'blue' },
-    { who: 'Sari P.', t: L(lang, 'menyetujui cuti Arif Rahman', 'approved leave for Arif Rahman'), at: '09.12', tag: 'Workflow', tone: 'violet' },
-    { who: 'Admin', t: L(lang, 'memberi peran Atasan ke Galih Saputra', 'gave Galih Saputra the Manager role'), at: '08.55', tag: L(lang, 'Akses', 'Access'), tone: 'teal' },
+    { who: 'Dedi Kurnia', tone: 3, t: L(lang, 'mengubah Status Rina Wulandari', 'changed the status of Rina Wulandari'), at: '09.41', diff: true },
+    { who: 'Sari Putri', tone: 5, t: L(lang, 'menyetujui cuti Arif Rahman', 'approved leave for Arif Rahman'), at: '09.12' },
+    { who: 'Admin', tone: 1, t: L(lang, 'memberi peran Atasan ke Galih Saputra', 'gave Galih Saputra the Manager role'), at: '08.55' },
   ];
   return (
     <div className={`${s.mini} ${s.log}`}>
       {rows.map((r) => (
         <div key={r.t} className={s.logRow}>
+          <Avatar name={r.who} tone={r.tone} />
+          <span className={s.logText}>
+            <span><b>{r.who.split(' ')[0]}</b> {r.t}</span>
+            {r.diff && (
+              <span className={s.diff}>
+                <s>{L(lang, 'Prospek', 'Lead')}</s>
+                <Icon name="solar:arrow-right-linear" size={12} />
+                <Status lang={lang} st="active" />
+              </span>
+            )}
+          </span>
           <time>{r.at}</time>
-          <span><b>{r.who}</b> {r.t}</span>
-          <em data-tone={r.tone}>{r.tag}</em>
         </div>
       ))}
     </div>
@@ -436,7 +511,7 @@ export function PriceMock({ lang }: { lang: Lang }) {
   return (
     <div className={`${s.mini} ${s.sheet}`} data-tone="amber">
       {plans.map((p) => (
-        <span key={p.t} className={s.plan} data-tone={p.tone}><Icon name={p.icon} size={20} /><b>{p.t}</b><em>{L(lang, 'Minta penawaran', 'Request a quote')}</em></span>
+        <span key={p.t} className={s.plan} data-tone={p.tone}><Icon name={p.icon} size={20} /><b>{p.t}</b><em className={s.btn}>{L(lang, 'Minta penawaran', 'Request a quote')}</em></span>
       ))}
     </div>
   );

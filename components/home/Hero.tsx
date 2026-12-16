@@ -21,9 +21,9 @@ export function Hero({ lang }: { lang: Lang }) {
             <p className={s.cardHead} data-tone="violet"><Icon name="solar:routing-2-bold-duotone" size={16} />Workflow</p>
             {/* a flow the user builds themselves: steps in a chain, and room for one more */}
             <div className={`${s.rows} ${s.flow}`}>
-              <span data-tone="amber"><Icon name="solar:clipboard-list-bold-duotone" size={18} />{L(lang, 'Formulir dikirim', 'Form submitted')}</span>
-              <span data-tone="green"><Icon name="solar:check-circle-bold-duotone" size={18} />{L(lang, 'Minta persetujuan', 'Ask for approval')}</span>
-              <span data-tone="blue"><Icon name="solar:bell-bold-duotone" size={18} />{L(lang, 'Beri tahu tim', 'Notify the team')}</span>
+              <span><Icon name="solar:clipboard-list-bold-duotone" size={18} />{L(lang, 'Formulir dikirim', 'Form submitted')}</span>
+              <span><Icon name="solar:check-circle-bold-duotone" size={18} />{L(lang, 'Minta persetujuan', 'Ask for approval')}</span>
+              <span><Icon name="solar:bell-bold-duotone" size={18} />{L(lang, 'Beri tahu tim', 'Notify the team')}</span>
               <span className={s.add}><Icon name="solar:add-circle-linear" size={16} />{L(lang, 'Tambah langkah', 'Add a step')}</span>
             </div>
           </div>

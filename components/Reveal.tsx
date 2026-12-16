@@ -12,8 +12,9 @@ export function Reveal() {
   // Shell lives in the layout, so this stays mounted across client-side navigation: rescan every new page.
   const pathname = usePathname();
   useEffect(() => {
+    // a block with its own entrance ([data-entrance], like the Privacy hero) is left alone: two entrances would flicker
     const blocks = [...document.querySelectorAll<HTMLElement>(TARGETS)].filter(
-      (el) => !el.hasAttribute('data-stagger') && !el.hasAttribute('data-in'),
+      (el) => !el.hasAttribute('data-stagger') && !el.hasAttribute('data-in') && !el.closest('[data-entrance]'),
     );
     document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((group) => {
       [...group.children].forEach((child, i) => (child as HTMLElement).style.setProperty('--i', String(i)));

@@ -4,7 +4,6 @@ import solar from '@iconify-json/solar/icons.json';
 import { ImageResponse } from 'next/og';
 import { L, type Lang } from '@/lib/i18n';
 import { PAGES } from '@/lib/meta';
-import { MODULES, type Tone } from '@/lib/site';
 
 // The share image of every page, one PNG per language, drawn at build time: /og/<lang>/<page>.png (lib/meta.ts).
 // Satori draws it: flexbox only, and fonts as TTF, fetched from Google Fonts like next/font does at build time.
@@ -13,16 +12,13 @@ export const dynamicParams = false;
 export const generateStaticParams = () =>
   (['id', 'en'] as const).flatMap((lang) => Object.keys(PAGES).map((page) => ({ lang, file: `${page}.png` })));
 
-// globals.css [data-tone]
-const TONES: Record<Tone, string> = {
-  blue: '#2563eb', violet: '#7c3aed', amber: '#f59e0b', green: '#16a34a', pink: '#db2777',
-  indigo: '#4f46e5', orange: '#ea580c', teal: '#0d9488', slate: '#64748b',
-};
+// the logo's two colours (globals.css) and the greys of the app's dark screen
 const INK = '#0b0c0e';
-const MUTED = '#5f6269';
-const LINE = '#e5e6e9';
-
-const rgba = (hex: string, a: number) => `rgba(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')}, ${a})`;
+const PAPER = '#eef0f3';
+const SOFT = '#9a9da4';
+const APP = '#16171a';
+const APP_LINE = '#26282d';
+const BAR = '#24262b';
 
 /** a Solar icon as an <img> source, drawn in one colour (data URIs cannot inherit currentColor) */
 function iconSrc(name: string, color: string) {
@@ -48,13 +44,6 @@ const loadFonts = () => (fonts ??= Promise.all([
   googleFont('Figtree', 600).then((data) => ({ name: 'Figtree', data, weight: 600 as const, style: 'normal' as const })),
 ]));
 
-// the module tiles scattered on the right, as on the footer board: spot and tilt
-const SPOTS = [
-  { x: 40, y: 40, r: -8 }, { x: 190, y: 10, r: 6 }, { x: 330, y: 60, r: -4 },
-  { x: 0, y: 200, r: 5 }, { x: 150, y: 175, r: -10 }, { x: 300, y: 215, r: 8 },
-  { x: 60, y: 365, r: 9 }, { x: 215, y: 340, r: -5 }, { x: 350, y: 380, r: -9 },
-];
-
 export async function GET(_req: Request, { params }: { params: Promise<{ lang: string; file: string }> }) {
   const { lang: l, file } = await params;
   const lang = l as Lang;
@@ -63,44 +52,92 @@ export async function GET(_req: Request, { params }: { params: Promise<{ lang: s
   const label = L(lang, copy.label.id, copy.label.en);
   const description = L(lang, copy.description.id, copy.description.en);
 
+  // the panel's own line, short like the sign-in page's; the page's words stay on the left
+  const tagline = L(lang, 'Data, workflow, dan tugas dalam satu aplikasi.', 'Data, workflows, and tasks in one app.');
+  // skeleton rows of the app's list and table, in pixels
+  const side = [150, 120, 160, 110, 140, 125];
+  const rows = [0, 1, 2, 3, 4, 5, 6];
+
+  // Laid out like the sign-in page of Mustaka Cloud: the page's own words on the dark left, and on the right a light
+  // panel with the product's line and its dark app screen running off the corner.
   return new ImageResponse(
     (
-      <div style={{ display: 'flex', width: '100%', height: '100%', position: 'relative', background: '#f4f5f7', fontFamily: 'Figtree', color: INK }}>
-        {/* the hero's green corner light (Satori draws no repeating dot pattern, so the paper stays plain) */}
-        <div style={{ position: 'absolute', top: 0, left: 0, width: 1200, height: 630, display: 'flex', backgroundImage: `radial-gradient(circle at 88% 8%, ${rgba('#4ade80', 0.3)} 0%, ${rgba('#4ade80', 0)} 42%)` }} />
-
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 720, padding: '64px 0 60px 72px', position: 'relative' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <svg width="62" height="34" viewBox="0 0 364.51 202.79" fill={INK}>
+      <div style={{ display: 'flex', width: '100%', height: '100%', background: INK, fontFamily: 'Figtree', color: PAPER }}>
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 560, padding: '52px 40px 50px 64px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 52, height: 52, borderRadius: 14, background: PAPER }}>
+              <svg width="34" height="19" viewBox="0 0 364.51 202.79" fill={INK}>
               <path d="M272.4,101.79l-88.69,94.6c-12.46,13.3-34.78,4.48-34.78-13.75V101L237.62,6.4C250.09-6.9,272.4,1.92,272.4,20.15Z" />
               <path d="M334.14,121.42V86c0-18.23-22.31-27-34.78-13.75L272.4,101v81.64c0,18.23,22.32,27.05,34.78,13.75L320.66,182l13.48-14.38,28.8-30.72a5.78,5.78,0,0,0-4.21-9.73H339.92A5.77,5.77,0,0,1,334.14,121.42Z" />
               <path d="M114.15,6.4h0L25.46,101h0L1.57,126.48a5.78,5.78,0,0,0,4.22,9.73H19.68A5.78,5.78,0,0,1,25.46,142v40.65c0,18.23,22.31,27.05,34.78,13.75l88.69-94.6v-81C148.93,2.65,127-6.44,114.15,6.4Z" />
             </svg>
-            <span style={{ fontFamily: 'Bricolage', fontWeight: 600, fontSize: 36 }}>Mustaka</span>
+            </div>
+            <span style={{ fontFamily: 'Bricolage', fontWeight: 600, fontSize: 34 }}>Mustaka</span>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-            <div style={{ display: 'flex', alignSelf: 'flex-start', alignItems: 'center', gap: 10, padding: '8px 18px', border: `1px solid ${LINE}`, borderRadius: 999, background: '#ffffff', fontSize: 22, fontWeight: 600 }}>
-              <div style={{ display: 'flex', width: 10, height: 10, borderRadius: 999, background: '#16a34a' }} />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 22, fontWeight: 600, color: SOFT }}>
+              <div style={{ display: 'flex', width: 10, height: 10, borderRadius: 999, background: '#34d399' }} />
               {label}
             </div>
-            <div style={{ display: 'flex', fontFamily: 'Bricolage', fontWeight: 600, fontSize: headline.length > 40 ? 58 : 72, lineHeight: 1.04, letterSpacing: '-0.025em' }}>
+            <div style={{ display: 'flex', fontFamily: 'Bricolage', fontWeight: 600, fontSize: headline.length > 40 ? 50 : 62, lineHeight: 1.05, letterSpacing: '-0.025em' }}>
               {headline}
             </div>
-            <div style={{ display: 'flex', fontSize: 25, lineHeight: 1.4, color: MUTED, lineClamp: 3 }}>{description}</div>
+            <div style={{ display: 'flex', fontSize: 22, lineHeight: 1.4, color: SOFT, lineClamp: 3 }}>{description}</div>
           </div>
 
-          <span style={{ display: 'flex', fontSize: 22, fontWeight: 600, color: MUTED }}>mustaka.id</span>
+          <span style={{ display: 'flex', fontSize: 21, fontWeight: 600, color: SOFT }}>mustaka.id</span>
         </div>
 
-        <div style={{ display: 'flex', position: 'relative', flex: 1, margin: '50px 20px 0 0' }}>
-          {MODULES.map((m, i) => (
-            <div key={m.slug} style={{ position: 'absolute', left: SPOTS[i].x, top: SPOTS[i].y, display: 'flex', alignItems: 'center', justifyContent: 'center', width: 112, height: 112, borderRadius: 28, border: `1px solid ${LINE}`, background: '#ffffff', boxShadow: `0 24px 32px -18px ${rgba(INK, 0.35)}`, transform: `rotate(${SPOTS[i].r}deg)` }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 78, height: 78, borderRadius: 22, background: rgba(TONES[m.tone], 0.13) }}>
-                <img src={iconSrc(m.icon, TONES[m.tone])} width={46} height={46} alt="" />
+        <div style={{ display: 'flex', position: 'relative', flex: 1, margin: '24px 24px 24px 0', borderRadius: 32, background: PAPER, overflow: 'hidden' }}>
+          <div style={{ display: 'flex', position: 'absolute', left: 56, top: 56, width: 520, fontFamily: 'Bricolage', fontWeight: 600, fontSize: 40, lineHeight: 1.12, letterSpacing: '-0.02em', color: INK }}>
+            {tagline}
+          </div>
+
+          {/* the app's screen, cut by the panel's corner */}
+          <div style={{ display: 'flex', flexDirection: 'column', position: 'absolute', left: 64, top: 238, width: 620, height: 420, borderRadius: 20, background: APP, border: `1px solid ${APP_LINE}` }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: 44, padding: '0 18px', borderBottom: `1px solid ${APP_LINE}`, fontSize: 17, fontWeight: 600 }}>
+              <img src={iconSrc('solar:widget-5-linear', SOFT)} width={18} height={18} alt="" />
+              Mustaka
+            </div>
+            <div style={{ display: 'flex', flex: 1 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, width: 60, paddingTop: 12, borderRight: `1px solid ${APP_LINE}` }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 38, height: 38, borderRadius: 10, background: PAPER }}>
+                  <svg width="24" height="14" viewBox="0 0 364.51 202.79" fill={INK}>
+              <path d="M272.4,101.79l-88.69,94.6c-12.46,13.3-34.78,4.48-34.78-13.75V101L237.62,6.4C250.09-6.9,272.4,1.92,272.4,20.15Z" />
+              <path d="M334.14,121.42V86c0-18.23-22.31-27-34.78-13.75L272.4,101v81.64c0,18.23,22.32,27.05,34.78,13.75L320.66,182l13.48-14.38,28.8-30.72a5.78,5.78,0,0,0-4.21-9.73H339.92A5.77,5.77,0,0,1,334.14,121.42Z" />
+              <path d="M114.15,6.4h0L25.46,101h0L1.57,126.48a5.78,5.78,0,0,0,4.22,9.73H19.68A5.78,5.78,0,0,1,25.46,142v40.65c0,18.23,22.31,27.05,34.78,13.75l88.69-94.6v-81C148.93,2.65,127-6.44,114.15,6.4Z" />
+            </svg>
+                </div>
+                {['solar:database-linear', 'solar:routing-2-linear', 'solar:checklist-minimalistic-linear', 'solar:chart-square-linear'].map((icon, i) => (
+                  <div key={icon} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 38, height: 38, borderRadius: 10, background: i === 0 ? BAR : 'transparent' }}>
+                    <img src={iconSrc(icon, i === 0 ? PAPER : SOFT)} width={20} height={20} alt="" />
+                  </div>
+                ))}
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14, width: 200, padding: '14px 14px', borderRight: `1px solid ${APP_LINE}` }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 16, fontWeight: 600 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 28, height: 28, borderRadius: 8, background: BAR, fontSize: 11 }}>MU</div>
+                  Mustaka
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 34, padding: '0 10px', borderRadius: 9, border: `1px solid ${APP_LINE}`, fontSize: 15, color: SOFT }}>
+                  <img src={iconSrc('solar:add-circle-linear', '#34d399')} width={16} height={16} alt="" />
+                  {L(lang, 'Buat', 'Create')}
+                </div>
+                {side.map((w, i) => <div key={i} style={{ display: 'flex', width: w, height: 12, borderRadius: 999, background: BAR }} />)}
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14, flex: 1, padding: '18px 18px' }}>
+                <div style={{ display: 'flex', width: 110, height: 14, borderRadius: 999, background: BAR }} />
+                {rows.map((r) => (
+                  <div key={r} style={{ display: 'flex', gap: 14 }}>
+                    <div style={{ display: 'flex', width: 140, height: 16, borderRadius: 999, background: BAR }} />
+                    <div style={{ display: 'flex', width: 90, height: 16, borderRadius: 999, background: BAR }} />
+                    <div style={{ display: 'flex', width: 70, height: 16, borderRadius: 999, background: r === 1 ? 'rgba(52, 211, 153, 0.35)' : BAR }} />
+                  </div>
+                ))}
               </div>
             </div>
-          ))}
+          </div>
         </div>
       </div>
     ),
