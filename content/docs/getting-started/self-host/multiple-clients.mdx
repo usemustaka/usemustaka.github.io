@@ -121,7 +121,7 @@ cd /srv/edge && docker compose exec edge caddy reload --config /etc/caddy/Caddyf
 </Step>
 </Steps>
 
-`COMPOSE_PROJECT_NAME` harus berbeda untuk tiap klien. Nama itu memisahkan container dan image, sehingga memperbarui satu klien tidak mengganti image klien lain.
+`COMPOSE_PROJECT_NAME` harus berbeda untuk tiap klien. Nama itu memisahkan container dan jaringan. Image-nya satu dan dipakai bersama (ditarik sekali per versi, jadi klien kedua dan seterusnya tidak mengunduh lagi). Agar tiap klien diperbarui sendiri-sendiri, isi `MUSTAKA_TAG` di `.env` masing-masing dengan versi tetap, bukan `latest`.
 
 ## Yang dilakukan berkas override
 
@@ -138,7 +138,7 @@ Perbarui satu per satu, cadangan semuanya dulu:
 
 ```bash
 for d in harapan nur; do (cd /srv/$d && docker compose exec -T worker bun --env-file=/storage/secrets/env apps/api/scripts/backup.ts); done
-for d in harapan nur; do (cd /srv/$d && git pull && docker compose up -d --build && docker compose ps); done
+for d in harapan nur; do (cd /srv/$d && docker compose pull && docker compose up -d && docker compose ps); done
 ```
 
 Periksa `/api/health` tiap domain sebelum menganggap selesai. Cadangan di luar server dan salinan `storage/secrets` berlaku per klien, seperti di [Cadangan](/docs/getting-started/self-host/backups).

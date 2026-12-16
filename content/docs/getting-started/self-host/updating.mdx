@@ -19,16 +19,22 @@ Jangan memperbarui tanpa cadangan yang baru.
 ### Ambil versi baru
 
 ```bash
-git pull
+git fetch --tags
+git checkout v0.2.0
 ```
 
-Atau `git checkout v0.2.0` untuk versi tertentu.
-</Step>
-<Step>
-### Bangun ulang dan nyalakan
+Ini memperbarui `docker-compose.yml`. Lalu isi versi yang sama di `.env`:
 
 ```bash
-docker compose up -d --build
+MUSTAKA_TAG=0.2.0
+```
+</Step>
+<Step>
+### Tarik image dan nyalakan
+
+```bash
+docker compose pull
+docker compose up -d
 ```
 
 Migrasi berjalan otomatis dan hanya menambah. Compose memulai ulang layanan yang berubah saja.
@@ -44,7 +50,9 @@ Pastikan jawabannya `"status":"ok"` dengan versi yang diharapkan.
 </Step>
 </Steps>
 
-Diuji dengan latihan pembaruan dari 0.1.0 ke 0.1.1 yang membawa satu migrasi: aplikasi tidak menjawab sekitar 8 detik, tepat saat container diganti. Membangun image memakan waktu paling lama (beberapa menit), tetapi versi lama tetap melayani selama itu.
+Diuji dengan latihan pembaruan dari 0.1.0 ke 0.1.1 yang membawa satu migrasi: seluruh pembaruan selesai dalam sekitar 15 detik, dan aplikasi tidak menjawab sekitar 9 detik, tepat saat container diganti. Menarik image berjalan di latar belakang, dan versi lama tetap melayani selama itu.
+
+Tanpa akses ke registri (misalnya fork sendiri), `docker compose up -d --build` membangun image dari kode di server; itu memakan beberapa menit.
 
 ## Mode pemeliharaan
 
@@ -61,5 +69,5 @@ Mode ini juga bisa dinyalakan dari **Pengaturan › Umum**.
 
 Tidak ada pengembalian otomatis. Migrasi yang gagal dibatalkan dan versi lama tetap berjalan. Bila API tidak sehat setelah pembaruan:
 
-1. `git checkout <versi lama>` lalu `docker compose up -d --build`. Karena migrasi hanya menambah, kode lama biasanya tetap berjalan.
+1. Isi `MUSTAKA_TAG` dengan versi lama di `.env`, lalu `docker compose pull && docker compose up -d`. Karena migrasi hanya menambah, versi lama biasanya tetap berjalan. Diuji: kembali dari 0.1.1 ke 0.1.0 selesai dalam sekitar 16 detik.
 2. Bila database rusak, pulihkan cadangan dari langkah pertama. Lihat [Cadangan dan pemulihan](/docs/operations/backup-and-restore).

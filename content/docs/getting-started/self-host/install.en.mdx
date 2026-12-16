@@ -24,13 +24,24 @@ APP_URL=https://sekolah.example.id
 Without `.env`, the address is `http://localhost:3000`, which opens only from the machine itself (enough to try it on a laptop). See [Domain and HTTPS](/docs/getting-started/self-host/domain-and-https).
 </Step>
 <Step>
+### Sign in to the image registry (once)
+
+The Mustaka image lives in a private GitHub registry (`ghcr.io`). Sign in with your GitHub username and the read token (`read:packages`) the Mustaka maintainer gave you:
+
+```bash
+docker login ghcr.io
+```
+
+Docker keeps the token on the server; it never goes into the repository or `.env`.
+</Step>
+<Step>
 ### Start
 
 ```bash
 docker compose up -d
 ```
 
-The order is automatic: secrets are created in `storage/secrets/`, the database gets ready, migrations run, then the API, worker, and web server start.
+The image is pulled from the registry (about 330 MB the first time), not built on the server. The order is automatic: secrets are created in `storage/secrets/`, the database gets ready, migrations run, then the API, worker, and web server start.
 </Step>
 <Step>
 ### Finish setup

@@ -8,12 +8,12 @@ Mustaka dipasang **satu instance per lembaga**. Satu instance bisa berisi banyak
 | Kebutuhan | Minimal |
 |---|---|
 | Sistem operasi | Linux, disarankan Ubuntu LTS |
-| Memori | 2 GB RAM; tambahkan swap bila build pertama terasa sempit |
+| Memori | 2 GB RAM |
 | Perangkat lunak | Docker dan Docker Compose, serta Git |
 | Jaringan | Port 80 dan 443 terbuka |
 | Domain (opsional) | Record A yang mengarah ke IP server, untuk HTTPS otomatis |
 
-Tidak perlu memasang Bun, Node.js, atau PostgreSQL di server: semuanya berjalan di dalam container. Image dibangun di server dari kode, jadi build pertama butuh beberapa menit.
+Tidak perlu memasang Bun, Node.js, atau PostgreSQL di server: semuanya berjalan di dalam container. Image sudah jadi dan ditarik dari registri, jadi tidak ada build di server dan pemasangan hanya menunggu unduhan.
 
 ## Yang berjalan
 
@@ -27,6 +27,6 @@ Tidak perlu memasang Bun, Node.js, atau PostgreSQL di server: semuanya berjalan 
 
 ## Beberapa klien dalam satu server
 
-Satu klien yang diam memakai sekitar 220 MB (API 70, worker 70, database 45 sampai 65, server web 15), dan pintu depan bersama sekitar 20 MB. Itu angka tanpa pemakai. Dengan 150 orang memakai aplikasi bersamaan (uji beban di laptop, data demo), API sekitar 145 MB, database 120 MB, server web 80 MB, dan jawaban rata-rata 8 milidetik (95% di bawah 20 milidetik). Database yang paling bekerja: ±85% dari satu inti CPU untuk 150 orang. Data sungguhan lebih besar dari data demo, jadi anggap ini batas bawah beban, bukan jaminan. Pegangan sementara: VPS 2 vCPU dan 2 GB cukup untuk satu klien dengan sekitar 100 orang aktif, atau dua klien kecil; 4 GB lebih longgar untuk tiga. Membangun image menghabiskan memori sesaat, jadi bangun klien satu per satu. Caranya ada di [Beberapa klien dalam satu server](/docs/getting-started/self-host/multiple-clients).
+Satu klien yang diam memakai sekitar 220 MB (API 70, worker 70, database 45 sampai 65, server web 15), dan pintu depan bersama sekitar 20 MB. Itu angka tanpa pemakai. Dengan 150 orang memakai aplikasi bersamaan (uji beban di laptop, data demo), API sekitar 145 MB, database 120 MB, server web 80 MB, dan jawaban rata-rata 8 milidetik (95% di bawah 20 milidetik). Database yang paling bekerja: ±85% dari satu inti CPU untuk 150 orang. Data sungguhan lebih besar dari data demo, jadi anggap ini batas bawah beban, bukan jaminan. Pegangan sementara: VPS 2 vCPU dan 2 GB cukup untuk satu klien dengan sekitar 100 orang aktif, atau dua klien kecil; 4 GB lebih longgar untuk tiga. Memperbarui klien satu per satu juga menjaga pemakaian memori tetap rendah. Caranya ada di [Beberapa klien dalam satu server](/docs/getting-started/self-host/multiple-clients).
 
 Lanjut ke [Memasang](/docs/getting-started/self-host/install).

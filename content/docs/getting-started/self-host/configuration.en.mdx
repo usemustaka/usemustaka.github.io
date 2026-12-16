@@ -13,6 +13,7 @@ Mustaka runs without a `.env`, but on a server set `APP_URL`. Set the rest only 
 | `LOG_LEVEL` | Process log detail: `error`, `warn`, `info` (default), `debug` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Sign in with Google |
 | `OPENCODE_GO_API_KEY`, `ANTHROPIC_API_KEY` | Model keys for the [Assistant](/docs/guide/more/assistant), one per provider. Empty keeps the Assistant off |
+| `MUSTAKA_TAG`, `MUSTAKA_IMAGE` | The image version to run (for example `0.1.0`; default `latest`, the newest release) and the image name. Changing `MUSTAKA_TAG` and then `docker compose pull && docker compose up -d` is how to update and roll back. See [Updating](/docs/getting-started/self-host/updating) |
 | `CADDY_URL` | Only when another proxy in front already handles HTTPS (Nginx Proxy Manager, Cloudflare Tunnel): the address the web server serves, usually `:80`. Empty means the same as `APP_URL`. See [Domain and HTTPS](/docs/getting-started/self-host/domain-and-https) |
 | `TRUSTED_PROXIES` | The IP address or range of that proxy, so the Log and the rate limits see the real person's address. Default: the machine itself only |
 

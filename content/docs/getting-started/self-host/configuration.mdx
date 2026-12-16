@@ -13,6 +13,7 @@ Mustaka berjalan tanpa `.env`, tetapi di server isi `APP_URL`. Isi yang lain han
 | `LOG_LEVEL` | Detail log proses: `error`, `warn`, `info` (bawaan), `debug` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Masuk dengan Google |
 | `OPENCODE_GO_API_KEY`, `ANTHROPIC_API_KEY` | Kunci model untuk [Asisten](/docs/guide/more/assistant), satu per penyedia. Kosong berarti Asisten mati |
+| `MUSTAKA_TAG`, `MUSTAKA_IMAGE` | Versi image yang dijalankan (misalnya `0.1.0`; bawaan `latest`, rilis terbaru) dan nama imagenya. Mengganti `MUSTAKA_TAG` lalu `docker compose pull && docker compose up -d` adalah cara memperbarui dan mengembalikan versi. Lihat [Memperbarui](/docs/getting-started/self-host/updating) |
 | `CADDY_URL` | Hanya bila proxy lain di depan sudah mengurus HTTPS (Nginx Proxy Manager, Cloudflare Tunnel): alamat yang dilayani server web, biasanya `:80`. Kosong berarti sama dengan `APP_URL`. Lihat [Domain dan HTTPS](/docs/getting-started/self-host/domain-and-https) |
 | `TRUSTED_PROXIES` | Alamat IP atau rentang proxy itu, supaya Log dan pembatas laju melihat IP orang sebenarnya. Bawaan hanya mesin itu sendiri |
 
