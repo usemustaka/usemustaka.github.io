@@ -1,21 +1,30 @@
-import { Icon } from '@/components/Icon';
-import { L, type Lang } from '@/lib/i18n';
+import { Icon, type IconName } from '@/components/Icon';
+import { href, L, type Lang } from '@/lib/i18n';
 import { LINKS } from '@/lib/site';
 import s from './Hero.module.css';
 
+const APPS: { icon: IconName; name: string }[] = [
+  { icon: 'brand:google-docs', name: 'Google Docs' },
+  { icon: 'brand:google-sheets', name: 'Google Sheets' },
+  { icon: 'logos:whatsapp-icon', name: 'WhatsApp' },
+  { icon: 'logos:telegram', name: 'Telegram' },
+];
+
 /** A dotted stage that opens from the centre; four product cards land from the sides, then the words rise.
-    The cards show real parts of Mustaka (a table, an approval, the assistant, a dashboard), not decoration. */
+    The cards show real parts of Mustaka (a workflow, an approval, the assistant, the integrations), not decoration. */
 export function Hero({ lang }: { lang: Lang }) {
   return (
     <section className={s.hero} aria-labelledby="hero-title">
       <div className={s.stage} data-tone="green">
         <div className={`${s.deco} ${s.tl}`} aria-hidden="true">
-          <div className={s.card} data-tone="blue">
-            <p className={s.cardHead} data-tone="blue"><Icon name="solar:database-bold-duotone" size={16} />{L(lang, 'Pelanggan', 'Customers')}</p>
-            <div className={s.rows}>
-              <span><i data-tone="1">RW</i>Rina Wulandari<em data-st="ok">{L(lang, 'Aktif', 'Active')}</em></span>
-              <span><i data-tone="2">AR</i>Arif Rahman<b className={s.swap}><em data-st="warn">{L(lang, 'Ditinjau', 'Review')}</em><em data-st="ok">{L(lang, 'Aktif', 'Active')}</em></b></span>
-              <span><i data-tone="3">CL</i>Citra Lestari<em data-st="ok">{L(lang, 'Aktif', 'Active')}</em></span>
+          <div className={s.card} data-tone="violet">
+            <p className={s.cardHead} data-tone="violet"><Icon name="solar:routing-2-bold-duotone" size={16} />Workflow</p>
+            {/* a flow the user builds themselves: steps in a chain, and room for one more */}
+            <div className={`${s.rows} ${s.flow}`}>
+              <span data-tone="amber"><Icon name="solar:clipboard-list-bold-duotone" size={18} />{L(lang, 'Formulir dikirim', 'Form submitted')}</span>
+              <span data-tone="green"><Icon name="solar:check-circle-bold-duotone" size={18} />{L(lang, 'Minta persetujuan', 'Ask for approval')}</span>
+              <span data-tone="blue"><Icon name="solar:bell-bold-duotone" size={18} />{L(lang, 'Beri tahu tim', 'Notify the team')}</span>
+              <span className={s.add}><Icon name="solar:add-circle-linear" size={16} />{L(lang, 'Tambah langkah', 'Add a step')}</span>
             </div>
           </div>
           <span className={`${s.tile} ${s.tileCheck}`} data-tone="green"><Icon name="solar:check-circle-bold" size={36} /></span>
@@ -46,15 +55,15 @@ export function Hero({ lang }: { lang: Lang }) {
         </div>
 
         <div className={`${s.deco} ${s.br}`} aria-hidden="true">
-          <div className={s.card} data-tone="pink">
-            <p className={s.cardHead} data-tone="pink"><Icon name="solar:pie-chart-2-bold-duotone" size={16} />{L(lang, 'Dasbor', 'Dashboard')}</p>
-            <div className={s.inner}>
-              <small>{L(lang, 'Penjualan bulan ini', 'Sales this month')}</small>
-              <b className={s.kpi}>Rp 184 jt <em>+12%</em></b>
-              <span className={s.bars}>{[40, 55, 48, 70, 62, 88].map((h) => <i key={h} style={{ height: `${h}%` }} />)}</span>
+          <div className={s.card} data-tone="blue">
+            <p className={`${s.cardHead} ${s.padLeft}`}>{L(lang, 'Integrasi', 'Integrations')}</p>
+            <div className={s.apps}>
+              {APPS.map((a) => <span key={a.name} title={a.name}><Icon name={a.icon} size={28} /></span>)}
             </div>
+            {/* mustaka.md section 6: these connect through HTTP Request or Webhook, never claimed as built in */}
+            <small className={s.via}>{L(lang, 'Lewat HTTP Request atau Webhook', 'Through HTTP Request or Webhook')}</small>
           </div>
-          <span className={`${s.tile} ${s.tileLock}`} data-tone="teal"><Icon name="solar:shield-keyhole-bold-duotone" size={36} /></span>
+          <span className={`${s.tile} ${s.tileLock}`} data-tone="blue"><Icon name="solar:plug-circle-bold-duotone" size={36} /></span>
         </div>
 
         <div className={s.center}>
@@ -91,11 +100,11 @@ export function Hero({ lang }: { lang: Lang }) {
               ' in one app. You hold the data, and you decide who gets to see it.')}
           </p>
           <div className={`btn-row ${s.ctas}`}>
-            <a className="btn btn--primary btn--lg btn--icon" href={LINKS.register}>
-              {L(lang, 'Mulai sekarang', 'Get started')}
+            <a className="btn btn--primary btn--lg btn--icon" href={LINKS.demo}>
+              {L(lang, 'Minta demo', 'Request a demo')}
               <span className="btn__icon"><Icon name="solar:arrow-right-up-linear" size={18} /></span>
             </a>
-            <a className="btn btn--secondary btn--lg" href={LINKS.demo}>{L(lang, 'Minta demo', 'Request a demo')}</a>
+            <a className="btn btn--secondary btn--lg" href={href(lang, 'features')}>{L(lang, 'Semua fitur', 'All features')}</a>
           </div>
           <ul className={s.points}>
             <li>{L(lang, 'Untuk kebutuhan apa pun', 'For any kind of work')}</li>

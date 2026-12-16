@@ -4,6 +4,7 @@ import { AccessMock, AppWindow, AssistantMock, ChartMock, Crew, FlowMock, FormMo
 import { L, href, type Lang } from '@/lib/i18n';
 import { LINKS, type Tone } from '@/lib/site';
 import { Cta } from './Cta';
+import { getPlans } from './plans';
 import { Hero } from './Hero';
 import s from './Home.module.css';
 import { Questions } from './Questions';
@@ -168,7 +169,7 @@ export function privacyPoints(lang: Lang): { to: string; icon: IconName; tone: T
 function Privacy({ lang }: { lang: Lang }) {
   const items = privacyPoints(lang);
   return (
-    <section className={`section ${s.privacy}`} id="privacy">
+    <section className="section" id="privacy">
       <div className="container">
         <div className="head head--center">
           <span className="eyebrow" data-tone="teal"><Icon name="solar:shield-keyhole-bold-duotone" size={18} /> {L(lang, 'Privasi', 'Privacy')}</span>
@@ -193,48 +194,7 @@ function Privacy({ lang }: { lang: Lang }) {
 }
 
 function Pricing({ lang }: { lang: Lang }) {
-  const plans = [
-    {
-      icon: 'solar:cloud-bold-duotone' as IconName,
-      tone: 'blue' as Tone,
-      name: 'Cloud',
-      featured: true,
-      d: L(lang, 'Mulai tanpa memasang apa pun.', 'Start without installing anything.'),
-      items: [
-        L(lang, 'Kami urus server, pembaruan, dan cadangan', 'We run the servers, updates, and backups'),
-        L(lang, 'Semua fitur Mustaka', 'Every Mustaka feature'),
-        L(lang, 'Asisten AI opsional', 'Optional AI assistant'),
-        L(lang, 'Masuk dari mana saja', 'Sign in from anywhere'),
-      ],
-      cta: { label: L(lang, 'Mulai sekarang', 'Get started'), url: LINKS.register },
-    },
-    {
-      icon: 'solar:server-square-bold-duotone' as IconName,
-      tone: 'violet' as Tone,
-      name: 'Self-host',
-      d: L(lang, 'Pasang di server Anda sendiri.', 'Run it on your own server.'),
-      items: [
-        L(lang, 'Data tidak pernah keluar dari server Anda', 'Your data never leaves your server'),
-        L(lang, 'Pemasangan dengan satu perintah', 'Installs with one command'),
-        L(lang, 'Cadangan harian dan pembaruan yang aman', 'Daily backups and safe updates'),
-        L(lang, 'Pakai domain sendiri', 'Use your own domain'),
-      ],
-      cta: { label: L(lang, 'Minta penawaran', 'Request a quote'), url: L(lang, LINKS.quote.id, LINKS.quote.en) },
-    },
-    {
-      icon: 'solar:buildings-2-bold-duotone' as IconName,
-      tone: 'orange' as Tone,
-      name: 'Enterprise',
-      d: L(lang, 'Untuk organisasi dengan banyak unit.', 'For organisations with many units.'),
-      items: [
-        L(lang, 'Banyak unit dalam satu sistem', 'Many units in one system'),
-        L(lang, 'Cloud atau server sendiri', 'Cloud or your own server'),
-        L(lang, 'Kebutuhan khusus dibahas bersama', 'Special needs worked out together'),
-        L(lang, 'Dukungan langsung lewat email', 'Direct support by email'),
-      ],
-      cta: { label: L(lang, 'Hubungi kami', 'Contact us'), url: `mailto:${LINKS.email}` },
-    },
-  ];
+  const plans = getPlans(lang);
   return (
     <section className="section section--soft" id="pricing">
       <div className="container">

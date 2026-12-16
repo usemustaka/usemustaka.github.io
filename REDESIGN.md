@@ -42,10 +42,10 @@ Mustaka is a general productivity and data app: easy for anyone, private by defa
 
 Indonesian stays at `/`, English at `/en/` (switch in `lib/i18n.ts` if that changes).
 
-**Navbar:** left: Product (dropdown with every module and an integrations card linking to the Features section), Privacy. Pricing lives on Home and in the footer only. Right: Docs, language, theme toggle, Log in, Get started.
+**Navbar:** left: Product (dropdown with every module and an integrations card linking to the Features section), Privacy. Docs (plain text link). Pricing lives on Home and in the footer only. Right: search, language, theme toggle, Log in, Request a demo. Closed-source: there is no sign-up anywhere; every primary call to action is Request a demo.
 **Footer:** sitemap with Product, Platform, Resources, Company columns and the language switch.
 
-**Home order:** Hero (headline, CTAs, laptop mockup) → explanation with three benefits → compact bento (8 cards, caption under each card, no section heading, order-first) → AI Assistant → Privacy → Pricing (Cloud featured, no numbers) → Questions (two-column card grid, every answer visible) → CTA → footer. No comparison section, no integrations on Home.
+**Home order:** Hero (headline, CTAs, laptop mockup drawn after the real app: the AI Assistant proposes a leave table, form and approval flow and waits for approval; approved changes land in the draft, never a sales or POS screen) → explanation with three benefits → compact bento (8 cards, caption under each card, no section heading, order-first) → AI Assistant → Privacy → Pricing (Cloud featured, no numbers) → Questions (large drop-downs across the page, native `<details>`, one open at a time; an answer can run to several paragraphs and has an illustration below it, from `components/mocks/Mocks.tsx`) → CTA (an inverted panel: the ask on the left, Cloud, Self-host and Enterprise as ways in on the right, read from `components/home/plans.ts` like the pricing cards) → footer. No comparison section, no integrations on Home.
 
 **Privacy and security:** explains security, not the legal text. Hero stage with the lock capsule; "who sees what" (one table seen by Admin, Finance, Staff in turn, columns and rows locking, driven by one animated `--step` custom property); Cloud, Self-host, Enterprise as one section each (text beside a large moving visual, alternating sides); the six privacy promises; the update-with-rollback steps; links to the Privacy Policy and Terms. Motion runs only without `prefers-reduced-motion`. The footer's Platform column links it as "Privacy and security"; the Company column links the Privacy Policy page.
 
@@ -59,13 +59,11 @@ Indonesian stays at `/`, English at `/en/` (switch in `lib/i18n.ts` if that chan
 
 ## Links
 
-- Docs: `https://app.mustaka.id/docs`
-- Log in: `https://app.mustaka.id/login`
-- Sign up: `https://app.mustaka.id/register`
+- Docs: `/docs/getting-started/` on this site (`/en/docs/...` in English)
+- Log in: `https://cloud.mustaka.id/sign-in`
 - Demo and quotes: `info@sekeco.id`
 
 ## Open items
 
 - Real screenshots (data table with record panel, dashboard, workflow canvas, Tasks inbox, Assistant, public form on a phone), light and dark.
 - Privacy and Legal placeholders marked `[TBD]`: legal entity, address, cloud server location, encryption at rest, effective date. Both drafts follow Indonesia's PDP Law (UU No. 27/2022) for now; the audience is international, so a GDPR review is a follow-up.
-- Confirm the login and sign-up URLs (the domain did not resolve from the build machine).

@@ -1,4 +1,4 @@
-/* the hero's dotted card again: the closing call to action, the sitemap with arrows, the product's tiles scattered across the middle */
+/* the hero's dotted card again: the closing call to action, a short sitemap, the product's tiles scattered across the middle */
 .footer {
   padding: 8px 16px 16px;
 }
@@ -56,8 +56,9 @@
 
 .links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 40px;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: end;
+  gap: 32px clamp(40px, 6vw, 96px);
   align-content: start;
   padding-top: 8px;
 }
@@ -77,24 +78,23 @@
   list-style: none;
 }
 
-/* the arrow sits on the first line, so a label that wraps stays aligned */
 .links a {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 10px;
+  display: inline-block;
   padding-block: 4px;
   font-size: 0.95rem;
-  line-height: 1.4;
 }
 
-.arrow {
-  flex: none;
-  margin-top: 0.2em;
-  color: var(--muted);
-  transition: color 0.15s;
+.links a:hover {
+  color: var(--brand);
 }
 
-.links a:hover .arrow {
+.mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mail svg {
   color: var(--brand);
 }
 
@@ -153,6 +153,12 @@
     grid-template-columns: 1fr;
   }
 
+  /* one column: the links line up under the text above, two equal columns from the left edge */
+  .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+  }
+
   .tile {
     width: 60px;
     height: 60px;
@@ -201,11 +207,6 @@
 
   .links {
     gap: 28px 20px;
-  }
-
-  .links a {
-    gap: 8px;
-    font-size: 0.9rem;
   }
 
   .base {

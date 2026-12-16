@@ -26,7 +26,7 @@ export const privacy: { id: LegalDoc; en: LegalDoc } = {
           {
             list: [
               "Our marketing website. This is the public site that describes Mustaka. It collects almost nothing (see section 12).",
-              "Mustaka Cloud. This is an account at app.mustaka.id, where we run the servers, updates, and backups for you. For the data your organisation puts into Mustaka, your organisation is the controller (the party that decides why and how the data is used) and we are the processor (the party that handles the data on its behalf and on its instructions). For account and billing data, we are the controller.",
+              "Mustaka Cloud. This is an account at cloud.mustaka.id, where we run the servers, updates, and backups for you. For the data your organisation puts into Mustaka, your organisation is the controller (the party that decides why and how the data is used) and we are the processor (the party that handles the data on its behalf and on its instructions). For account and billing data, we are the controller.",
               "Self-host. This is when your organisation installs Mustaka on its own server. In that case your data stays on your server and never reaches us, so we process none of the data you store in Mustaka. We only hold the contact, licence, and billing details we need to deal with your organisation.",
             ],
           },
@@ -225,7 +225,7 @@ export const privacy: { id: LegalDoc; en: LegalDoc } = {
           {
             list: [
               "Situs web pemasaran kami. Ini adalah situs publik yang menjelaskan Mustaka. Situs ini hampir tidak mengumpulkan data apa pun (lihat bagian 12).",
-              "Mustaka Cloud. Ini adalah akun di app.mustaka.id, tempat kami menjalankan server, pembaruan, dan cadangan untuk Anda. Untuk data yang dimasukkan organisasi Anda ke Mustaka, organisasi Anda adalah pengendali (pihak yang menentukan tujuan dan cara data digunakan) dan kami adalah prosesor (pihak yang mengolah data atas nama dan sesuai instruksi pengendali). Untuk data akun dan penagihan, kami adalah pengendali.",
+              "Mustaka Cloud. Ini adalah akun di cloud.mustaka.id, tempat kami menjalankan server, pembaruan, dan cadangan untuk Anda. Untuk data yang dimasukkan organisasi Anda ke Mustaka, organisasi Anda adalah pengendali (pihak yang menentukan tujuan dan cara data digunakan) dan kami adalah prosesor (pihak yang mengolah data atas nama dan sesuai instruksi pengendali). Untuk data akun dan penagihan, kami adalah pengendali.",
               "Self-host. Ini berarti organisasi Anda memasang Mustaka di servernya sendiri. Dalam hal ini data Anda tetap berada di server Anda dan tidak pernah sampai kepada kami, sehingga kami tidak memproses data apa pun yang Anda simpan di Mustaka. Kami hanya menyimpan data kontak, lisensi, dan penagihan yang kami perlukan untuk berhubungan dengan organisasi Anda.",
             ],
           },
@@ -428,7 +428,7 @@ export const terms: { id: LegalDoc; en: LegalDoc } = {
           {
             list: [
               "'Mustaka' or 'the Service' means our app for managing data and work, including tables, forms, approval workflows, the Tasks inbox, dashboards, the People directory, the audit Log, and the optional AI Assistant.",
-              "'Mustaka Cloud' means Mustaka provided through an account at app.mustaka.id, where we run the servers, updates, and backups.",
+              "'Mustaka Cloud' means Mustaka provided through an account at cloud.mustaka.id, where we run the servers, updates, and backups.",
               "'Self-host' means Mustaka installed and run by you on your own server.",
               "'Your Data' means any data you or your users put into Mustaka.",
               "'User' means a person you allow to use Mustaka under your account or installation.",
@@ -642,7 +642,7 @@ export const terms: { id: LegalDoc; en: LegalDoc } = {
           {
             list: [
               "'Mustaka' atau 'Layanan' berarti aplikasi kami untuk mengelola data dan pekerjaan, termasuk tabel, formulir, alur persetujuan, kotak masuk Tasks, dasbor, direktori People, Log audit, dan AI Assistant yang bersifat opsional.",
-              "'Mustaka Cloud' berarti Mustaka yang disediakan melalui akun di app.mustaka.id, tempat kami menjalankan server, pembaruan, dan cadangan.",
+              "'Mustaka Cloud' berarti Mustaka yang disediakan melalui akun di cloud.mustaka.id, tempat kami menjalankan server, pembaruan, dan cadangan.",
               "'Self-host' berarti Mustaka yang dipasang dan dijalankan oleh Anda di server Anda sendiri.",
               "'Data Anda' berarti semua data yang dimasukkan Anda atau Pengguna Anda ke Mustaka.",
               "'Pengguna' berarti orang yang Anda izinkan menggunakan Mustaka di bawah akun atau instalasi Anda.",

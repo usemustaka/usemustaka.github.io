@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 // The blocks that reveal on scroll. A [data-stagger] group reveals its children one after another instead.
@@ -8,8 +9,12 @@ const TARGETS = 'main section > .container > *, main > .container > *, footer .c
 /** Marks each block with data-reveal and, the first time it comes into view, data-in. The look lives in
     globals.css; html.reveal (set in <head> before the first paint) turns it on. */
 export function Reveal() {
+  // Shell lives in the layout, so this stays mounted across client-side navigation: rescan every new page.
+  const pathname = usePathname();
   useEffect(() => {
-    const blocks = [...document.querySelectorAll<HTMLElement>(TARGETS)].filter((el) => !el.hasAttribute('data-stagger'));
+    const blocks = [...document.querySelectorAll<HTMLElement>(TARGETS)].filter(
+      (el) => !el.hasAttribute('data-stagger') && !el.hasAttribute('data-in'),
+    );
     document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((group) => {
       [...group.children].forEach((child, i) => (child as HTMLElement).style.setProperty('--i', String(i)));
     });
@@ -20,14 +25,14 @@ export function Reveal() {
         e.target.setAttribute('data-in', '');
         io.unobserve(e.target);
       }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    }, { threshold: 0.12 }); // no bottom inset: the last lines of the page must still be able to cross it
 
     for (const el of blocks) {
       el.setAttribute('data-reveal', '');
       io.observe(el);
     }
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);
 
   return null;
 }

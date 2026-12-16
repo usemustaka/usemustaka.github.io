@@ -29,9 +29,10 @@
   container-type: inline-size;
 }
 
-/* the app mock is built in em; this makes it scale with the screen width */
+/* the app mock is built in em; this makes it scale with the screen width. On narrow screens the text stops
+   shrinking and the mock drops its side columns instead (Mocks.module.css, @container). */
 .screen > * {
-  font-size: 1.32cqw;
+  font-size: max(1.524cqw, 7.5px); /* 16px on the 1050px desktop screen the pointer's path is measured on */
 }
 
 .base {

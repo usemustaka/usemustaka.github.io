@@ -50,6 +50,18 @@
   box-shadow: none;
 }
 
+/* the closing tile: not a service, just "and more" */
+.grid .more {
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+}
+
+.grid .more .tile {
+  border-style: dashed;
+  background: transparent;
+}
+
 .legal {
   margin-top: 20px;
   color: var(--muted);
@@ -122,6 +134,11 @@
   }
 }
 
+/* the toggle only matters on phones */
+.expand {
+  display: none;
+}
+
 @media (max-width: 700px) {
   .steps {
     grid-template-columns: 1fr;
@@ -129,6 +146,66 @@
 
   .grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .connected {
+    position: relative;
+    display: grid;
+    justify-items: center;
+  }
+
+  /* collapsed: eight tiles in full, the fifth row peeks out under a blur that fades into the section */
+  .connected:not(:has(.toggle:checked)) .grid li:nth-child(n + 11) {
+    display: none;
+  }
+
+  .connected:not(:has(.toggle:checked)) .grid::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--bg-soft) 85%);
+    backdrop-filter: blur(6px);
+    mask-image: linear-gradient(to bottom, transparent, #000 45%);
+    pointer-events: none;
+  }
+
+  .connected:not(:has(.toggle:checked)) .grid {
+    position: relative;
+  }
+
+  .expand {
+    display: inline-flex;
+    gap: 6px;
+    margin-top: -28px;
+    z-index: 1;
+    cursor: pointer;
+  }
+
+  .connected:has(.toggle:checked) .expand {
+    margin-top: 16px;
+  }
+
+  .expand svg {
+    transition: rotate 0.2s;
+  }
+
+  .connected:has(.toggle:checked) .expand svg {
+    rotate: 180deg;
+  }
+
+  .connected:has(.toggle:focus-visible) .expand {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .open,
+  .connected:has(.toggle:checked) .closed {
+    display: none;
+  }
+
+  .connected:has(.toggle:checked) .open {
+    display: inline;
   }
 }
 

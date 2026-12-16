@@ -1,37 +1,85 @@
-/* the hero's stage again, smaller: dotted paper, the corner light, the product's icons floating round the edge */
+/* the closing call to action: one inverted panel (dark on the light theme, light on the dark one, like the
+   highlighted plan), the ask on the left, the three ways to run Mustaka on the right */
 .wrap {
   padding-top: 0;
 }
 
-.stage {
-  position: relative;
+.panel {
+  --ink: #fff;
+  --muted: rgb(255 255 255 / 0.66);
+  --line: rgb(255 255 255 / 0.14);
+  --line-strong: rgb(255 255 255 / 0.28);
+  --surface: #0b0c0e;
+  --brand: #fff;
+  --brand-ink: #0b0c0e;
+  --brand-hover: #e6e8ec;
+  --way-ink: 62%; /* how much of its tone an icon keeps against the panel; the rest is white */
   display: grid;
-  place-items: center;
-  min-height: 560px;
-  overflow: hidden;
-  border: 1px solid var(--line);
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  padding: clamp(36px, 5.5vw, 72px);
   border-radius: 28px;
-  background: var(--dots), var(--glow), var(--bg-soft);
+  background:
+    radial-gradient(color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    radial-gradient(70% 80% at 100% 0%, color-mix(in srgb, var(--tone) 40%, transparent), transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, color-mix(in srgb, #16a34a 22%, transparent), transparent 70%),
+    var(--surface);
+  color: var(--ink);
+  box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--tone) 60%, transparent);
 }
 
-.center {
-  position: relative;
-  z-index: 2;
+[data-theme='dark'] .panel {
+  --ink: #0b0c0e;
+  --muted: rgb(11 12 14 / 0.62);
+  --line: rgb(11 12 14 / 0.12);
+  --line-strong: rgb(11 12 14 / 0.24);
+  --surface: #eef0f3;
+  --brand: #0b0c0e;
+  --brand-ink: #fff;
+  --brand-hover: #2a2c31;
+  --way-ink: 100%;
+}
+
+.copy {
   display: grid;
-  justify-items: center;
-  gap: 22px;
-  max-width: 1000px;
-  padding: clamp(56px, 8vw, 96px) 24px;
-  text-align: center;
+  justify-items: start;
+  gap: 20px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.badge svg {
+  color: #4ade80;
+}
+
+[data-theme='dark'] .badge svg {
+  color: #16a34a;
 }
 
 .title {
-  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+  max-width: 13ch;
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
-.ctas {
-  justify-content: center;
-  margin-top: 4px;
+.lead {
+  max-width: 40ch;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.55;
 }
 
 .note {
@@ -39,55 +87,114 @@
   font-size: 0.875rem;
 }
 
-.tiles {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+/* the ways in: Cloud, Self-host, Enterprise, each a card that leads to its own conversation */
+.ways {
+  display: grid;
+  gap: 12px;
+  list-style: none;
 }
 
-.tile {
-  position: absolute;
-  top: var(--y);
-  left: var(--x);
+.panel .way[data-tone] {
+  --tone-ink: color-mix(in srgb, var(--tone) var(--way-ink), #fff);
+  --tone-bg: color-mix(in srgb, var(--tone) 22%, var(--surface));
+}
+
+.way {
   display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: var(--surface);
-  box-shadow: 0 16px 30px -12px rgb(12 15 22 / 0.35);
-  color: var(--tone-ink, var(--brand));
-  rotate: var(--r);
-  translate: -50% -50%;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  transition: border-color 0.2s, background-color 0.2s, translate 0.2s;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .tile {
-    animation: float 7s ease-in-out var(--d) infinite;
+.way:hover {
+  border-color: var(--tone-ink);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  translate: 0 -2px;
+}
+
+.wayIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--tone-bg);
+  color: var(--tone-ink);
+}
+
+.wayText {
+  display: grid;
+  gap: 2px;
+}
+
+.wayText b {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.wayText small {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.wayCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.way:hover .wayCta {
+  color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  .panel {
+    grid-template-columns: 1fr;
   }
-}
-
-@keyframes float {
-  50% { transform: translateY(-10px); }
-}
-
-/* below this the tiles would reach the words */
-@media (max-width: 1100px) {
-  .tiles { display: none; }
 }
 
 @media (max-width: 640px) {
-  .stage {
-    min-height: 0;
+  .panel {
     border-radius: 22px;
   }
 
-  .ctas {
+  .copy :global(.btn-row) {
     width: 100%;
   }
 
-  .ctas :global(.btn) {
+  .copy :global(.btn) {
     flex: 1;
+  }
+
+  .panel {
+    padding: 28px 20px;
+  }
+
+  .way {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .wayIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  /* the arrow alone says where it goes */
+  .wayCta {
+    font-size: 0;
+    gap: 0;
   }
 }
