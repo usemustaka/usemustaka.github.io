@@ -1,0 +1,82 @@
+---
+title: Local development
+description: Running Mustaka and the documentation site on your own computer.
+---
+
+Requirements: [Bun](https://bun.sh) 1.4.4 or newer, Docker (for PostgreSQL), and Git.
+
+<Steps>
+<Step>
+### Set up
+
+```bash
+git clone https://github.com/usemustaka/mustaka.git
+cd mustaka
+cp .env.example .env
+bun install
+```
+</Step>
+<Step>
+### Start the database
+
+```bash
+docker compose up -d db
+```
+</Step>
+<Step>
+### Fill the database with demo data
+
+```bash
+bun run db:reset
+bun run db:seed
+```
+
+`db:reset` recreates the database and runs all migrations. `db:seed` installs the School Preset along with sample data. Demo accounts use `@mustaka.test` email addresses, for example `admin@mustaka.test`, with the password `password`.
+</Step>
+<Step>
+### Run
+
+```bash
+bun run dev
+```
+
+The API (port 8000), the worker, and the web app (http://localhost:3000) run together.
+</Step>
+</Steps>
+
+## Common commands
+
+| Command | Purpose |
+|---|---|
+| `bun run dev` | API, worker, and web app |
+| `bun run db:migrate` | Runs migrations that have not run yet |
+| `bun run ci` | Lint, typecheck, and tests |
+| `bun run e2e` | Browser tests of the daily paths (needs a running Mustaka with demo data, see below) |
+| `bun run e2e:multi` | Tests the layout of several clients on one server (needs Docker and ports 80 and 443 free) |
+| `bun run e2e:compare` | Proves a change did not alter what people see or what the API answers |
+
+## Browser tests and screenshot comparison
+
+The `apps/e2e` package uses Playwright and the Chrome already on your computer.
+
+### Daily paths
+
+Start Mustaka with the demo data, then run:
+
+```bash
+MUSTAKA_URL=http://localhost:3000 bun run e2e
+```
+
+The tests sign in as the demo admin, open the table, filter, workflow and main screens, and answer one approval Task. Use a throwaway database, because one test changes data.
+
+### Changes that must not show
+
+After condensing or tidying code, prove nothing changed:
+
+```bash
+bun run e2e:compare
+```
+
+This builds `HEAD` and the working tree. It seeds the demo data with the code of `HEAD`, clones it, and brings the working tree's copy up to date the way `prepare` does (roles and migrations). Both run side by side, and the API answers and about 140 screenshots (light and dark, desktop and phone) are compared. Parts that move by themselves (clocks, graphs) are ignored through a second take; the Log screens are left out because the new migration row makes them differ. The three variables `DATABASE_ADMIN_URL`, `DATABASE_OWNER_URL` and `DATABASE_URL` only need to point at a throwaway Postgres server; the databases are created and dropped for you.
+
+Coding rules are in [Coding standards](/docs/development/coding-standards), and how to add a migration is in [System migrations](/docs/development/migrations).

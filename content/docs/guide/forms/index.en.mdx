@@ -1,0 +1,67 @@
+---
+title: Creating a form
+description: A public entry page with its own link, for example new student registration.
+---
+
+A **Formulir** (Form) is a public entry page that opens through a link or QR code, without needing an account. Each response runs a [workflow](/docs/guide/workflows) that turns it into a record or a Task.
+
+![List of forms](/images/guide/forms.png)
+
+Creating a Form requires the **Buat workflow** (Create workflow) capability.
+
+<Steps>
+<Step>
+### Create a form
+
+Open **Workflow › Formulir**, then click **Buat formulir** (Create form).
+</Step>
+<Step>
+### Choose the question source
+
+Fill in **Nama formulir** (Form name) and choose a **Sumber pertanyaan** (Question source):
+
+| Source | Questions come from | Responses become |
+|---|---|---|
+| **Dari entity** (From entity) | The fields of an existing entity | Records in that entity |
+| **Dari nol** (From scratch) | Questions you write; a new response entity is created in Draft | Records in the new entity, once the Draft is published |
+| **Jadi tugas** (As task) | Questions you write | [Tasks](/docs/guide/tasks) with the chosen Jenis (Kind) |
+</Step>
+<Step>
+### Arrange the questions
+
+Arrange the [questions](/docs/guide/forms/questions) and [settings](/docs/guide/forms/settings). All changes are **Tersimpan otomatis** (Saved automatically).
+</Step>
+<Step>
+### Activate the workflow
+
+Open the **Workflow** tab and activate the Form's workflow. The Form accepts no responses until its workflow is active.
+</Step>
+<Step>
+### Share the link
+
+Share the link with **Salin tautan** (Copy link) or **Unduh kode QR** (Download QR code).
+</Step>
+</Steps>
+
+<Callout type="warn">
+  Anyone with the link can open the Form. Use **Kata sandi formulir** (Form password) or **Harus masuk** (Sign-in required) when the answers are not meant for the public.
+</Callout>
+
+## Editor tabs
+
+| Tab | Contents |
+|---|---|
+| **Pertanyaan** (Questions) | The question list and preview |
+| **Pengaturan** (Settings) | Who may respond, appearance, timing, quota |
+| **Jawaban** (Responses) | Incoming responses |
+| **Workflow** | The workflow that processes responses |
+
+## Examples from the Sekolah Preset
+
+- **Formulir PPDB** (Admissions form): prospective students register, a Siswa record is created with prospective status, and the Tata Usaha (administration) staff are asked to approve.
+- **Formulir izin siswa** (Student leave form): a guardian requests leave, the homeroom teacher approves.
+- **Formulir pembaruan data wali** (Guardian data update form): a guardian updates contact details, Tata Usaha approves before the data changes.
+
+## Deleting a form
+
+The link stops working and its workflow is turned off. The workflow and the responses already received stay stored.

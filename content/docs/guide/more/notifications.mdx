@@ -1,0 +1,53 @@
+---
+title: Notifikasi
+description: Kabar di lonceng dan email, kapan dikirim, dan cara mengaturnya.
+---
+
+Kabar dari Mustaka muncul di **lonceng** di rail kiri. Angkanya menunjukkan jumlah yang belum dibaca (maksimal 99+).
+
+## Lonceng
+
+Klik lonceng untuk melihat 8 kabar terbaru.
+
+- Klik judulnya untuk membuka halaman terkait. Kabarnya otomatis ditandai dibaca.
+- **Tandai dibaca** menandai satu kabar, dan **Tandai semua dibaca** menandai semuanya.
+- Kabar dari workflow punya tombol **Lihat eksekusinya di Log** bila Anda boleh membuka Log.
+- **Lihat semua riwayat** membuka **Akun saya › Notifikasi**.
+
+Kabar datang seketika tanpa memuat ulang halaman. Bila sambungan terputus, aplikasi menyambung lagi sendiri dalam beberapa detik lalu menyegarkan isinya.
+
+## Kapan Anda mendapat kabar
+
+| Kejadian | Yang menerima |
+|---|---|
+| Workflow milik Anda gagal | Pemilik workflow; tautan ke eksekusinya |
+| Node **Notifikasi** di workflow | Pemilik workflow, pemegang sebuah peran, atau satu akun |
+| Tugas diberikan kepada Anda atau masuk antrean peran Anda | Penerima, atau semua pemegang peran antrean |
+| Komentar baru di tugas | Penerima dan pemohon (catatan internal tidak dikirim ke pemohon) |
+| Status tugas berubah | Penerima dan pemohon |
+| Tenggat tugas mendekat | Penerima atau antrean; sekali untuk satu tenggat |
+| Tugas terlambat dan dieskalasi | Pemegang peran tujuan eskalasi |
+| Ada yang meminta struktur diterbitkan | Yang boleh menerbitkan |
+| Ada yang meminta salinan data pribadinya | Admin instance |
+
+Orang yang melakukan sesuatu tidak pernah diberi kabar tentang tindakannya sendiri.
+
+Untuk tugas, kabar mana yang dikirim diatur per [Jenis tugas](/docs/guide/tasks/task-kinds#notifikasi-otomatis). Pengingat tenggat hanya dikirim bila **Ingatkan sebelum tenggat** diisi pada Jenis tugas tersebut.
+
+## Mengatur
+
+Buka **Akun saya › Notifikasi**. Tabel **Jenis pemberitahuan** punya kolom **Lonceng** dan **Email** untuk tiga jenis kabar:
+
+- **Tugas dan persetujuan**
+- **Workflow**
+- **Sistem dan keamanan**: lonceng selalu menyala dan tidak bisa dimatikan.
+
+Kolom Email hanya bisa dinyalakan bila admin sudah mengatur [Email sistem](/docs/guide/more/settings#email-sistem).
+
+<Callout type="info">
+  Saat ini yang dikirim lewat email hanya pengingat tenggat dan eskalasi tugas, dan hanya bila Email untuk **Tugas dan persetujuan** dinyalakan. Kabar lain cukup di lonceng. Untuk email ke orang tertentu, pakai node [Kirim email](/docs/guide/workflows/nodes#kirim-email) di workflow.
+</Callout>
+
+## Riwayat
+
+Di bawah pengaturan ada **Riwayat** semua kabar, dikelompokkan per hari, dengan saringan **Semua** dan **Belum dibaca**. **Muat lebih banyak** membuka 20 kabar berikutnya.

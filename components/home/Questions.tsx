@@ -1,5 +1,5 @@
 import { Icon, type IconName } from '@/components/Icon';
-import { L, type Lang } from '@/lib/i18n';
+import { href, L, type Lang } from '@/lib/i18n';
 import { LINKS, type Tone } from '@/lib/site';
 import s from './Questions.module.css';
 
@@ -64,7 +64,7 @@ export function Questions({ lang }: { lang: Lang }) {
               {L(lang, 'Hubungi kami', 'Contact us')}
               <span className="btn__icon"><Icon name="solar:letter-linear" size={16} /></span>
             </a>
-            <a className="btn btn--secondary" href={LINKS.docs}>Docs</a>
+            <a className="btn btn--secondary" href={href(lang, 'docs/getting-started')}>Docs</a>
           </div>
         </div>
         <div className={s.groups} data-stagger>

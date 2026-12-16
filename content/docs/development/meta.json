@@ -1,0 +1,12 @@
+{
+  "title": "Pengembangan",
+  "description": "Standar kode, migrasi, aplikasi web",
+  "icon": "Code",
+  "root": true,
+  "pages": [
+    "index",
+    "coding-standards",
+    "migrations",
+    "web-app"
+  ]
+}

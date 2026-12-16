@@ -1,0 +1,32 @@
+---
+title: Introducing workflows
+description: A chain of nodes on a canvas that runs automatically after something happens.
+---
+
+**Workflows** hold all automatic behaviour in Mustaka: approving registrations, sending reminders, creating Tasks, or calling outside services. A workflow is built on a canvas from connected **nodes**, similar to n8n, without writing code.
+
+![Workflow list with canvas previews](/images/guide/workflow-list.png)
+
+- **Node**: one step, which can be a trigger, an action on records, logic, human approval, or an outgoing call.
+- **Item**: one piece of data flowing between nodes. Each node runs once per item. Example: a Cari Record (Find Record) node that finds 12 students produces 12 items, so the Kirim email (Send email) node after it sends 12 emails.
+- **Execution**: one run of a workflow, together with the data going in and out of each node.
+
+Creating a workflow requires the **Buat workflow** (Create workflow) capability. Other people's workflows can be opened when they are [shared](/docs/guide/access/sharing) with you.
+
+## Workflow module menu
+
+| Menu | Contents |
+|---|---|
+| **Workflow** | The workflow list: status, trigger, last run, owner |
+| **Formulir** (Forms) | [Public forms](/docs/guide/forms) |
+| **Dibagikan** (Shared) | Workflows shared with you |
+| **Folder** | Workflow folders, which pass their sharing down to their contents |
+| **Eksekusi** (Executions) | [Execution history](/docs/guide/workflows/executions); a red badge shows failures in the last 24 hours |
+
+## Safe to try
+
+- New workflows and workflows from a Preset are always **Nonaktif** (Inactive) until you activate them.
+- **Test workflow** runs a safe test: nodes that write only describe what *would* happen.
+- Every save becomes a version, and old versions can be restored.
+
+Start with [Creating a workflow](/docs/guide/workflows/create-workflow), or see the [examples](/docs/guide/workflows/examples).

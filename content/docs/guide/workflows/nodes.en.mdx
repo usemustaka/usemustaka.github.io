@@ -1,0 +1,143 @@
+---
+title: Nodes
+description: Every node you can use after the trigger.
+---
+
+## Data
+
+### Cari Record (Find Record) [#cari-record]
+
+Finds records of an **Entity** with a **Filter** and **Urutan** (Sort). **Batas jumlah** (Limit) defaults to 50, at most 200. Tick **Jalankan sekali saja** (Run once only) so the search runs once for all items, not once per item.
+
+### Buat Record (Create Record) [#buat-record]
+
+Creates a record in an **Entity** with **Isi field** (Field values) from expressions, for example Nama = `{{ nama }}`.
+
+### Ubah Record (Update Record) [#ubah-record]
+
+Updates a record by **Id record** (Record ID, default `{{ id }}`) and **Isi field**.
+
+### Ubah Angka (Change Number) [#ubah-angka]
+
+Adds to or subtracts from a Number field safely, even when changes happen at the same time.
+
+- **Angka yang diubah** (Number to change)
+- **Tambah sebesar** (Add by): a negative number subtracts, for example `-3`.
+- **Tolak bila hasilnya di bawah nol** (Reject if the result is below zero, on by default): prevents a negative balance, for example a leave balance.
+
+### Arsipkan Record (Archive Record) [#arsipkan-record]
+
+Archives a record by **Id record**.
+
+### Cek identitas (Identity check) [#cek-identitas]
+
+Matches the **Kunci Orang** (Person key) as in normal input ([Identity check](/docs/guide/people/person-key-and-identity-check)). Three outputs: **Tidak ada** (None), **Terlihat** (Visible), and **Terpakai** (In use).
+
+For Tidak ada and Terlihat, choose **Langsung** (Immediately) or **Menunggu cek identitas** (Wait for identity check). Terpakai always waits.
+
+## Logic
+
+### IF
+
+Splits items into the **Benar** (True) or **Salah** (False) output according to a **Syarat** (Condition: the value checked, the comparison type, and what it is compared with).
+
+Comparisons:
+
+- equals, does not equal
+- contains, does not contain
+- starts with, ends with
+- greater than, less than
+- is empty, is not empty
+- is true, is false
+
+**Gabungkan syarat** (Combine conditions): **Semua syarat cocok** (All conditions match) or **Salah satu cocok** (Any matches).
+
+### Switch
+
+Like IF with many branches. Each **Aturan** (Rule) becomes one output. Items that do not match can be **Dihapus** (Dropped) or sent **Ke jalur tambahan** (To an extra branch), **Lainnya** (Other).
+
+### Merge
+
+Combines two inputs: **Tambahkan semua item** (Append all items), **Gabungkan menurut urutan** (Combine by position), or **Gabungkan menurut field** (Combine by field).
+
+### Filter, Sort, Limit, Hapus duplikat (Remove duplicates) [#filter-sort-limit-hapus-duplikat]
+
+Filter items, sort them (Naik/Turun, ascending/descending), take a number of items from the start or end, and drop duplicate items.
+
+### Edit Fields
+
+Adds or changes item values. **Pertahankan field lain** (Keep other fields) keeps the values not mentioned.
+
+### Aggregate
+
+Summarizes items: **Kelompokkan menurut** (Group by), then **Perhitungan** (Calculation) Hitung (Count), Jumlahkan (Sum), Rata-rata (Average), Terkecil (Minimum), Terbesar (Maximum), Gabung teks (Join text), or Kumpulkan jadi daftar (Collect into a list).
+
+## Control
+
+### Wait
+
+Waits before continuing: seconds, minutes, hours, or days, at most 30 days.
+
+### Catatan (Note) [#catatan]
+
+A sticky note on the canvas. It does not run.
+
+## Human
+
+### Minta persetujuan (Request approval) [#minta-persetujuan]
+
+Creates an approval Task and **waits** for the answer.
+
+| Input | Options |
+|---|---|
+| **Ditanyakan kepada** (Ask) | The workflow owner, All holders of a Role, or One account |
+| **Judul permintaan**, **Pesan** (Request title, Message) | May use expressions |
+| **Tenggat** (Deadline) | In days, at most 30 |
+| **Bila tidak dijawab** (If not answered) | **Ingatkan dan eskalasi** (Remind and escalate, default), **Tolak otomatis setelah beberapa hari** (Reject automatically after some days), or **Tidak melakukan apa-apa** (Do nothing) |
+| **Boleh minta perbaikan** (Allow requesting changes) | Adds a third branch |
+
+Outputs: **Disetujui** (Approved), **Ditolak** (Rejected), and **Perlu perbaikan** (Needs changes). The item carries `approval` with the decision, who made it, the note, and the time. The person who triggered the request cannot approve their own request.
+
+### Buat tugas (Create task) [#buat-tugas]
+
+Creates a [Task](/docs/guide/tasks) without waiting. Inputs:
+
+- **Jenis** (Kind)
+- **Judul tugas** (Task title)
+- **Uraian** (Description)
+- **Diberikan ke** (Assigned to): the Kind's default queue, a Role's queue, one account, or the workflow owner
+- **Tenggat** (Deadline)
+- **Prioritas** (Priority)
+- **Pemohon** (Requester)
+- **Tautkan ke record** (Link to record)
+
+### Ubah tugas (Update task) [#ubah-tugas]
+
+Changes a Task's status, assignee, deadline, or priority, and adds a **Komentar** (Comment).
+
+## Outgoing
+
+### HTTP Request
+
+Calls an outside service. Inputs:
+
+- **Metode** (Method)
+- **Alamat (URL)**
+- **Kredensial** (Credential)
+- **Parameter alamat** (Query parameters)
+- **Header**
+- **Isi (body)** for POST
+
+The default timeout is 30 seconds (at most 120). A non-2xx response counts as a failure. Private network addresses are rejected.
+
+### Kirim email (Send email) [#kirim-email]
+
+Sends email through an SMTP or Resend account from [Integrations](/docs/guide/more/integrations): **Kepada** (To), **Judul** (Subject), **Isi** (Body), and **Lampiran** (Attachments, 10 MB at most in total).
+
+### Notifikasi (Notification) [#notifikasi]
+
+Sends a message to the bell of the **Pemilik workflow** (Workflow owner) or **Semua pemegang sebuah peran** (All holders of a Role). Does not wait for an answer.
+
+<Callout>
+  **Loop** and **Sub-workflow** appear in the node list with the label *Segera hadir* (Coming soon) and cannot be used yet.
+</Callout>

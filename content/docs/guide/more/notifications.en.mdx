@@ -1,0 +1,53 @@
+---
+title: Notifications
+description: Updates in the bell and by email, when they are sent, and how to configure them.
+---
+
+Updates from Mustaka appear in the **lonceng** (bell) on the left rail. The number shows how many are unread (up to 99+).
+
+## The bell
+
+Click the bell to see the 8 latest updates.
+
+- Click a title to open the related page. The update is marked read automatically.
+- **Tandai dibaca** (Mark as read) marks one update, and **Tandai semua dibaca** (Mark all as read) marks them all.
+- Updates from workflows have a **Lihat eksekusinya di Log** (View its execution in Log) button if you may open the Log.
+- **Lihat semua riwayat** (View all history) opens **Akun saya › Notifikasi** (My account › Notifications).
+
+Updates arrive instantly without reloading the page. If the connection drops, the app reconnects by itself within a few seconds and refreshes its contents.
+
+## When you get an update
+
+| Event | Who receives it |
+|---|---|
+| A workflow you own fails | The workflow owner; with a link to its execution |
+| A **Notifikasi** (Notification) node in a workflow | The workflow owner, the holders of a Role, or one account |
+| A task is assigned to you or enters your Role queue | The assignee, or all holders of the queue's Role |
+| New comment on a task | The assignee and the requester (internal notes are not sent to the requester) |
+| Task status changes | The assignee and the requester |
+| A task's due date is near | The assignee or the queue; once per due date |
+| A task is overdue and escalated | The holders of the escalation Role |
+| Someone asks for the structure to be published | Those allowed to publish |
+| Someone asks for a copy of their personal data | The instance admin |
+
+People are never notified about their own actions.
+
+For tasks, which updates are sent is configured per [Task kind](/docs/guide/tasks/task-kinds#notifikasi-otomatis). Due date reminders are only sent if **Ingatkan sebelum tenggat** (Remind before due date) is set on that Task kind.
+
+## Configuring
+
+Open **Akun saya › Notifikasi**. The **Jenis pemberitahuan** (Notification types) table has **Lonceng** (Bell) and **Email** columns for three kinds of updates:
+
+- **Tugas dan persetujuan** (Tasks and approvals)
+- **Workflow**
+- **Sistem dan keamanan** (System and security): the bell is always on and cannot be turned off.
+
+The Email column can only be turned on once an admin has set up the [system email](/docs/guide/more/settings#email-sistem).
+
+<Callout type="info">
+  Currently only task due date reminders and escalations are sent by email, and only if Email is turned on for **Tugas dan persetujuan**. Other updates stay in the bell. To email specific people, use the [Kirim email](/docs/guide/workflows/nodes#kirim-email) node in a workflow.
+</Callout>
+
+## History
+
+Below the settings is a **Riwayat** (History) of all updates, grouped by day, with **Semua** (All) and **Belum dibaca** (Unread) filters. **Muat lebih banyak** (Load more) opens the next 20 updates.

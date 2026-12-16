@@ -1,0 +1,26 @@
+---
+title: Rilis
+description: Versi Mustaka dan isinya.
+---
+
+Versi yang berjalan tampil di **Pengaturan › Cadangan dan versi** dan di `/api/health`. Pembaruan hanya menambah: migrasi database tidak mengubah yang sudah ada (lihat [Memperbarui](/docs/getting-started/self-host/updating)).
+
+## 0.1.0
+
+Belum dirilis; menunggu uji coba dengan pengguna sungguhan.
+
+### Merakit
+- Entity, field (semua tipe), record, impor CSV, tampilan tersimpan, arsip.
+- Mode Developer, Draf, dan Terbitkan; riwayat struktur.
+- Preset Sekolah dan Kepegawaian.
+
+### Orang dan akses
+- Organisasi berpohon, Orang dengan Kunci Orang dan relasi keluarga, akun, peran, izin, cakupan record, dan Bagikan.
+- Masuk dengan kata sandi, verifikasi dua langkah, dan Google (opsional).
+
+### Berjalan sendiri
+- Workflow dengan pemicu dan node, Formulir publik, Tugas dengan persetujuan, dan Dasbor.
+- Asisten, Log, Integrations, dan Pengaturan.
+
+### Dijalankan di server
+- Pemasangan dengan `docker compose up -d`, HTTPS otomatis, cadangan harian dengan pemulihan yang teruji, dan beberapa klien dalam satu server ([panduan](/docs/getting-started/self-host/multiple-clients)).

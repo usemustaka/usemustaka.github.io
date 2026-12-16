@@ -1,0 +1,25 @@
+---
+title: Autonumber
+description: A patterned sequence number filled in automatically when a record is created.
+---
+
+A **Nomor otomatis** (Autonumber) field gives each new record a sequence number, for example the loan number `PJM/2026/0001`.
+
+## Number pattern
+
+Write the **Pola nomor** (Number pattern) with these placeholders:
+
+| Placeholder | Replaced with |
+|---|---|
+| `{seq:4}` | A 4-digit sequence number, for example 0001 (1 to 10 digits) |
+| `{year}` | The year |
+
+Example: `PJM/{year}/{seq:4}` produces `PJM/2026/0001`, `PJM/2026/0002`, and so on. Every pattern must contain exactly one `{seq:N}`.
+
+## Restarting from 1
+
+Choose when the sequence goes back to 1: never, every year, or every month.
+
+## Limits
+
+Not available on Settings entities or in Child tables. An autonumber can be the title field and can be searched.

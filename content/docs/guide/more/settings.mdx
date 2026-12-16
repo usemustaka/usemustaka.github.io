@@ -1,0 +1,76 @@
+---
+title: Pengaturan
+description: Pengaturan tingkat instance, dari identitas lembaga sampai cadangan.
+---
+
+**Pengaturan** berisi pengaturan seluruh instance. Bisa dibuka oleh Super Admin dan pemegang kemampuan pengaturan di organisasi teratas. Bagian yang tidak boleh Anda ubah tampil **Hanya-baca** beserta siapa yang boleh mengubahnya.
+
+![Ringkasan Pengaturan](/images/guide/settings.png)
+
+Setiap simpan menampilkan dampaknya lebih dulu, lalu tercatat di **Riwayat** dan Log.
+
+## Ringkasan
+
+[Kunci Orang](/docs/guide/people/person-key-and-identity-check), [Jenis hubungan](/docs/guide/people/family-relations), dan **Perlu ditindaklanjuti**: rekomendasi seperti mewajibkan verifikasi dua langkah untuk Admin, mengatur Email sistem, atau menguji pemulihan cadangan.
+
+## Bagian pengaturan
+
+### Umum
+
+- **Identitas**: **Nama instance** (juga nama organisasi utama), **Nama singkat**.
+- **Kontak**: alamat, email, telepon, situs.
+- **Regional**: **Zona waktu** (bawaan Asia/Jakarta) dan **Awal tahun buku** untuk dasbor.
+- **Halaman masuk**: **Pesan sambutan**.
+- **Pengumuman**: pita info atau peringatan untuk semua pengguna.
+- **Mode pemeliharaan**: hanya Super Admin yang bisa bekerja selama menyala.
+
+### Keamanan
+
+- **Panjang minimal** kata sandi (8–64)
+- **Wajibkan 2FA** per peran
+- **Pendaftaran mandiri** dengan **Peran untuk akun baru**
+- **Masa berlaku undangan** (1–30 hari)
+
+Anda harus sudah memakai verifikasi dua langkah sebelum mewajibkannya untuk peran yang Anda pegang.
+
+### Organisasi
+
+Pohon organisasi. Lihat [Organisasi](/docs/guide/access/organizations).
+
+### Log dan retensi
+
+Lama penyimpanan Log per kategori. Lihat [Log](/docs/guide/more/log#retensi).
+
+### Asisten
+
+Lihat [Asisten AI](/docs/guide/more/assistant#pengaturan-admin).
+
+### Email sistem
+
+Pilih **Akun pengirim** dari akun email di [Integrations](/docs/guide/more/integrations). Tanpa ini, tautan **Lupa kata sandi?** disembunyikan, pendaftaran mandiri tertutup, dan tautan undangan harus dikirim manual.
+
+### Cadangan dan versi
+
+Hanya tampilan. Berisi:
+
+- kesehatan server
+- cadangan terakhir dan berikutnya
+- lama penyimpanan cadangan
+- **Uji pemulihan terakhir** (diperingatkan bila lebih dari 30 hari)
+- sertifikat dan domain
+- versi
+
+Memulihkan cadangan dilakukan operator di server; lihat [Cadangan dan pemulihan](/docs/operations/backup-and-restore).
+
+### Preset
+
+Pasang Preset lain di atas yang sudah ada, misalnya sekolah yang juga punya klinik. Klik **Pasang**:
+
+- Yang belum ada ditambahkan; yang sudah ada dilewati.
+- Workflow dipasang dalam keadaan mati.
+
+Laporan hasilnya memisahkan **Ditambahkan** dan **Dilewati**. Butuh hak merakit dan menerbitkan.
+
+## Riwayat
+
+Siapa mengubah pengaturan apa dan kapan, dengan saringan per bagian dan per orang.

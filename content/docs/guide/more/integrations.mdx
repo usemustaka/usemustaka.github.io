@@ -1,0 +1,48 @@
+---
+title: Integrations
+description: Menyimpan kredensial email dan HTTP untuk dipakai workflow dan formulir.
+---
+
+**Integrations** menyimpan **kredensial**: kata sandi atau token untuk masuk ke layanan luar. Kredensial dipakai node Kirim email, HTTP Request, Webhook, formulir Email terverifikasi, dan Email sistem. Membukanya butuh kemampuan **Buat workflow** atau **Mode Developer**.
+
+## Jenis akun
+
+| Kategori | Jenis | Isian |
+|---|---|---|
+| Email | **SMTP** | Server, Port, Pakai TLS, Nama akun, Kata sandi, Alamat pengirim |
+| Email | **Resend** | Kunci API |
+| HTTP | **Bearer token** | Token |
+| HTTP | **Custom header** | Nama header, Nilai |
+| HTTP | **Basic auth** | Nama, Kata sandi |
+
+## Menambah akun
+
+<Steps>
+<Step>
+### Tambah akun
+
+Klik **Tambah akun** dan pilih jenisnya.
+</Step>
+<Step>
+### Isi data koneksi
+
+Isi data koneksi.
+</Step>
+<Step>
+### Uji koneksi
+
+Klik **Uji koneksi**. Status menjadi **Terhubung**, **Gagal uji**, atau **Belum diuji**.
+</Step>
+</Steps>
+
+## Mengelola
+
+**Bagikan…** ke akun atau peran lain agar workflow mereka bisa memakainya, **Gandakan** (rahasia tidak ikut tersalin), nyalakan atau matikan, **Dipakai di** untuk melihat workflow yang memakainya, dan **Hapus**.
+
+<Callout type="info">
+  Rahasia terenkripsi dan tidak pernah ditampilkan lagi setelah disimpan. Bila server dipindah ke mesin baru, kata sandi dan token perlu diisi ulang.
+</Callout>
+
+## Email sistem
+
+Satu akun email dipilih sebagai **Email sistem** di **Pengaturan › Email sistem** untuk undangan, lupa kata sandi, dan notifikasi email. Tanpa Email sistem, tautan harus dikirim manual dan pendaftaran mandiri tertutup.

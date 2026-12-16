@@ -1,0 +1,67 @@
+---
+title: About Tasks
+description: One place for everything someone needs to do or answer.
+---
+
+**Tugas** (Tasks) holds all work waiting on someone: approvals from workflows, regular tasks, Data galat (data errors), tickets, Cek identitas (identity checks), and Usulan perubahan (change proposals). They all share the same shape: title, description, requester, assignee, due date, priority, status, related record, comments, and history.
+
+Only the **Jenis tugas** (Task kind) differs.
+
+![The Semua tugas list](/images/guide/tasks.png)
+
+## Task lists
+
+| View | Contents |
+|---|---|
+| **Untuk saya** (For me) | Tasks assigned to you |
+| **Saya ajukan** (Requested by me) | Tasks you created or requested |
+| **Antrean peran** (Role queue) | Tasks for Roles you hold; any holder may take them |
+| **Semua tugas** (All tasks) | If the Task kind allows it |
+
+Tasks are grouped into **Terlambat** (Overdue), **Hari ini** (Today), **Minggu ini** (This week), **Nanti** (Later), and **Tanpa tenggat** (No due date).
+
+- Filter by Kind, Priority, or **Hanya yang terlambat** (Overdue only).
+- Sort by **Prioritas** (Priority), **Tenggat terdekat** (Nearest due date), or **Terbaru diperbarui** (Recently updated).
+
+The list shows tasks completed in the last 30 days.
+
+## Role queue
+
+Tasks addressed to a Role appear for all of its holders. Click **Ambil** (Take) to work on one yourself, or **Kembalikan** (Return) to put it back in the queue if you change your mind.
+
+## Creating a task
+
+<Steps>
+<Step>
+### Create a new task
+
+Click **Tugas baru** (New task).
+</Step>
+<Step>
+### Fill in the details
+
+Fill in **Jenis** (Kind), **Judul** (Title), **Uraian** (Description), **Penerima** (Assignee), **Tenggat** (Due date), and **Prioritas** (Priority: Mendesak, Tinggi, Biasa, Rendah, i.e. Urgent, High, Normal, Low).
+</Step>
+<Step>
+### Link to a record
+
+Link it to a record through **Terkait** (Related) if needed.
+</Step>
+</Steps>
+
+Approvals are not created here; an approval is always created by a workflow through the [Minta persetujuan](/docs/guide/workflows/nodes#minta-persetujuan) node.
+
+From a record table, tick several records and choose **Buat tugas…** (Create task…): **Satu tugas untuk semua** (One task for all), or one task per record.
+
+## Working on a task
+
+In the task detail you can use:
+
+- **Ubah status** (Change status)
+- **Ubah penerima** (Change assignee)
+- **Ubah tenggat** (Change due date)
+- **Ubah prioritas** (Change priority)
+
+Write a **Komentar** (Comment) (send with Ctrl+Enter); a comment can be marked **Catatan internal** (Internal note) if the Task kind allows it. The task's origin is shown: from a workflow, from a Formulir (form), or created manually.
+
+Reassigning someone else's task requires the **Alihkan tugas siapa pun** (Reassign anyone's task) capability.

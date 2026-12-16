@@ -1,0 +1,52 @@
+---
+title: Person Key and Identity check
+description: How Mustaka recognizes the same person and what happens when a key is already in use.
+---
+
+The Person Key (**Kunci Orang**) is a single value that marks "the same person" across the whole instance, for example a national ID number (NIK), passport number or email.
+
+Its label is free and is chosen during [setup](/docs/guide/basics/first-setup#kunci-orang). Other numbers such as NISN or NIP are not keys; they are ordinary fields on their own entities.
+
+## Changing the key settings
+
+Open **Pengaturan › Ringkasan** (Settings › Overview), the **Kunci Orang** block, and click **Ubah** (Edit) (Super Admin or holders of **Pengaturan: Umum**).
+
+It contains:
+
+- the key name;
+- **Bentuk** (Format): Bebas, Angka, Huruf dan angka, Email (that is Free, Numbers, Letters and numbers, Email);
+- the minimum and maximum length.
+
+Once any Person uses the key, changes are limited to safe ones: renaming, loosening Angka to Huruf dan angka, lowering the minimum length, or raising the maximum length.
+
+<Callout type="warn">
+  If the instance has no key yet, Settings shows a warning: Identity check and **Wajib kunci** (Key required) are not running yet.
+</Callout>
+
+## What happens when a key is entered
+
+When someone enters a key for a new Person, for example while adding a Student, Mustaka matches it:
+
+| Result | Meaning | What happens |
+|---|---|---|
+| **Tidak ada** (None) | The key is not in use | A new Person is created |
+| **Terlihat** (Visible) | Already used by a person you may see | **Gunakan orang ini** (Use this person) is offered |
+| **Terpakai** (Taken) | Already used by a person you may not see | The record is saved, and its Person field waits for a **Cek identitas** (Identity check) |
+
+## Identity check
+
+On a **Terpakai** result, the record is still saved and counted, but its Person field is empty and marked **Menunggu cek identitas** (Awaiting identity check). Managers of the top-level organization get a **Cek identitas** Task and decide one of:
+
+- **Orang yang sama** (Same person): the record is linked to the existing Person.
+- **Kunci salah ketik** (Key mistyped): the key is corrected.
+- **Identitas palsu** (False identity): the submission is rejected.
+
+Mustaka never merges people automatically just because their name and date of birth match.
+
+## Key required
+
+A field of type **Orang** has a **Wajib kunci** option: a new Person can only be created when the key is filled in.
+
+When this option is off, Persons without a key may still exist, for example a parent who has passed away.
+
+The same matching can be built into a workflow with the [Cek identitas](/docs/guide/workflows/nodes#cek-identitas) node.

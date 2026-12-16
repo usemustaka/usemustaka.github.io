@@ -1,0 +1,42 @@
+---
+title: Draf dan Terbitkan
+description: Meninjau semua perubahan struktur lalu memberlakukannya untuk semua orang.
+---
+
+Semua perubahan struktur dan menu masuk ke satu **Draf** bersama per instance. Draf disimpan di server, jadi perakit lain melihat Draf yang sama. Perubahan baru berlaku setelah **Terbitkan**.
+
+## Meninjau Draf
+
+Klik **Tinjau dan terbitkan** di bilah Draf. Dialog **Tinjau Draf** menampilkan:
+
+- Setiap butir perubahan dengan status **Baru**, **Diubah**, **Tidak berubah**, atau **Tidak valid**.
+- **SQL yang akan dijalankan** bagi yang ingin melihat detail teknisnya.
+- **Catatan** per butir, untuk menjelaskan alasan perubahan.
+- **Batalkan butir** untuk mengeluarkan satu perubahan dari Draf.
+
+## Penghalang dan peringatan
+
+Draf tidak bisa diterbitkan selama ada **penghalang**, misalnya field yang masih dipakai rumus, atau field yang dijadikan unik padahal datanya sudah punya nilai kembar. Perbaiki dulu hal yang disebutkan.
+
+**Peringatan** tidak menghalangi, tetapi harus dibaca. Contoh: mengubah tipe field yang membuat sebagian nilai tidak bisa diubah ke tipe baru.
+
+Untuk melanjutkan, centang *Saya sudah membaca peringatan di atas dan tetap ingin menerbitkan*.
+
+<Callout type="info">
+  Saat tipe field diubah, nilai lama disimpan sebagai cadangan. Nilai yang tidak cocok dengan tipe baru dikosongkan, dan dialog **Dampak perubahan** menyebutkan jumlahnya sebelum Anda menerbitkan.
+</Callout>
+
+## Terbitkan
+
+Klik **Terbitkan**. Kemampuan **Terbitkan struktur** secara bawaan hanya milik Super Admin.
+
+Perakit lain melihat *Hanya Super Admin yang bisa menerbitkan* dan bisa klik **Minta Super Admin menerbitkan**:
+
+- Status berubah menjadi **Menunggu Super Admin**. Permintaan bisa ditarik dengan **Tarik permintaan**.
+- Bila Draf berubah lagi setelah diminta, statusnya menjadi **Perlu diminta ulang**.
+
+Setiap Terbitkan menjadi satu versi di [Riwayat struktur](/docs/guide/building/structure-history).
+
+## Menghapus Draf
+
+**Hapus Draf** membuang semua perubahan yang belum terbit. Struktur yang sudah berlaku tidak tersentuh.

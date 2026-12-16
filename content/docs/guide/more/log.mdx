@@ -1,0 +1,45 @@
+---
+title: Log dan riwayat
+description: Catatan semua peristiwa di instance, dan riwayat perubahan tiap record.
+---
+
+**Log** mencatat setiap peristiwa: siapa mengubah apa, siapa masuk, workflow apa yang berjalan. Isinya hanya bisa ditambah, tidak bisa diubah. Membuka modul Log butuh kemampuan **Lihat Log**.
+
+![Modul Log dengan faset dan histogram](/images/guide/log.png)
+
+## Kategori
+
+Data, Orang, Akses, Struktur, Workflow, Dokumen, Masuk, Asisten, dan Sistem.
+
+## Pelaku
+
+| Jenis pelaku | Contoh |
+|---|---|
+| **Akun** | Seorang staf |
+| **Asisten** | Aksi Asisten AI atas nama seseorang |
+| **Sistem** | Pemicu workflow, worker |
+| **Publik** | Pengisi formulir tanpa akun |
+
+## Mencari
+
+Ketik saringan berbentuk token, misalnya `pelaku:hasan hasil:gagal`. Kunci yang tersedia: `kategori`, `jenis`, `pelaku`, `org`, `hasil`, `aksi`, `objek`, dan `ip`. Faset di samping dan histogram waktu (24 jam sampai 365 hari) membantu mempersempit.
+
+- **Serupa**: tampilkan peristiwa dengan aksi, pelaku, objek, atau IP yang sama.
+- **Pencarian tersimpan**: simpan saringan yang sering dipakai.
+- **Ekspor**: CSV atau JSONL.
+
+Daftar tidak bergerak sendiri saat Anda membaca; tombol **Peristiwa baru** muncul bila ada yang masuk.
+
+## Rincian peristiwa
+
+Ringkasan, Perubahan (nilai lama dan baru), Konteks, Data, dan **Lihat di Eksekusi** untuk peristiwa workflow. Percakapan Asisten hanya terlihat oleh pemilik sesinya.
+
+## Riwayat pada record
+
+Tab **Riwayat** di panel record menampilkan perubahan record itu, mengikuti izin data Anda, tanpa perlu kemampuan Lihat Log. **Lihat riwayat lengkap di Log** membuka modul Log yang sudah tersaring.
+
+## Retensi
+
+Peristiwa disimpan 365 hari (Sistem 90 hari), lalu diarsipkan ke berkas bulanan sebelum dihapus. Atur per kategori di **Pengaturan › Log dan retensi** (7–3.650 hari).
+
+Setelah data dihapus permanen, nilai lamanya di Log tampil *disamarkan*.

@@ -1,0 +1,20 @@
+---
+title: Child table
+description: Repeating records that live inside one parent record.
+---
+
+A Child table (**Tabel anak**) holds a repeating list belonging to one record, for example an employee's education history or the item lines of one loan.
+
+Child records exist only inside their parent and do not appear as an entity of their own in the menu.
+
+## Creating
+
+Add a field of type **Tabel anak** and choose **Buat tabel anak baru** (Create new child table). The child table's fields are managed on the [Structure](/docs/guide/building/structure) page.
+
+## Filling in
+
+In the parent record's panel, the child table appears as a small table with **Tambah record** (Add record) and **Hapus record** (Delete record).
+
+## Limits
+
+A child table cannot contain Tabel anak, Orang, Lookup Orang or Nomor otomatis fields, and formulas inside it cannot use `SETTING`.

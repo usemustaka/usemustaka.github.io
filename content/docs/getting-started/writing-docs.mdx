@@ -1,0 +1,93 @@
+---
+title: Menulis dokumentasi
+description: Cara menjalankan situs ini, menambah halaman, dan dari mana isinya berasal.
+---
+
+Situs ini dibangun dengan [Fumadocs](https://fumadocs.dev) (Next.js) dan berada di repository [usemustaka/usemustaka.github.io](https://github.com/usemustaka/usemustaka.github.io), bersama situs produk Mustaka. Dokumentasi tampil di `/docs`; halaman produk di `/`. Semuanya di-export sebagai berkas statis dan diterbitkan ke GitHub Pages (mustaka.id) setiap kali `main` berubah.
+
+## Menjalankan
+
+```bash
+git clone git@github.com:usemustaka/usemustaka.github.io.git
+cd usemustaka.github.io
+bun install
+bun run dev      # http://localhost:3000/docs
+```
+
+| Skrip | Kegunaan |
+|---|---|
+| `bun run dev` | Server pengembangan untuk situs produk dan dokumentasi |
+| `bun run build` | Membangun seluruh situs sebagai berkas statis di `out/` |
+| `bun run start` | Menyajikan `out/`, seperti di GitHub Pages |
+| `bun run docs:sync` | Menyalin ulang dokumen dari repository `mustaka` (lihat di bawah) |
+| `bun run docs:screenshots` | Mengambil ulang gambar Panduan |
+
+Karena GitHub Pages hanya menyajikan berkas, pencarian memakai indeks yang ditulis saat build (`/api/search`) dan dijalankan di browser, dan salinan Markdown tiap halaman ada di `/llms.mdx/docs/<halaman>.md`.
+
+## Dua jenis halaman
+
+Setiap bagian adalah tab di navbar atas (layout Notebook Fumadocs).
+
+**Disalin dari repository `mustaka`.** `scripts/docs-sync.ts` menyalin berkas Markdown dari checkout repository `mustaka` (bawaannya folder `../mustaka`, atau `MUSTAKA_DIR`) ke `content/docs/<bagian>/` dan membuat halaman Ringkasan serta `meta.json` (judul, ikon Lucide, deskripsi tab) untuk setiap bagian:
+
+| Bagian | Sumber |
+|---|---|
+| Operasi | `docs/operasi/*.md` |
+| Pengembangan | `CODING_STANDARDS.md`, `packages/db/MIGRATIONS.md`, `apps/web/README.md` |
+| Referensi | `GLOSSARY.md` |
+
+Saat menyalin, skrip ini:
+
+- memakai baris `# Judul` pertama sebagai judul halaman (jadi setiap berkas wajib diawali satu `# Judul`);
+- mengubah tautan relatif ke berkas yang ikut disalin menjadi tautan antarhalaman, dan tautan ke berkas lain (kode, `.scratch/`) menjadi tautan ke GitHub;
+- mencatat path asalnya, sehingga tombol GitHub di tiap halaman membuka berkas aslinya.
+
+Berkas aslinya tetap di repository `mustaka`; ubah di sana, bukan salinannya. Repository itu privat, jadi build di GitHub tidak bisa membacanya: hasil salinan ikut di-commit di sini. Setelah berkas aslinya berubah, jalankan `bun run docs:sync` lalu commit hasilnya.
+
+Berkas baru di `docs/operasi/` otomatis muncul saat sync berikutnya. ADR di `docs/adr/` tidak diterbitkan di sini; tautan ke ADR menuju GitHub.
+
+Berkas di tempat lain, atau bagian (tab) baru, ditambahkan di daftar `SECTIONS` di skrip itu, lalu didaftarkan di `content/docs/meta.json`.
+
+**Ditulis langsung di sini.** Halaman yang hanya ada untuk situs ini ditulis sebagai `.mdx` di `content/docs/getting-started/` dan `content/docs/guide/`. Urutan halaman diatur di `meta.json` tiap folder.
+
+## Rute dan bahasa
+
+Semua rute berbahasa Inggris: nama folder dan berkas memakai bahasa Inggris (`guide/workflows/triggers.mdx`), sedangkan judul dan isinya boleh berbahasa Indonesia. Judul di sidebar diambil dari frontmatter `title`, bukan dari nama berkas.
+
+Situs ini dua bahasa. Bahasa Indonesia adalah bawaan, di `/docs/...`; bahasa Inggris di `/en/docs/...`, dan pengunjung bisa berganti bahasa dari menu bahasa.
+
+| Berkas | Isi |
+|---|---|
+| `triggers.mdx` | Versi Indonesia (wajib) |
+| `triggers.en.mdx` | Versi Inggris |
+| `meta.json`, `meta.en.json` | Urutan halaman, judul tab, dan label pemisah per bahasa |
+
+Halaman tanpa versi Inggris tetap tampil di `/en/...` dengan isi bahasa Indonesia. Dokumen yang disalin dari repository (Operasi, Pengembangan, Referensi) hanya berbahasa Indonesia; skrip sync membuatkan halaman Ringkasan dan judul tab bahasa Inggrisnya.
+
+Di versi Inggris, tulis label layar dalam bahasa Indonesia persis seperti di aplikasi, dengan arti bahasa Inggris di dalam kurung pada kemunculan pertama: **Simpan ke Draf** (Save to Draft).
+
+Tautan ditulis sama seperti di versi Indonesia (`/docs/...`); situs menambahkan `/en` sendiri. Judul yang ditautkan dengan anchor diberi id tetap supaya anchor-nya sama di kedua bahasa: `## System email [#email-sistem]`.
+
+## Menulis Panduan
+
+Tab Panduan menjelaskan aplikasi kepada pemakainya. Beberapa kebiasaan agar isinya tetap akurat:
+
+- Pakai label persis seperti di layar, ditebalkan: **Simpan ke Draf**, bukan "simpan draft". Label ada di `packages/i18n/src/id/`.
+- Pakai istilah baku dari [Glosarium](/docs/reference/glossary): Record, Field, Entity, Draf, Terbitkan, Workflow, Orang.
+- Satu halaman, satu tugas. Langkah bernomor memakai `<Steps>` dan `<Step>`; catatan penting memakai `<Callout>`.
+- Di MDX, kurung kurawal dan `<` dibaca sebagai kode. Tulis di dalam backtick, misalnya `{{ nama }}`.
+- Bila fitur di aplikasi berubah, perbarui halaman Panduan yang terkait di perubahan yang sama.
+
+## Screenshot
+
+Gambar di Panduan diambil otomatis dari aplikasi yang berjalan dengan data demo, lewat `scripts/docs-screenshots.ts`, dan disimpan di `public/images/guide/`. Setelah UI berubah, ambil ulang:
+
+```bash
+bun run db:reset && bun run db:seed && bun run dev   # di repository mustaka, terminal lain
+bun run docs:screenshots                             # di sini: semua gambar
+bun run docs:screenshots record-panel workflow-editor  # hanya gambar tertentu
+```
+
+Skrip memakai Google Chrome yang terpasang (tanpa mengunduh browser) dan masuk sebagai `admin@mustaka.test`. MDX bisa memakai komponen Fumadocs seperti `<Cards>`, `<Callout>`, dan `<Tabs>`.
+
+Untuk gambar baru, tambahkan satu entri di daftar `SHOTS` dalam skrip, lalu sisipkan di halaman dengan `![keterangan](/images/guide/nama.png)`.

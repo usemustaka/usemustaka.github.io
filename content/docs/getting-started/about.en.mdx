@@ -1,0 +1,38 @@
+---
+title: About Mustaka
+description: Why Mustaka was built, who it is for, and how it differs from other administration apps.
+---
+
+## Why it was built
+
+Every institution has its own administrative needs, such as student data fields or permission-approval flows. Off-the-shelf apps are usually **fixed or bundled**, so the institution adapts to the app or pays developers to change the code.
+
+Mustaka lets an institution **build its own app**, without writing code and **without fear of breaking things**. Non-IT staff, such as administrative staff or the institution's admin, can do this right from the screen:
+
+- add data types and change fields;
+- control who can see what;
+- automate workflows.
+
+## Who it is for
+
+| User | What they do |
+|---|---|
+| **Everyday users** (administrative staff, teachers, employees) | Find and correct data, change the status of many records at once, respond to tasks and approvals |
+| **Builders** (the institution's admin) | Build entities, fields, menus, roles, workflows, forms, and dashboards in Developer Mode |
+| **Operators** | Install and maintain one instance per institution on a server |
+
+## Principles
+
+- **Everything is data.** Entities, fields, workflows, roles, and menus are built in the UI and stored in the database. There are no Extensions or custom code; needs that cannot be built become platform features.
+- **Safety instead of confirmation.** Edit in place, save automatically, and everything can be undone. Structural changes go into a [Draft](/docs/guide/building/draft-and-publish) first before they are published.
+- **Building tools stay out of the way.** Everyday users see only their data; building tools appear in [Developer Mode](/docs/guide/building/developer-mode).
+- **The users' language.** Screens use the institution's everyday language, not technical terms.
+- **AI is only a helper.** Mustaka works fully without AI. The [Assistant](/docs/guide/more/assistant) uses the same permissions as its user, and its changes are always proposals that must be approved.
+
+## How it differs
+
+- **One instance, many organizations.** Foundations, schools, and branches are arranged as a tree, with data kept separate per organization.
+- **Presets that are copied, then let go.** Starting points such as the [School Preset](/docs/guide/presets/school) are installed once and then belong entirely to the institution, with no "preset updates" that overwrite what you have built.
+- **One Person for all data.** A human being is recorded once as a [Person](/docs/guide/people/overview) (**Orang**), and that name is used in student, employee, and guardian data alike.
+- **Visual workflows.** Automations are built on a canvas, like n8n, including human approvals, email, and HTTP calls.
+- **Your own.** One installation per institution, on the institution's server or a cloud of its choice. See [Self-host](/docs/getting-started/self-host/install).

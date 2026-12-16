@@ -1,0 +1,69 @@
+---
+title: Backups
+description: Automatic daily backups and copies off the server.
+---
+
+The worker makes a backup **every day at 02:00** to `storage/backups/`, containing the database, uploaded files, Person photos, and the Log archive. Kept: 7 daily, 4 weekly, and 6 monthly.
+
+Results appear in **Pengaturan › Cadangan dan versi** (Settings › Backups and version) and in the Log.
+
+## Back up now
+
+```bash
+docker compose exec worker bun --env-file=/storage/secrets/env apps/api/scripts/backup.ts
+```
+
+## Copies off the server
+
+Backups on the same server don't protect against disk or server failure. Copy them regularly from another computer:
+
+```bash
+rsync -a server:/path/mustaka/storage/backups/ ./salinan-klien/
+rsync -a server:/path/mustaka/storage/secrets/ ./rahasia-klien/
+```
+
+<Callout type="warn">
+  Backups contain personal data: store them somewhere encrypted, and keep `storage/secrets/` separate from the backups. Don't use `--delete` with rsync.
+</Callout>
+
+## Automatic copies every night
+
+Backups are made at 02:00. Pick one of two ways, so the copy off the server does not depend on anyone remembering.
+
+### Pulled from another computer
+
+The simplest: nothing to install on the server. On an office computer that is on every night, add one line with `crontab -e`:
+
+```bash title="crontab on the office computer"
+30 3 * * * rsync -a client@server:/srv/mustaka/storage/backups/ /copies/mustaka/backups/ && rsync -a client@server:/srv/mustaka/storage/secrets/ /copies/mustaka/secrets/
+```
+
+The copy on the office computer is not deleted when the server drops old backups, so it keeps growing. Now and then remove what is older than two months:
+
+```bash
+find /copies/mustaka/backups -name 'mustaka-*' -mtime +60 -delete
+```
+
+### Pushed from the server to online storage
+
+Use [rclone](https://rclone.org) to S3, Backblaze B2 or Google Drive. Once, create a destination named `office` with `rclone config`, then add this with `crontab -e` on the server:
+
+```bash title="crontab on the server"
+30 2 * * * rclone copy /srv/mustaka/storage/backups office:mustaka/backups --transfers 2
+```
+
+`copy`, not `sync`: backups the server drops are not removed from the destination. Copy `storage/secrets` once and again whenever it changes.
+
+### Checking that the copy is alive
+
+One line that speaks up only when the newest copy is older than two days, for example in the same `crontab` (cron mails its output):
+
+```bash
+0 8 * * * find /copies/mustaka/backups -name 'mustaka-*' -mtime -2 | grep -q . || echo "The Mustaka backup copy is older than two days"
+```
+
+Backups hold personal data: use an encrypted disk or destination (rclone has `crypt`). Restoring from this copy, not from the server, is the quarterly restore test below.
+
+## Test a restore
+
+Test a restore at least every three months. **Pengaturan › Cadangan dan versi** warns when the last test was more than 30 days ago. The full restore steps and checklist are in [Backup and restore](/docs/operations/backup-and-restore).

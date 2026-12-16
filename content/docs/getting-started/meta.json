@@ -1,0 +1,18 @@
+{
+  "title": "Mulai",
+  "description": "Pengantar, self-host, dan kontribusi",
+  "icon": "BookOpen",
+  "root": true,
+  "pages": [
+    "index",
+    "---Pengantar---",
+    "about",
+    "how-it-works",
+    "release-notes",
+    "---Self-host---",
+    "...self-host",
+    "---Kontribusi---",
+    "local-development",
+    "writing-docs"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Panduan",
+  "description": "Cara memakai dan merakit Mustaka",
+  "icon": "Compass",
+  "root": true,
+  "pages": [
+    "index",
+    "---Memulai---",
+    "...basics",
+    "---Organisasi dan akses---",
+    "...access",
+    "---Orang---",
+    "...people",
+    "---Merakit---",
+    "...building",
+    "fields",
+    "---Record---",
+    "...records",
+    "---Formulir dan Dasbor---",
+    "forms",
+    "dashboards",
+    "---Workflow dan Tugas---",
+    "workflows",
+    "tasks",
+    "---Preset---",
+    "...presets",
+    "---Lainnya---",
+    "...more",
+    "---Bantuan---",
+    "faq"
+  ]
+}

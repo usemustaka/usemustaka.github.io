@@ -1,0 +1,45 @@
+---
+title: Log and history
+description: A record of every event in the instance, and each record's change history.
+---
+
+The **Log** records every event: who changed what, who signed in, which workflows ran. Entries can only be added, never changed. Opening the Log module requires the **Lihat Log** (View Log) capability.
+
+![The Log module with facets and histogram](/images/guide/log.png)
+
+## Categories
+
+Data, Orang, Akses, Struktur, Workflow, Dokumen, Masuk, Asisten, and Sistem (Data, People, Access, Structure, Workflow, Documents, Sign-in, Assistant, and System).
+
+## Actors
+
+| Actor type | Example |
+|---|---|
+| **Akun** (Account) | A staff member |
+| **Asisten** (Assistant) | An AI Assistant action on someone's behalf |
+| **Sistem** (System) | Workflow trigger, worker |
+| **Publik** (Public) | A form submitter without an account |
+
+## Searching
+
+Type a token-style filter, for example `pelaku:hasan hasil:gagal`. Available keys: `kategori`, `jenis`, `pelaku`, `org`, `hasil`, `aksi`, `objek`, and `ip`. The facets at the side and the time histogram (24 hours to 365 days) help narrow things down.
+
+- **Serupa** (Similar): show events with the same action, actor, object, or IP.
+- **Pencarian tersimpan** (Saved searches): save filters you use often.
+- **Ekspor** (Export): CSV or JSONL.
+
+The list does not move on its own while you read; a **Peristiwa baru** (New events) button appears when something comes in.
+
+## Event details
+
+Ringkasan, Perubahan (old and new values), Konteks, Data (Summary, Changes, Context, Data), and **Lihat di Eksekusi** (View in Executions) for workflow events. Assistant conversations are visible only to the owner of the session.
+
+## History on a record
+
+The **Riwayat** (History) tab in the record panel shows the changes to that record, following your data permissions, without needing the View Log capability. **Lihat riwayat lengkap di Log** (View full history in Log) opens the Log module already filtered.
+
+## Retention [#retensi]
+
+Events are kept for 365 days (Sistem 90 days), then archived to monthly files before being deleted. Set it per category in **Pengaturan › Log dan retensi** (Settings › Log and retention) (7–3,650 days).
+
+After data is permanently deleted, its old values in the Log are shown *disamarkan* (masked).

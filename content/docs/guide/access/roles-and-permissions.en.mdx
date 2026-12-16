@@ -1,0 +1,94 @@
+---
+title: Roles and permissions
+description: Controlling who may view, add, edit, and archive records, down to the field level.
+---
+
+Access in Mustaka is controlled through **roles** (**Peran**). Each role holds per-entity permissions, a record scope, field rules, and special capabilities. A member may hold several roles; where their permissions differ, the most permissive one applies.
+
+![Matrix of roles and per-entity permissions](/images/guide/roles.png)
+
+Open **Orang › Peran** (People › Roles). This page requires **Kelola anggota dan peran** (Manage members and roles); role contents can only be changed by managers of the top organization.
+
+## Built-in roles
+
+| Role | Contents |
+|---|---|
+| **Super Admin** | Bypasses all permission checks. Locked. |
+| **Admin** | All permissions. Locked. |
+| **Anggota** (Member) | View, Add, Edit |
+
+Presets add roles for their domain, for example Kepala sekolah (Principal), Staf Tata Usaha (Administrative staff), Wali kelas (Homeroom teacher), Guru (Teacher), and Wali murid (Parent/guardian).
+
+## Access matrix
+
+The **Matriks akses** (Access matrix) shows all roles against all entities. Each cell holds the allowed actions:
+
+| Letter | Action |
+|---|---|
+| **L** | Lihat (View) |
+| **T** | Tambah (Add) |
+| **U** | Ubah (Edit) |
+| **A** | Arsip (Archive) |
+
+A cell with no actions reads **Tanpa izin** (No permission). Use **Tampilan rinci** (Detailed view) or **Tampilan ringkas** (Compact view), and **Sembunyikan peran terkunci** (Hide locked roles) to make the matrix more compact.
+
+## Creating a role
+
+<Steps>
+<Step>
+### Start a new role
+
+Click **Peran baru** (New role).
+</Step>
+<Step>
+### Fill in the details
+
+Fill in **Nama peran** (Role name). Choose **Salin izin dari** (Copy permissions from) a similar role, or **Mulai kosong** (Start empty).
+</Step>
+<Step>
+### Create the role
+
+Click **Buat peran** (Create role), then set its contents in the role editor.
+</Step>
+</Steps>
+
+## What a role contains
+
+### Actions
+
+View, Add, Edit, and Archive per entity.
+
+### Record scope [#cakupan-record]
+
+Limits which records are visible, not just which entities:
+
+- **Seluruh organisasi** (Whole organization): all records in the organization where the role is held.
+- **Buatan saya** (Created by me): only records that person created.
+- **Diri saya** (Myself): only records about the person themselves.
+- **Keluarga saya** (My family): records about people who have a family relationship with them, for example a guardian viewing their child.
+- **Named scopes** (**Cakupan bernama**) from a Preset, which follow a Relation path (up to 4 steps), for example *Siswa di kelas yang saya wali* (Students in the class I am homeroom teacher of).
+
+### Field rules
+
+Per field: **Normal**, **Baca saja** (Read only), or **Sembunyi** (Hidden). Example: Teachers may view Students, but the guardian phone field is hidden.
+
+### Special capabilities
+
+| Capability | Unlocks |
+|---|---|
+| **Mode Developer** (Developer Mode) | Building entities, fields, and menus |
+| **Terbitkan struktur** (Publish structure) | Publishing the Draft (by default only Super Admin) |
+| **Kelola anggota dan peran** | Inviting, managing roles |
+| **Lihat Log** (View Log) | The Log module |
+| **Buat workflow** (Create workflows) | The Workflow, Forms, and Integrations modules |
+| **Alihkan tugas siapa pun** (Reassign anyone's tasks) | Moving tasks that belong to others |
+| **Pakai Asisten** (Use the Assistant) | The AI Assistant |
+| **Kelola semua pengaturan** (Manage all settings) or **Pengaturan: Umum / Keamanan / Organisasi / Log dan retensi / Asisten** (Settings: General / Security / Organizations / Log and retention / Assistant) | The matching part of Settings |
+
+**Hapus permanen** (Permanent delete) belongs only to the Super Admin and cannot be granted.
+
+## Rules that cannot be broken
+
+- A role that is still in use cannot be deleted.
+- The top organization always has at least one Admin.
+- You cannot change your own roles.

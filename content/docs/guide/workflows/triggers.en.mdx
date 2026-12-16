@@ -1,0 +1,83 @@
+---
+title: Triggers
+description: When a workflow starts running.
+---
+
+Every workflow starts with one **trigger**.
+
+## Started by people
+
+### Pemicu manual (Manual trigger) [#pemicu-manual]
+
+Start the workflow by pressing **Test workflow**. No parameters. Good for trying things out, or for workflows run now and then with **Jalankan sekarang** (Run now).
+
+### Formulir (Form) [#formulir]
+
+Runs when a [Form](/docs/guide/forms) is submitted. This trigger is created automatically with the Form and is configured in the Formulir tab. The output holds the answers and the respondent's data.
+
+## Triggered by data
+
+### Record berubah (Record changed) [#record-berubah]
+
+Runs when a record of an entity is created, updated, or archived.
+
+| Input | Default |
+|---|---|
+| **Entity** | |
+| **Saat record dibuat** (When a record is created) | Yes |
+| **Saat record diubah** (When a record is updated) | Yes |
+| **Saat record diarsipkan** (When a record is archived) | No |
+| **Tanggapi juga perubahan dari workflow** (Also react to changes from workflows) | No |
+
+The output holds the record's values, plus `_event` describing the event type, actor, time, and `changes` (old and new values of each changed field). Example use: continue only when Status changes to Aktif.
+
+The workflow runs a few seconds after the record is saved.
+
+<Callout type="warn">
+  Turning on **Tanggapi juga perubahan dari workflow** lets a workflow trigger other workflows. The chain is limited to 3 levels so it cannot loop forever.
+</Callout>
+
+### Tanggal di field (Date in field) [#tanggal-di-field]
+
+Runs a number of days before the date in a field, for example 7 days before a contract ends.
+
+| Input | Example |
+|---|---|
+| **Entity** | Pegawai |
+| **Field tanggal** (Date field) | Kontrak berakhir |
+| **Berapa hari sebelumnya** (Days before) | 7 (0 means the day itself) |
+| **Jam** (Time) | 08:00 |
+
+Each record starts the workflow only once for a given date.
+
+### Tugas berubah (Task changed) [#tugas-berubah]
+
+Runs when a Task of a given **Jenis** (Kind) has a **Kejadian** (Event): Dibuat (Created), Status berubah (Status changed), Selesai (Done), or Terlambat (Overdue).
+
+## Triggered by time and other systems
+
+### Jadwal (Schedule) [#jadwal]
+
+Runs on a timetable. **Seberapa sering** (How often):
+
+- Tiap beberapa menit (Every few minutes)
+- Tiap beberapa jam (Every few hours, 1–168 hours)
+- Setiap hari (Every day)
+- Setiap minggu (Every week; choose **Hari**, the day)
+- Setiap bulan (Every month; choose **Tanggal**, the date, 1–28)
+
+**Jam** (Time) uses Jakarta time (WIB).
+
+### Webhook
+
+Runs when an outside service sends an HTTP request to the workflow's address.
+
+- **Metode** (Method): POST by default.
+- **Pengamanan** (Security): **Header berkunci (kredensial)** (Keyed header, credential) or **Tanpa kunci** (No key). Without a key, anyone who knows the address can start the workflow.
+- The **Alamat produksi** (Production URL) is live while the workflow is active. The **Alamat uji** (Test URL) is used while building: click **Dengarkan permintaan uji** (Listen for test request), then send a request; the first request is pinned automatically.
+
+Output: the request's method, query, headers, and body.
+
+### Saat workflow lain gagal (When another workflow fails) [#saat-workflow-lain-gagal]
+
+Used as an **error workflow** (**workflow penanganan gagal**). The output holds the failed workflow, the node where it failed, and its error message. Example: send a notification to the IT admin whenever a workflow fails.

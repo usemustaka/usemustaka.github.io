@@ -1,0 +1,55 @@
+---
+title: Organisasi
+description: Menyusun pohon organisasi (yayasan, sekolah, cabang) dan mengatur isolasi datanya.
+---
+
+Satu instance Mustaka berisi **pohon organisasi**. Puncaknya adalah **Organisasi utama** yang dibuat saat setup; di bawahnya bisa ada suborganisasi sedalam apa pun, misalnya yayasan › sekolah › cabang.
+
+Keanggotaan dan peran mengalir ke bawah: anggota yang diberi peran di sebuah organisasi juga berlaku di suborganisasinya.
+
+![Pengaturan Organisasi](/images/guide/organizations.png)
+
+## Mengelola organisasi
+
+Buka **Pengaturan › Organisasi**. Halaman ini butuh kemampuan **Pengaturan: Organisasi** (atau Super Admin).
+
+<Steps>
+<Step>
+### Tambah organisasi
+
+Klik **Tambah organisasi**, atau buka menu sebuah organisasi di **Pohon organisasi** lalu pilih **Tambah suborganisasi**.
+</Step>
+<Step>
+### Isi detail organisasi
+
+Isi **Nama**, pilih **Induk**, dan atur **Berbagi Orang**.
+</Step>
+<Step>
+### Simpan ke draf
+
+Klik **Simpan ke draf**. Setelah semua perubahan terkumpul, klik **Simpan**; Mustaka menampilkan dampaknya sebelum menerapkan.
+</Step>
+</Steps>
+
+Menu tiap organisasi juga berisi **Ubah nama**, **Ubah logo** (PNG, JPEG, atau WebP), **Pindah induk**, dan **Hapus**. Nama organisasi utama diubah lewat **Pengaturan › Umum**.
+
+Logo organisasi tampil di pemilih organisasi dan di navigasi; logo organisasi utama juga tampil di halaman Masuk. Organisasi tanpa logo tampil dengan inisial namanya.
+
+## Kapan organisasi tidak bisa dihapus
+
+- Organisasi utama tidak bisa dihapus.
+- Masih punya suborganisasi.
+- Masih ada orang, akun, atau data di dalamnya.
+
+Pindahkan atau arsipkan isinya terlebih dahulu.
+
+## Isolasi data
+
+Setiap organisasi punya mode:
+
+| Mode | Artinya |
+|---|---|
+| **Terisolasi** (bawaan) | Data organisasi ini hanya terlihat oleh anggotanya sendiri dan oleh induk yang diberi izin |
+| **Dibagikan** | Data juga terbuka ke induk dan saudara satu induk |
+
+Data Orang punya pengaturan sendiri, yaitu **Berbagi Orang**; lihat [Mengenal Orang](/docs/guide/people/overview#berbagi-orang).

@@ -1,0 +1,93 @@
+---
+title: Writing documentation
+description: How to run this site, add pages, and where the content comes from.
+---
+
+This site is built with [Fumadocs](https://fumadocs.dev) (Next.js) and lives in the [usemustaka/usemustaka.github.io](https://github.com/usemustaka/usemustaka.github.io) repository, together with the Mustaka product site. The documentation is served at `/docs`; the product pages at `/`. Everything is exported as static files and published to GitHub Pages (mustaka.id) whenever `main` changes.
+
+## Running
+
+```bash
+git clone git@github.com:usemustaka/usemustaka.github.io.git
+cd usemustaka.github.io
+bun install
+bun run dev      # http://localhost:3000/docs
+```
+
+| Script | Purpose |
+|---|---|
+| `bun run dev` | Development server for the product site and the documentation |
+| `bun run build` | Builds the whole site as static files in `out/` |
+| `bun run start` | Serves `out/`, as GitHub Pages does |
+| `bun run docs:sync` | Copies the documents from the `mustaka` repository again (see below) |
+| `bun run docs:screenshots` | Retakes the Guide images |
+
+Because GitHub Pages only serves files, search uses an index written at build time (`/api/search`) and runs in the browser, and the Markdown copy of each page is at `/llms.mdx/docs/<page>.md`.
+
+## Two kinds of pages
+
+Each section is a tab in the top navbar (Fumadocs Notebook layout).
+
+**Copied from the `mustaka` repository.** `scripts/docs-sync.ts` copies Markdown files from a checkout of the `mustaka` repository (`../mustaka` by default, or `MUSTAKA_DIR`) into `content/docs/<bagian>/` and creates an Overview page and a `meta.json` (title, Lucide icon, tab description) for each section:
+
+| Section | Source |
+|---|---|
+| Operations | `docs/operasi/*.md` |
+| Development | `CODING_STANDARDS.md`, `packages/db/MIGRATIONS.md`, `apps/web/README.md` |
+| Reference | `GLOSSARY.md` |
+
+While copying, the script:
+
+- uses the first `# Judul` line as the page title (so every file must start with a single `# Judul`);
+- turns relative links to files that are also copied into links between pages, and links to other files (code, `.scratch/`) into links to GitHub;
+- records the source path, so the GitHub button on each page opens the original file.
+
+The originals stay in the `mustaka` repository; change them there, not the copies. That repository is private, so the build on GitHub cannot read it: the copies are committed here. After an original changes, run `bun run docs:sync` and commit the result.
+
+New files in `docs/operasi/` appear on the next sync. ADRs in `docs/adr/` are not published here; links to ADRs go to GitHub.
+
+Files elsewhere, or a new section (tab), are added to the `SECTIONS` list in that script, then registered in `content/docs/meta.json`.
+
+**Written directly here.** Pages that exist only for this site are written as `.mdx` in `content/docs/getting-started/` and `content/docs/guide/`. Page order is set in each folder's `meta.json`.
+
+## Routes and languages
+
+Every route is in English: folder and file names are English (`guide/workflows/triggers.mdx`), while titles and content may be Indonesian. Sidebar titles come from the frontmatter `title`, not from the file name.
+
+The site has two languages. Indonesian is the default, at `/docs/...`; English is at `/en/docs/...`, and visitors switch from the language menu.
+
+| File | Content |
+|---|---|
+| `triggers.mdx` | Indonesian version (required) |
+| `triggers.en.mdx` | English version |
+| `meta.json`, `meta.en.json` | Page order, tab title and separator labels per language |
+
+A page without an English version still shows at `/en/...` with its Indonesian content. Documents copied from the repository (Operations, Development, Reference) are Indonesian only; the sync script writes their English Overview page and tab titles.
+
+In the English version, write on-screen labels in Indonesian exactly as in the app, with the English meaning in parentheses on first use: **Simpan ke Draf** (Save to Draft).
+
+Write links the same as in the Indonesian version (`/docs/...`); the site adds `/en` itself. Give a linked heading a fixed id so its anchor is the same in both languages: `## System email [#email-sistem]`.
+
+## Writing the Guide
+
+The Guide tab explains the app to its users. A few habits keep it accurate:
+
+- Use labels exactly as they appear on screen, in bold: **Simpan ke Draf** (Save to Draft), not "simpan draft". Labels live in `packages/i18n/src/id/`.
+- Use the standard terms from the [Glossary](/docs/reference/glossary): Record, Field, Entity, Draft, Publish, Workflow, Person.
+- One page, one task. Numbered steps use `<Steps>` and `<Step>`; important notes use `<Callout>`.
+- In MDX, curly braces and `<` are read as code. Write them inside backticks, for example `{{ nama }}`.
+- When a feature in the app changes, update the related Guide page in the same change.
+
+## Screenshots
+
+Images in the Guide are taken automatically from the running app with demo data, through `scripts/docs-screenshots.ts`, and stored in `public/images/guide/`. After the UI changes, retake them:
+
+```bash
+bun run db:reset && bun run db:seed && bun run dev   # in the mustaka repository, another terminal
+bun run docs:screenshots                             # here: every image
+bun run docs:screenshots record-panel workflow-editor  # only these images
+```
+
+The script uses the installed Google Chrome (without downloading a browser) and signs in as `admin@mustaka.test`. MDX can use Fumadocs components such as `<Cards>`, `<Callout>`, and `<Tabs>`.
+
+For a new image, add an entry to the `SHOTS` list in the script, then insert it in a page with `![keterangan](/images/guide/nama.png)`.

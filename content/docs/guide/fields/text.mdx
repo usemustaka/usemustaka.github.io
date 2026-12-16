@@ -1,0 +1,33 @@
+---
+title: Teks dan Teks panjang
+description: Isian huruf satu baris dan banyak baris, dengan format isian bawaan.
+---
+
+## Teks
+
+Satu baris, sampai 1.000 karakter (atur batasnya di pengaturan field). Cocok untuk nama, NISN, kode, email, nomor telepon.
+
+**Format isian** memeriksa isi saat disimpan:
+
+| Format | Menerima |
+|---|---|
+| **Bebas** | Apa saja |
+| **Email** | Alamat email |
+| **No. HP Indonesia** | Nomor ponsel Indonesia |
+| **Nomor telepon** | Nomor telepon umum |
+| **NIK (16 digit)** | 16 angka |
+| **Hanya angka** | Angka tanpa huruf, misalnya NISN yang diawali 0 |
+| **Alamat web (URL)** | Tautan |
+| **Pola khusus** | Pola regex sendiri, sampai 200 karakter |
+
+Klik **Coba nilai** untuk menguji format. Mustaka juga menunjukkan berapa record yang sudah ada **di data nyata** yang tidak cocok dengan format baru, sebelum Anda menerbitkannya.
+
+Teks bisa dibuat **Tidak boleh sama** (unik) dan dijadikan field pencarian.
+
+<Callout>
+  Simpan nomor seperti NISN, NIK, atau nomor telepon sebagai **Teks** dengan format **Hanya angka** atau format yang sesuai, bukan sebagai Angka, agar angka 0 di depan tidak hilang.
+</Callout>
+
+## Teks panjang
+
+Banyak baris, sampai 50.000 karakter. Cocok untuk catatan, uraian, dan alamat. Bisa dicari, tetapi tidak bisa menjadi field judul atau dibuat unik.

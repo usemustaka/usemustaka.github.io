@@ -1,0 +1,27 @@
+---
+title: Konfigurasi
+description: Variabel .env untuk server. Semuanya opsional.
+---
+
+Mustaka berjalan tanpa `.env`, tetapi di server isi `APP_URL`. Isi yang lain hanya bila perlu, di `.env` di akar repository (salin dari `.env.example`), lalu jalankan `docker compose up -d` lagi.
+
+| Variabel | Arti |
+|---|---|
+| `APP_URL` | Alamat yang dibuka orang, dengan skema dan tanpa garis miring di akhir. `https://domain` menyalakan HTTPS otomatis. Bawaan `http://localhost:3000` |
+| `DB_PORT` | Port database di `127.0.0.1`, bawaan 5432. Ubah bila bentrok dengan PostgreSQL lain |
+| `TZ` | Zona waktu container dan jam cadangan 02:00, bawaan `Asia/Jakarta` |
+| `LOG_LEVEL` | Detail log proses: `error`, `warn`, `info` (bawaan), `debug` |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Masuk dengan Google |
+| `ANTHROPIC_API_KEY` | Kunci model untuk [Asisten](/docs/guide/more/assistant) |
+
+## Rahasia
+
+Rahasia dibuat sekali di `storage/secrets/`: `app_secret`, `auth_secret`, `postgres_password`, `owner_password`, dan `app_password`.
+
+Untuk memakai nilai sendiri (misalnya saat memulihkan di server baru), letakkan folder `secrets` lama di `storage/` sebelum `up`, atau isi `APP_SECRET`, `BETTER_AUTH_SECRET`, `POSTGRES_PASSWORD`, `MUSTAKA_OWNER_PASSWORD`, dan `MUSTAKA_APP_PASSWORD` di `.env`. Nilai di `.env` menang atas berkas.
+
+<Callout type="warn">
+  `APP_SECRET` mengenkripsi semua Kredensial. Bila hilang, Kredensial tidak bisa dibaca lagi. Mengganti `POSTGRES_PASSWORD` setelah database dibuat tidak mengubah kata sandi database yang sudah ada.
+</Callout>
+
+Pengaturan yang dipakai pengguna (nama lembaga, zona waktu instance, keamanan, email) diatur di aplikasi lewat [Pengaturan](/docs/guide/more/settings), bukan di `.env`.

@@ -1,0 +1,22 @@
+---
+title: Aturan field
+description: Wajib, wajib bila, tidak boleh sama, nilai bawaan, dan format isian.
+---
+
+Aturan menempel pada field, bukan pada tipe, dan diperiksa setiap kali record disimpan, baik dari tabel, formulir, impor, maupun workflow.
+
+| Aturan | Artinya |
+|---|---|
+| **Wajib diisi** | Record tidak bisa disimpan tanpa isian ini |
+| **Wajib diisi bila…** | Wajib hanya saat syarat terpenuhi |
+| **Tidak boleh sama** | Nilainya unik di seluruh entity |
+| **Nilai bawaan** | Terisi otomatis saat record baru dibuat dan tetap bisa diubah. Tidak mengubah record yang sudah ada. |
+| **Format isian** | Untuk Teks: Email, No. HP Indonesia, NIK, dan lainnya ([Teks](/docs/guide/fields/text)) |
+
+## Wajib diisi bila
+
+Pilih **Field penentu**, **Syarat** (sama dengan, tidak sama dengan, terisi, kosong), dan **Nilai**. Contoh: *Tanggal keluar* wajib bila *Status* sama dengan *Pindah*.
+
+## Menambah aturan ke data lama
+
+Saat membuat field menjadi **Tidak boleh sama** padahal sudah ada nilai kembar, Draf tidak bisa diterbitkan sampai nilai kembar itu dibereskan. Dialog **Dampak perubahan** menyebutkan berapa record yang masih kosong atau kembar.

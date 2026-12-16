@@ -19,6 +19,9 @@ Thumbs.db
 .next/
 out/
 next-env.d.ts
+
+# Fumadocs MDX output
+.source/
 *.tsbuildinfo
 
 # Old static HTML pages and their Python generator, kept locally as reference only

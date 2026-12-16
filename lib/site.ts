@@ -1,7 +1,6 @@
 import type { IconName } from '@/components/Icon';
 
 export const LINKS = {
-  docs: 'https://app.mustaka.id/docs',
   login: 'https://app.mustaka.id/login',
   register: 'https://app.mustaka.id/register',
   email: 'info@sekeco.id',

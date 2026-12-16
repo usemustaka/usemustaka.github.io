@@ -1,0 +1,31 @@
+---
+title: Pertanyaan
+description: Jenis pertanyaan, wajib, keterangan, aturan isian, dan uji isi.
+---
+
+## Jenis pertanyaan
+
+| Jenis | Contoh |
+|---|---|
+| **Jawaban singkat** | Nama, NISN |
+| **Jawaban panjang** | Alasan izin |
+| **Angka** | Jumlah saudara |
+| **Tanggal** | Tanggal lahir |
+| **Ya/tidak** | Bersedia mengikuti tes? |
+| **Satu pilihan** | Jalur pendaftaran |
+| **Banyak pilihan** | Minat ekstrakurikuler |
+| **Berkas** | Pindaian akta kelahiran |
+| **Orang** | Data diri calon siswa, dicocokkan lewat Kunci Orang |
+
+Pada formulir **Dari entity**, jenis pertanyaan mengikuti tipe field-nya.
+
+## Pengaturan tiap pertanyaan
+
+- **Wajib**: harus dijawab.
+- **Keterangan**: petunjuk di bawah pertanyaan.
+- **Aturan isian**: format seperti di [aturan field](/docs/guide/fields/field-rules).
+- **Variabel di workflow**: nama jawaban ini saat dipakai di workflow, misalnya `{{ nisn }}`.
+
+## Uji isi
+
+Klik **Uji isi** untuk mengisi formulir dalam pratinjau **Layar lebar** atau **Ponsel**. Jawaban uji tidak dikirim.

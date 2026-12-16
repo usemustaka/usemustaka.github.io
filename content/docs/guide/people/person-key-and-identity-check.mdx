@@ -1,0 +1,52 @@
+---
+title: Kunci Orang dan Cek identitas
+description: Bagaimana Mustaka mengenali orang yang sama dan apa yang terjadi bila kunci sudah dipakai.
+---
+
+**Kunci Orang** adalah satu isian yang menandai "orang yang sama" di seluruh instance, misalnya NIK, nomor paspor, atau email.
+
+Labelnya bebas dan dipilih saat [setup](/docs/guide/basics/first-setup#kunci-orang). Nomor lain seperti NISN atau NIP bukan kunci; itu field biasa di entity masing-masing.
+
+## Mengubah pengaturan kunci
+
+Buka **Pengaturan › Ringkasan**, blok **Kunci Orang**, lalu klik **Ubah** (Super Admin atau pemegang **Pengaturan: Umum**).
+
+Isinya:
+
+- nama kunci;
+- **Bentuk** (Bebas, Angka, Huruf dan angka, Email);
+- panjang minimum dan maksimum.
+
+Setelah ada Orang yang memakai kunci, perubahan dibatasi pada yang aman: mengganti nama, melonggarkan Angka menjadi Huruf dan angka, menurunkan panjang minimum, atau menaikkan panjang maksimum.
+
+<Callout type="warn">
+  Bila instance belum punya kunci, Pengaturan menampilkan peringatan: Cek identitas dan **Wajib kunci** belum berjalan.
+</Callout>
+
+## Apa yang terjadi saat kunci diisi
+
+Saat seseorang mengisi kunci untuk Orang baru, misalnya waktu menambah Siswa, Mustaka mencocokkannya:
+
+| Hasil | Artinya | Yang terjadi |
+|---|---|---|
+| **Tidak ada** | Kunci belum dipakai | Orang baru dibuat |
+| **Terlihat** | Sudah dipakai orang yang boleh Anda lihat | Ditawarkan **Gunakan orang ini** |
+| **Terpakai** | Sudah dipakai orang yang tidak boleh Anda lihat | Record disimpan, field Orang menunggu **Cek identitas** |
+
+## Cek identitas
+
+Pada hasil **Terpakai**, record tetap tersimpan dan terhitung, tetapi field Orang-nya kosong dengan tanda **Menunggu cek identitas**. Pengelola organisasi teratas mendapat Tugas **Cek identitas** dan memutuskan salah satu:
+
+- **Orang yang sama**: record ditautkan ke Orang yang sudah ada.
+- **Kunci salah ketik**: kunci dibetulkan.
+- **Identitas palsu**: pengajuan ditolak.
+
+Mustaka tidak pernah menggabungkan orang secara otomatis hanya karena nama dan tanggal lahirnya sama.
+
+## Wajib kunci
+
+Field bertipe **Orang** punya opsi **Wajib kunci**: Orang baru hanya bisa dibuat bila kuncinya diisi.
+
+Orang tanpa kunci tetap boleh ada, misalnya orang tua yang sudah wafat, bila opsi ini mati.
+
+Pencocokan yang sama bisa dirakit di workflow lewat node [Cek identitas](/docs/guide/workflows/nodes#cek-identitas).

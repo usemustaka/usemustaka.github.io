@@ -1,0 +1,42 @@
+---
+title: Draft and Publish
+description: Review all structure changes, then apply them for everyone.
+---
+
+All structure and menu changes go into one shared Draft (**Draf**) per instance. The Draft is stored on the server, so other builders see the same Draft. Changes only take effect after Publish (**Terbitkan**).
+
+## Reviewing the Draft
+
+Click **Tinjau dan terbitkan** (Review and publish) in the Draft bar. The **Tinjau Draf** (Review Draft) dialog shows:
+
+- Each change item with the status **Baru** (New), **Diubah** (Changed), **Tidak berubah** (Unchanged) or **Tidak valid** (Invalid).
+- **SQL yang akan dijalankan** (SQL to be run) for those who want the technical details.
+- A **Catatan** (Note) per item, to explain the reason for the change.
+- **Batalkan butir** (Discard item) to take one change out of the Draft.
+
+## Blockers and warnings
+
+The Draft cannot be published while there is a **penghalang** (blocker), for example a field still used by a formula, or a field made unique while its data already has duplicate values. Fix what is mentioned first.
+
+A **Peringatan** (Warning) does not block, but must be read. Example: changing a field's type so that some values cannot be converted to the new type.
+
+To continue, tick *Saya sudah membaca peringatan di atas dan tetap ingin menerbitkan* (I have read the warnings above and still want to publish).
+
+<Callout type="info">
+  When a field's type changes, the old values are kept as a backup. Values that do not fit the new type are emptied, and the **Dampak perubahan** (Impact of changes) dialog states how many before you publish.
+</Callout>
+
+## Publish
+
+Click **Terbitkan**. The **Terbitkan struktur** (Publish structure) capability belongs only to Super Admin by default.
+
+Other builders see *Hanya Super Admin yang bisa menerbitkan* (Only Super Admin can publish) and can click **Minta Super Admin menerbitkan** (Ask Super Admin to publish):
+
+- The status changes to **Menunggu Super Admin** (Waiting for Super Admin). The request can be withdrawn with **Tarik permintaan** (Withdraw request).
+- If the Draft changes again after the request, the status becomes **Perlu diminta ulang** (Needs to be requested again).
+
+Each Publish becomes one version in the [Structure history](/docs/guide/building/structure-history).
+
+## Deleting the Draft
+
+**Hapus Draf** (Delete Draft) discards every unpublished change. The structure already in effect is not touched.

@@ -1,0 +1,22 @@
+---
+title: Orang dan Lookup Orang
+description: Menautkan record ke data Orang dan menampilkan isiannya.
+---
+
+## Orang
+
+Field **Orang** menautkan record ke satu [Orang](/docs/guide/people/overview). Contoh: field *Data diri* di Siswa dan Pegawai.
+
+Saat mengisi, Anda bisa memilih orang yang sudah ada atau membuat Orang baru; kunci yang diisi dicocokkan lewat [Cek identitas](/docs/guide/people/person-key-and-identity-check).
+
+Opsi **Wajib kunci** (labelnya mengikuti nama kunci instance, misalnya *Wajib NIK*) mewajibkan kunci terisi saat Orang baru dibuat.
+
+Field Orang tidak bisa dipakai di Tabel anak.
+
+## Lookup Orang
+
+Field baca-saja yang menampilkan isian dari Orang yang ditautkan, misalnya Nama, Kunci, Umur, atau field Orang lain seperti Telepon.
+
+Isinya dibaca langsung dari data Orang, tidak disalin, jadi selalu terbaru.
+
+Pengaturan: **Orang dari field** (field Orang mana) dan **Tampilkan** (isian apa).

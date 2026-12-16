@@ -1,0 +1,71 @@
+---
+title: About Presets
+description: Ready-made packages of entities, roles, workflows, forms, and dashboards for one domain.
+---
+
+A **Preset** is a starting point for one domain. A single install gives the instance:
+
+- entities and fields
+- Roles with their permissions
+- menus
+- Task kinds
+- workflows
+- forms
+- dashboards
+
+Once installed, everything is yours and can be changed like anything you built yourself.
+
+| Preset | For | Main contents |
+|---|---|---|
+| [Sekolah](/docs/guide/presets/school) | Secondary schools | Siswa, Kelas, Penempatan kelas, Pegawai, Mata pelajaran, Izin siswa, 6 Roles, 7 workflows |
+| [Kepegawaian](/docs/guide/presets/hr) | Any organization | Pegawai, Pengajuan cuti, Absensi, 3 Roles, 3 workflows |
+
+## Installing
+
+The first Preset is chosen during [first setup](/docs/guide/basics/first-setup). Other Presets can be installed at any time from **Pengaturan › Preset** (Settings › Presets) with the **Pasang** (Install) button. Installing requires the right to build and publish.
+
+## Installation rules
+
+A Preset only **adds**, it never overwrites:
+
+- Entities, Roles, workflows, forms, or dashboards that **already exist** (with the same key) are skipped.
+- An existing entity that is **missing fields** only gets the missing fields. Example: installing Kepegawaian (HR) on top of Sekolah (School) adds the *Jatah cuti tahunan* (annual leave allowance) field to the existing Pegawai (Employee) entity.
+- Person fields that do not exist yet (Jenis kelamin, Tanggal lahir, Telepon, and so on) are added too.
+- Workflows are always installed **Nonaktif** (Inactive).
+- The whole Preset is checked before anything is written. If anything conflicts, the installation is refused with a list of the problems, and nothing changes.
+
+The result report separates **Ditambahkan** (Added) and **Dilewati** (Skipped). Installing the same Preset twice changes nothing.
+
+## After installing
+
+<Steps>
+<Step>
+### Review the Roles
+
+Review the Roles in **Orang › Peran** (People › Roles) and adjust their permissions to your organization.
+</Step>
+<Step>
+### Fill in master data
+
+Fill in master data, for example Pengaturan sekolah, Kelas, and Mata pelajaran (school settings, classes, and subjects), or [import it from CSV](/docs/guide/records/import-csv).
+</Step>
+<Step>
+### Invite members
+
+[Invite members](/docs/guide/access/inviting-members) and give them their Roles.
+</Step>
+<Step>
+### Activate workflows
+
+Open each workflow, adjust it, run **Test workflow**, then **Aktifkan** (Activate).
+</Step>
+<Step>
+### Set up system email
+
+Set up the [system email](/docs/guide/more/settings#email-sistem) so invitations and email notifications are sent.
+</Step>
+</Steps>
+
+<Callout type="info">
+  Changing an entity from a Preset works like changing any other entity: through [Developer Mode and Drafts](/docs/guide/building/draft-and-publish). Reinstalling the Preset does not revert your changes.
+</Callout>

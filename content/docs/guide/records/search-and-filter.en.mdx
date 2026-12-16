@@ -1,0 +1,67 @@
+---
+title: Search, filter, sort
+description: Find the right records with search, conditional filters, sorting, and grouping.
+---
+
+## Search
+
+
+The **Cari** (Search) box searches the entity's search fields, for example name and NISN. To search all entities at once, press **⌘K**.
+
+Search fields are chosen by the builder. Searchable types:
+
+- Teks (Text)
+- Teks panjang (Long text)
+- Orang (Person)
+- Nomor otomatis (Auto number)
+
+## Filter
+
+<Steps>
+<Step>
+### Add a filter
+
+Click **Filter**, then **Tambah filter** (Add filter).
+</Step>
+<Step>
+### Set the condition
+
+Choose a field, an operator, and a value. Example: *Status* **adalah** (is) *Aktif*.
+</Step>
+<Step>
+### Add more conditions
+
+Add more conditions, or **Tambah grup** (Add group) for nested conditions.
+</Step>
+</Steps>
+
+![Adding a filter to the table](/images/guide/filter.png)
+
+Combining conditions:
+
+- **Semua syarat berikut terpenuhi** (All of the following conditions are met)
+- **Salah satu** (Any) is met
+- **Tidak semua** (Not all) are met
+- **Tidak ada** (None) is met
+
+The available operators depend on the field type:
+
+- **mengandung** (contains), **tidak mengandung** (does not contain)
+- **adalah** (is), **bukan** (is not)
+- **kurang dari** (less than), **lebih dari** (greater than), **di antara** (between)
+- **salah satu dari** (is any of), **bukan salah satu dari** (is none of)
+- **kosong** (is empty), **tidak kosong** (is not empty)
+- For dates also **sebelum** (before) and **sesudah** (after)
+- For Pilihan ganda (Multiple select) **memuat salah satu dari** (contains any of)
+
+Limits: 20 filters, with groups nested up to 3 levels. **Hapus semua** (Clear all) removes the filters.
+
+## Sort
+
+Without a sort, records are shown newest first. Click **Urutkan** (Sort) › **Tambah urutan** (Add sort), and choose a field and the direction **Naik** (Ascending) or **Turun** (Descending). At most 3 sort levels.
+
+## Group
+
+**Kelompokkan menurut** (Group by) one field, for example Kelas, to show records per group. Records without a value go into the **(kosong)** (empty) group. Choose **Tanpa kelompok** (No grouping) to go back.
+
+Save a combination of filters, sorting, and grouping as a [saved view](/docs/guide/records/saved-views).

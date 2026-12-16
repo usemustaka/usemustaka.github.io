@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Icon } from '@/components/Icon';
 import { AccessMock, AssistantMock, ChartMock, FlowMock, FormMock, InboxMock, LogMock, PeopleMock, TableMock } from '@/components/mocks/Mocks';
-import { L, type Lang } from '@/lib/i18n';
-import { LINKS, MODULES } from '@/lib/site';
+import { href, L, type Lang } from '@/lib/i18n';
+import { MODULES } from '@/lib/site';
 import s from './Features.module.css';
 import { Hub, PRESET_MAP } from './Hub';
 import { Integrations } from './Integrations';
@@ -144,7 +144,7 @@ export function Features({ lang }: { lang: Lang }) {
                   {x.presets.map((p) => (
                     <a key={p} className={s.chip} href="#presets" data-tone={p === 'hr' ? 'orange' : 'blue'}><Icon name="solar:widget-add-bold-duotone" size={16} />{presetName[p]}</a>
                   ))}
-                  <a className="link" href={LINKS.docs}>{L(lang, 'Baca di Docs', 'Read the docs')} <Icon name="solar:arrow-right-up-linear" size={16} /></a>
+                  <a className="link" href={href(lang, 'docs/getting-started')}>{L(lang, 'Baca di Docs', 'Read the docs')} <Icon name="solar:arrow-right-linear" size={16} /></a>
                 </div>
               </div>
               <div className={s.visual} data-tone={m.tone}>{x.mock}</div>

@@ -1,0 +1,73 @@
+---
+title: Field types
+description: All field types in Mustaka and when to use them.
+---
+
+A **Field** is one value on an entity, for example NISN or Status. Every field has a **Tipe** (Type) that determines its contents, and **rules** (required, unique, format) that belong to the field.
+
+| Type | For | Page |
+|---|---|---|
+| **Teks** (Text) | Names, numbers, codes; one line | [Text](/docs/guide/fields/text) |
+| **Teks panjang** (Long text) | Notes, addresses, descriptions | [Text](/docs/guide/fields/text) |
+| **Angka** (Number) | Quantities, scores, amounts | [Number and Rating](/docs/guide/fields/number-and-rating) |
+| **Rating** | Star ratings | [Number and Rating](/docs/guide/fields/number-and-rating) |
+| **Tanggal** (Date) | Date of birth, deadline | [Date](/docs/guide/fields/date) |
+| **DateTime** | Date and time | [Date](/docs/guide/fields/date) |
+| **Ya/Tidak** (Yes/No) | Checkbox | [Yes/No](/docs/guide/fields/boolean) |
+| **Pilihan tunggal** (Single select) | Status, sex | [Select](/docs/guide/fields/select) |
+| **Pilihan ganda** (Multiple select) | Labels, interests | [Select](/docs/guide/fields/select) |
+| **Berkas** (Files) | Photos, PDFs, documents | [Files](/docs/guide/fields/files) |
+| **Relasi** (Relation) | Link to records of another entity | [Relation](/docs/guide/fields/relation) |
+| **Orang** (Person) | Link to Person data | [Person and Person Lookup](/docs/guide/fields/person) |
+| **Lookup Orang** (Person Lookup) | Show values of the linked Person | [Person and Person Lookup](/docs/guide/fields/person) |
+| **Tabel anak** (Child table) | Repeating records inside one record | [Child table](/docs/guide/fields/child-table) |
+| **Nomor otomatis** (Autonumber) | Patterned sequence number, for example PJM/2026/0001 | [Autonumber](/docs/guide/fields/autonumber) |
+| **Rumus** (Formula) | Result calculated from other fields | [Formula](/docs/guide/fields/formula) |
+| **Sistem** (System) | Created/updated at and by | [System fields](/docs/guide/fields/system-fields) |
+
+## Adding a field
+
+<Steps>
+<Step>
+### Open the field dialog
+
+Turn on Developer Mode. In the record table, open a column header menu and choose **Sisipkan di kiri** (Insert left) or **Sisipkan di kanan** (Insert right); or in [Structure](/docs/guide/building/structure) click **Tambah field** (Add field).
+</Step>
+<Step>
+### Fill in name and type
+
+In the **Field baru** (New field) dialog, fill in **Nama** (Name) and **Key** (becomes the column name; cannot be changed after publishing), then choose the **Tipe**.
+</Step>
+<Step>
+### Fill in type settings
+
+Fill in the type settings and the [field rules](/docs/guide/fields/field-rules). **Deskripsi untuk pengisi** (Description for the person filling in) appears as a hint on forms; **Bagian form** (Form section) places the field in one section of the form.
+</Step>
+<Step>
+### Save to Draft
+
+Click **Simpan ke Draf** (Save to Draft), then publish.
+</Step>
+</Steps>
+
+## Title field
+
+One field in each entity is the **field judul** (title field): the name that represents a record in lists, relations and search (for example Student name). Choose it with **Jadikan field judul** (Make title field).
+
+The title field cannot be archived.
+
+Types that can be the title:
+
+- Text
+- Number
+- Date
+- Single select
+- Person
+- Autonumber
+- Formula
+
+## Archiving a field
+
+**Arsipkan** (Archive) hides the field from tables and forms once the Draft is published; its values stay stored and can be restored. A field that was never published is deleted right away.
+
+If the field is still used by a formula, an active form, an active workflow, a record scope or a saved view, Mustaka shows where it is used. Items marked **Memblokir** (Blocking) must be replaced first, for example with **Ganti dengan** (Replace with) another field.

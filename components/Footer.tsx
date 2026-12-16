@@ -41,7 +41,7 @@ export function Footer({ lang, page }: { lang: Lang; page: string }) {
     {
       title: L(lang, 'Sumber daya', 'Resources'),
       links: [
-        { label: 'Docs', url: LINKS.docs },
+        { label: 'Docs', url: href(lang, 'docs/getting-started') },
         { label: L(lang, 'Masuk', 'Log in'), url: LINKS.login },
         { label: L(lang, 'Daftar', 'Sign up'), url: LINKS.register },
         { label: L(lang, 'Tanya jawab', 'Questions'), url: href(lang, 'index', '#questions') },

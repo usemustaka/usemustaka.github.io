@@ -1,0 +1,10 @@
+{
+  "pages": [
+    "notifications",
+    "keyboard-shortcuts",
+    "log",
+    "assistant",
+    "integrations",
+    "settings"
+  ]
+}

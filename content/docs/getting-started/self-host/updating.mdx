@@ -1,0 +1,65 @@
+---
+title: Memperbarui
+description: Memperbarui ke versi baru dengan aman.
+---
+
+Jalankan di folder repository di server:
+
+<Steps>
+<Step>
+### Cadangkan dulu
+
+```bash
+docker compose exec worker bun --env-file=/storage/secrets/env apps/api/scripts/backup.ts
+```
+
+Jangan memperbarui tanpa cadangan yang baru.
+</Step>
+<Step>
+### Ambil versi baru
+
+```bash
+git pull
+```
+
+Atau `git checkout v0.2.0` untuk versi tertentu.
+</Step>
+<Step>
+### Bangun ulang dan nyalakan
+
+```bash
+docker compose up -d --build
+```
+
+Migrasi berjalan otomatis dan hanya menambah. Compose memulai ulang layanan yang berubah saja.
+</Step>
+<Step>
+### Periksa
+
+```bash
+curl -fsS https://sekolah.example.id/api/health
+```
+
+Pastikan jawabannya `"status":"ok"` dengan versi yang diharapkan.
+</Step>
+</Steps>
+
+Diuji dengan latihan pembaruan dari 0.1.0 ke 0.1.1 yang membawa satu migrasi: aplikasi tidak menjawab sekitar 8 detik, tepat saat container diganti. Membangun image memakan waktu paling lama (beberapa menit), tetapi versi lama tetap melayani selama itu.
+
+## Mode pemeliharaan
+
+Opsional, agar hanya Super Admin yang bisa masuk selama pembaruan:
+
+```bash
+docker compose exec worker bun --env-file=/storage/secrets/env apps/api/scripts/maintenance.ts on "Sedang diperbarui"
+docker compose exec worker bun --env-file=/storage/secrets/env apps/api/scripts/maintenance.ts off
+```
+
+Mode ini juga bisa dinyalakan dari **Pengaturan › Umum**.
+
+## Bila gagal
+
+Tidak ada pengembalian otomatis. Migrasi yang gagal dibatalkan dan versi lama tetap berjalan. Bila API tidak sehat setelah pembaruan:
+
+1. `git checkout <versi lama>` lalu `docker compose up -d --build`. Karena migrasi hanya menambah, kode lama biasanya tetap berjalan.
+2. Bila database rusak, pulihkan cadangan dari langkah pertama. Lihat [Cadangan dan pemulihan](/docs/operations/backup-and-restore).

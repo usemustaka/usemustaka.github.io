@@ -1,0 +1,74 @@
+---
+title: Creating an entity
+description: Create a new kind of data from scratch, a template, a CSV, or a copy of another entity.
+---
+
+An **Entity** is one kind of data together with its table, for example Siswa (Students) or Peminjaman Buku (Book Loans). One entry is called a **record**, and each of its values is called a **field**.
+
+![The new Entity window](/images/guide/new-entity.png)
+
+<Steps>
+<Step>
+### Open the New entity dialog
+
+Turn on [Developer Mode](/docs/guide/building/developer-mode), then click **Buat › Entity** (Create › Entity) in the navigation. The **Entity baru** (New entity) dialog opens.
+</Step>
+<Step>
+### Choose a starting point
+
+Choose a starting point:
+
+| Option | Result |
+|---|---|
+| **Kosong** (Blank) | An entity with no fields besides the title |
+| **Templat** (Template) | A sample entity: Peminjaman buku, Prestasi siswa, Catatan tata tertib, Ekstrakurikuler (Book loans, Student achievements, Discipline notes, Extracurriculars) |
+| **Dari CSV** (From CSV) | Fields are guessed from the contents of a CSV file |
+| **Salinan** (Copy) | Copy an existing entity |
+</Step>
+<Step>
+### Fill in name and key
+
+Fill in **Nama** (Name, shown on screen) and **Key** (the technical name, which becomes the table name). The key cannot be changed after publishing.
+</Step>
+<Step>
+### Choose a kind
+
+Choose a **Jenis** (Kind):
+
+- **Daftar record** (Record list): many records, for example Students.
+- **Pengaturan** (Settings): one record per organization, for example School settings.
+</Step>
+<Step>
+### Choose the menu group
+
+Choose the **Grup menu** (Menu group) where the entity appears, then click **Simpan ke Draf** (Save to Draft).
+</Step>
+<Step>
+### Add fields
+
+Add fields ([Field types](/docs/guide/fields)), then [publish the Draft](/docs/guide/building/draft-and-publish).
+</Step>
+</Steps>
+
+## Key rules
+
+A key is 2–41 characters, only lowercase letters, digits and underscores; it starts with a letter, does not end with `_`, does not contain `__`, and is not already in use. Example: `peminjaman_buku`.
+
+## From CSV
+
+The **Entity baru dari CSV** (New entity from CSV) dialog reads the file, guesses the type of each column and asks you to choose a **Field judul** (Title field).
+
+- At most 5,000 rows.
+- The entity goes into the Draft.
+- Once the Draft is published, the same file is ready to be [imported](/docs/guide/records/import-csv) as records.
+
+## Limits
+
+An entity can have at most 300 fields, 30 form sections and 10 search fields.
+
+## Other entity kinds
+
+Besides Record list and Settings, there are two kinds created another way:
+
+- Child table (**Tabel anak**): repeating records inside one parent record, for example an employee's education history. Created through a field of type [Tabel anak](/docs/guide/fields/child-table).
+- Person (**Orang**): the built-in entity for [Person](/docs/guide/people/overview) data.

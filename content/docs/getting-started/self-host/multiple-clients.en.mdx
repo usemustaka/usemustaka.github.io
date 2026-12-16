@@ -1,0 +1,149 @@
+---
+title: Several clients on one server
+description: Running several Mustaka instances on one VPS behind one shared front door.
+---
+
+One instance uses ports 80, 443, 3000 and 5432. Two instances do not fit on one server that way, so a server with several clients uses **one front door** that holds HTTPS for every domain and forwards each domain to its instance.
+
+With one client you do not need this page: `docker compose up -d` is still enough.
+
+## Folder layout
+
+```text
+/srv/edge        front door (HTTPS for every domain)
+/srv/harapan     first client's instance: its own clone of the repository
+/srv/nur         second client's instance: its own clone of the repository
+```
+
+Every client has its own folder, database, secrets (`storage/secrets`) and backups, so data never mixes. All domains point (A record) to the same server IP.
+
+<Steps>
+<Step>
+### Start the front door
+
+Create `/srv/edge` with two files, then run `docker compose up -d` there.
+
+```yaml title="edge/docker-compose.yml"
+name: edge
+
+services:
+  edge:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data:/data
+    networks:
+      front:
+        aliases: [edge]
+
+networks:
+  front:
+    name: mustaka-edge
+    ipam:
+      config:
+        - subnet: 10.77.0.0/24
+```
+
+```text title="edge/Caddyfile"
+harapan.sekolah.id {
+	reverse_proxy harapan-web:80
+}
+
+nur.id {
+	reverse_proxy nur-web:80
+}
+```
+
+One block per client: its domain, then `<name>-web:80`.
+</Step>
+<Step>
+### Install the first client
+
+Clone the repository to `/srv/harapan`, then create two files in that folder.
+
+```bash
+git clone https://github.com/usemustaka/mustaka.git /srv/harapan
+```
+
+```bash title="harapan/.env"
+COMPOSE_PROJECT_NAME=harapan
+DOMAIN=harapan.sekolah.id
+APP_URL=https://harapan.sekolah.id
+```
+
+```yaml title="harapan/docker-compose.override.yml"
+services:
+  caddy:
+    ports: !reset []
+    environment:
+      APP_URL: http://${DOMAIN}
+      TRUSTED_PROXIES: 10.77.0.0/24
+    networks:
+      internal: {}
+      front:
+        aliases: ["${COMPOSE_PROJECT_NAME}-web"]
+  worker:
+    environment:
+      CERT_HOST: edge
+    networks: [internal, front]
+  db:
+    ports: !reset []
+
+networks:
+  front:
+    external: true
+    name: mustaka-edge
+```
+
+Run `docker compose up -d` in `/srv/harapan`. Docker Compose reads `docker-compose.override.yml` by itself, so the command is the same as for one client.
+</Step>
+<Step>
+### Add the next client
+
+Clone into a new folder, copy the very same `docker-compose.override.yml`, and change only `.env`:
+
+```bash title="nur/.env"
+COMPOSE_PROJECT_NAME=nur
+DOMAIN=nur.id
+APP_URL=https://nur.id
+```
+
+Add its domain block to `edge/Caddyfile`, then reload the front door without cutting the others off:
+
+```bash
+cd /srv/edge && docker compose exec edge caddy reload --config /etc/caddy/Caddyfile
+```
+</Step>
+</Steps>
+
+`COMPOSE_PROJECT_NAME` must differ for every client. It keeps containers and images apart, so updating one client never replaces another client's image.
+
+## What the override file does
+
+| Line | Purpose |
+|---|---|
+| `ports: !reset []` | The instance opens no port to the outside; only the front door does |
+| `APP_URL: http://${DOMAIN}` on `caddy` | The instance's web server speaks plain HTTP, because the front door already handles HTTPS. Everything else keeps the `https` address from `.env` |
+| `TRUSTED_PROXIES` | Only the front door is trusted to name the caller's IP address, so the Log and the rate limits see the real person's address |
+| `CERT_HOST: edge` | The certificate status in Settings is read from the front door, where the certificate lives |
+
+## Looking after every client
+
+Back everyone up first, then update one by one:
+
+```bash
+for d in harapan nur; do (cd /srv/$d && docker compose exec -T worker bun --env-file=/storage/secrets/env apps/api/scripts/backup.ts); done
+for d in harapan nur; do (cd /srv/$d && git pull && docker compose up -d --build && docker compose ps); done
+```
+
+Check `/api/health` of every domain before calling it done. Off-server backups and the copy of `storage/secrets` are per client, as in [Backups](/docs/getting-started/self-host/backups).
+
+## Risks and server size
+
+- If the VPS goes down, all its clients go down. Reloading the front door cuts every client off for a few seconds.
+- Memory and a safe VPS size for several clients: see [Server requirements](/docs/getting-started/self-host/requirements).

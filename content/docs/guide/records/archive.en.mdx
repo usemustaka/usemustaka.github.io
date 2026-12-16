@@ -1,0 +1,20 @@
+---
+title: Archive
+description: Hide records without deleting them, and restore them again.
+---
+
+Records in Mustaka are not deleted from the screen; they are **archived** (**diarsipkan**). Archived records disappear from lists and counts, but they stay stored and can be restored.
+
+## Archiving
+
+Open the record menu and choose **Arsipkan** (Archive), or tick several records and choose **Arsipkan** from the selection bar. Your Role needs the **Arsip** (Archive, A) permission.
+
+## Viewing and restoring
+
+Click **Arsip** in the toolbar. The list shows archived records; select them and choose **Pulihkan** (Restore). Click **Kembali ke record aktif** (Back to active records) to leave.
+
+An archived record shows the note *Record ini diarsipkan. Pulihkan untuk menampilkannya lagi di daftar.* (This record is archived. Restore it to show it in the list again.)
+
+<Callout type="info">
+  Only a Super Admin can permanently delete, and only for an entity or field, not through a button in the table. After a permanent delete, the old values are also masked in the Log. Monthly Log archives already written on the server are not changed; delete those files in `storage/logs` if needed.
+</Callout>

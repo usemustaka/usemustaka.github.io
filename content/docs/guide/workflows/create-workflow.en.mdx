@@ -1,0 +1,85 @@
+---
+title: Creating a workflow
+description: Arrange nodes on the canvas, test safely, then activate.
+---
+
+![Pendaftaran siswa baru workflow editor](/images/guide/workflow-editor.png)
+
+<Steps>
+<Step>
+### Create
+
+Open **Workflow** and click **Workflow baru** (New workflow), or pick an example under **Atau mulai dari contoh** (Or start from an example):
+
+- **Pengingat tiap hari** (Daily reminder): Jadwal 07:00 › Cari Record › Kirim email.
+- **Saat record berubah** (When a record changes): Record berubah › IF › Ubah Record.
+- **Minta persetujuan** (Request approval): Pemicu manual › Minta persetujuan › Edit Fields.
+</Step>
+<Step>
+### Arrange the nodes
+
+Add a [trigger](/docs/guide/workflows/triggers), then the following [nodes](/docs/guide/workflows/nodes), and connect them. Click a node to fill in its parameters. Values from earlier nodes are inserted with [expressions](/docs/guide/workflows/expressions), for example `{{ nama }}`.
+</Step>
+<Step>
+### Test
+
+Click **Test workflow**. The result is titled *Uji aman: tidak ada yang benar-benar terjadi* (Safe test: nothing actually happened):
+
+- Nodes that write only show a sentence such as "Akan membuat Siswa: …" (Will create Siswa: …) or "Akan mengirim email ke …" (Will send an email to …).
+- Minta persetujuan counts as approved.
+- Wait does not wait.
+
+In the node panel:
+
+- **Jalankan langkah ini** (Run this step) tests a single node.
+- **Pin data** stores sample data so the next test does not need to trigger again.
+- **Input** and **Output** can be viewed as Schema, Tabel (Table), or JSON.
+</Step>
+<Step>
+### Save
+
+Click **Simpan** (Save). Every save becomes a version in **Riwayat versi** (Version history); **Pulihkan** (Restore) on an old version saves it as a new version, so nothing is lost.
+</Step>
+<Step>
+### Activate
+
+Click **Aktifkan** (Activate), then choose **Jalankan sebagai peran** (Run as role). An active workflow runs on its own in the background with that Role's access, not yours. All nodes must be complete.
+</Step>
+</Steps>
+
+## Run as [#jalankan-sebagai]
+
+An active workflow uses a Role's access through a hidden service account, so permission rules still apply. If that Role may not create Siswa records, a Buat Record Siswa node fails.
+
+An active workflow can only be changed by holders of that Role. Anyone who can open the workflow can still deactivate it.
+
+## Node settings
+
+In the **Pengaturan** (Settings) tab of the node panel:
+
+| Setting | Value |
+|---|---|
+| **Coba lagi saat gagal** (Retry on failure) | 0–5 times |
+| **Jeda antar percobaan** (Delay between attempts) | 0–5,000 milliseconds |
+| **Batas waktu** (Timeout) | 1–600 seconds |
+| **Bila node gagal** (If the node fails) | **Hentikan workflow** (Stop workflow), **Lanjut lewat output biasa** (Continue through the normal output), or **Lanjut lewat output Gagal** (Continue through the Gagal output; adds a Gagal (Failed) branch) |
+| **Nonaktifkan node** (Disable node) | Skips this node |
+| **Catatan** (Notes) | An explanation for other builders |
+
+## Workflow settings [#pengaturan-workflow]
+
+Open the workflow menu › **Pengaturan workflow** (Workflow settings):
+
+- **Simpan riwayat eksekusi** (Keep execution history): 0–365 days (default 30).
+- **Data yang disimpan di riwayat** (Data kept in history): all executions, failed ones only, or no node data.
+- **Workflow penanganan gagal** (Error workflow): another workflow that runs when this one fails; it must start with the **Saat workflow lain gagal** (When another workflow fails) trigger and be active.
+
+The same menu holds **Impor dari berkas JSON** (Import from JSON file), **Ekspor sebagai JSON** (Export as JSON), **Tata letak otomatis** (Auto layout), and **Pintasan keyboard** (Keyboard shortcuts).
+
+## Limits
+
+200 nodes and 500 connections per workflow, with no circular connections. A single node processes at most 5,000 items. All times use WIB (Western Indonesia Time).
+
+## Deleting
+
+Deactivate it first. Deleting a workflow also deletes its versions, execution history, and its Form, and cannot be undone.

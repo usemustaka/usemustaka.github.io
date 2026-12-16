@@ -1,0 +1,22 @@
+---
+title: Field rules
+description: Required, required when, must be unique, default value, and input format.
+---
+
+Rules belong to the field, not the type, and are checked every time a record is saved, whether from the table, a form, an import or a workflow.
+
+| Rule | Meaning |
+|---|---|
+| **Wajib diisi** (Required) | The record cannot be saved without this value |
+| **Wajib diisi bila…** (Required when…) | Required only when a condition is met |
+| **Tidak boleh sama** (Must be unique) | The value is unique across the whole entity |
+| **Nilai bawaan** (Default value) | Filled in automatically when a new record is created and can still be changed. Does not change existing records. |
+| **Format isian** (Input format) | For Text: Email, Indonesian mobile number, NIK and more ([Text](/docs/guide/fields/text)) |
+
+## Required when
+
+Choose the **Field penentu** (Deciding field), **Syarat** (Condition) (sama dengan, tidak sama dengan, terisi, kosong; that is equals, does not equal, filled, empty), and **Nilai** (Value). Example: *Tanggal keluar* (Exit date) is required when *Status* equals *Pindah* (Transferred).
+
+## Adding a rule to existing data
+
+When you make a field **Tidak boleh sama** while duplicate values already exist, the Draft cannot be published until those duplicates are resolved. The **Dampak perubahan** (Impact of changes) dialog states how many records are still empty or duplicated.

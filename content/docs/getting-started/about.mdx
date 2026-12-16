@@ -1,0 +1,38 @@
+---
+title: Tentang Mustaka
+description: Kenapa Mustaka dibuat, untuk siapa, dan apa bedanya dengan aplikasi administrasi lain.
+---
+
+## Kenapa dibuat
+
+Tiap lembaga punya kebutuhan administrasi sendiri, misalnya field data siswa atau alur persetujuan izin. Aplikasi siap pakai biasanya **tetap atau berpaket**, jadi lembaga menyesuaikan diri dengan aplikasinya atau membayar pengembang untuk mengubah kode.
+
+Mustaka dibuat agar lembaga **merakit aplikasinya sendiri**, tanpa menulis kode dan **tanpa takut salah ubah**. Orang non-IT, misalnya staf tata usaha atau admin lembaga, bisa langsung dari layar:
+
+- menambah jenis data dan mengubah field;
+- mengatur siapa boleh melihat apa;
+- mengotomatiskan alur kerja.
+
+## Untuk siapa
+
+| Pengguna | Yang dikerjakan |
+|---|---|
+| **Pengguna harian** (staf TU, guru, karyawan) | Mencari dan memperbaiki data, mengubah status banyak record sekaligus, menjawab tugas dan persetujuan |
+| **Perakit** (admin lembaga) | Merakit entity, field, menu, peran, workflow, formulir, dan dasbor lewat Mode Developer |
+| **Operator** | Memasang dan merawat satu instance per lembaga di server |
+
+## Prinsip
+
+- **Semuanya data.** Entity, field, workflow, peran, dan menu dirakit di UI dan disimpan di database. Tidak ada Extension atau kode kustom; kebutuhan yang tidak bisa dirakit menjadi fitur platform.
+- **Rasa aman menggantikan konfirmasi.** Ubah di tempat, simpan otomatis, dan semuanya bisa diurungkan. Perubahan struktur masuk [Draf](/docs/guide/building/draft-and-publish) dulu sebelum diterbitkan.
+- **Alat merakit tidak mengganggu.** Pengguna harian hanya melihat datanya; alat merakit muncul di [Mode Developer](/docs/guide/building/developer-mode).
+- **Bahasa pemakai.** Layar memakai bahasa sehari-hari lembaga, bukan istilah teknis.
+- **AI hanya pembantu.** Mustaka berjalan penuh tanpa AI. [Asisten](/docs/guide/more/assistant) memakai izin yang sama dengan penggunanya, dan perubahan darinya selalu berupa usulan yang harus disetujui.
+
+## Apa bedanya
+
+- **Satu instance, banyak organisasi.** Yayasan, sekolah, dan cabang tersusun sebagai pohon, dengan data yang terpisah per organisasi.
+- **Preset yang disalin lalu dilepas.** Titik awal seperti [Preset Sekolah](/docs/guide/presets/school) dipasang sekali lalu menjadi milik lembaga sepenuhnya, tanpa "pembaruan preset" yang menimpa rakitan Anda.
+- **Satu Orang untuk semua data.** Seorang manusia tercatat satu kali sebagai [Orang](/docs/guide/people/overview), dan namanya dipakai di data siswa, pegawai, maupun wali.
+- **Workflow visual.** Otomatisasi dirakit di kanvas seperti n8n, termasuk persetujuan manusia, email, dan panggilan HTTP.
+- **Milik sendiri.** Satu instalasi per lembaga, di server lembaga atau cloud pilihannya. Lihat [Self-host](/docs/getting-started/self-host/install).

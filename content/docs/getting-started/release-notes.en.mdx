@@ -1,0 +1,26 @@
+---
+title: Releases
+description: Mustaka versions and what they hold.
+---
+
+The running version appears in **Pengaturan › Cadangan dan versi** (Settings › Backups and version) and in `/api/health`. Updates only add: database migrations never change what is already there (see [Updating](/docs/getting-started/self-host/updating)).
+
+## 0.1.0
+
+Not released yet; waiting for a trial with real users.
+
+### Building
+- Entities, fields (every type), records, CSV import, saved views, archive.
+- Developer Mode, Draft, and Publish; structure history.
+- The School and HR Presets.
+
+### People and access
+- Organization tree, People with the Person Key and family relations, accounts, roles, permissions, record scopes, and Share.
+- Sign-in with a password, two-step verification, and Google (optional).
+
+### Running by itself
+- Workflows with triggers and nodes, public Forms, Tasks with approvals, and Dashboards.
+- Assistant, Log, Integrations, and Settings.
+
+### Running on a server
+- Installing with `docker compose up -d`, automatic HTTPS, daily backups with a tested restore, and several clients on one server ([guide](/docs/getting-started/self-host/multiple-clients)).

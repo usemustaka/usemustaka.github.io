@@ -1,0 +1,68 @@
+---
+title: Widgets
+description: Widget types and how to set up their data, calculation, and appearance.
+---
+
+Each **widget** reads one entity. Widgets are configured through a form, not formulas or SQL.
+
+## Widget types
+
+| Type | Shows |
+|---|---|
+| **Angka** (Number) | A single number, for example the count of active students |
+| **Grafik** (Chart) | Batang (Bar), Mendatar (Horizontal), Garis (Line), Area, or Donat (Donut) |
+| **Tabel** (Table) | A compact list of grouped results |
+| **Tabel silang** (Cross table) | Two crossed groupings, for example class × status |
+| **Persentase** (Percentage) | A part of the whole, with a target |
+| **Daftar** (List) | The latest or top records |
+| **Aktivitas** (Activity) | Recent changes |
+| **Teks** (Text) | A note or section heading |
+
+## Setting up the data
+
+<Steps>
+<Step>
+### Choose the data source
+
+**Sumber data** (Data source): choose the entity.
+</Step>
+<Step>
+### Add filter conditions
+
+**Hanya record yang…** (Only records that…): filter conditions, for example Status is Aktif.
+</Step>
+<Step>
+### Choose how to calculate
+
+**Hitung** (Calculate): Jumlah record (Record count), Persentase (Percentage), Jumlah unik (Unique count), Total, Rata-rata (Average), Terkecil (Minimum), or Terbesar (Maximum) (the last two for Number fields).
+</Step>
+<Step>
+### Group the data
+
+**Kelompokkan menurut** (Group by) a field, including fields in another entity through a relation (at most 2 hops). For dates, choose **Per** Hari (Day), Minggu (Week), Bulan (Month), Kuartal (Quarter), Tahun (Year), Kuartal tahun buku (Fiscal quarter), or Tahun buku (Fiscal year).
+</Step>
+<Step>
+### Set optional extras
+
+Optional: **Rincian** (Breakdown), **Urutan** (Sort), **Batas** (Limit, the top so many).
+</Step>
+</Steps>
+
+## Setting up the appearance
+
+**Ditumpuk** (Stacked), **Tampilkan angka di grafik** (Show values on chart), **Tampilkan legenda** (Show legend), **Target**, **Bandingkan dengan 30 hari sebelumnya** (Compare with the previous 30 days), and **Lebar** (Width: 1/3, 1/2, or Penuh, full).
+
+## Drilling into numbers
+
+Click a value in a widget:
+
+- **Filter dasbor ke nilai ini** (Filter dashboard to this value): every widget from the same entity is filtered too.
+- **Lihat datanya** (View the data): the list of records behind that number, with **Unduh CSV** (Download CSV) and **Buka di tabel** (Open in table).
+
+## Limits
+
+24 widgets per Dashboard, 500 groups per widget, and 10 seconds of calculation time per widget.
+
+<Callout>
+  The **Tahun buku** (fiscal year) starts in the month set under **Pengaturan › Umum › Awal tahun buku** (Settings › General › Fiscal year start). The Sekolah Preset sets it to July.
+</Callout>

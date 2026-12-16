@@ -1,0 +1,58 @@
+---
+title: The Structure page
+description: View and change all entities, fields and relations in one place.
+---
+
+Structure (**Struktur**) shows the fields of every entity and the relations between entities. Open it through the **Struktur** link in the navigation (Developer Mode must be on). Without Developer Mode, this page is view-only.
+
+![The Structure canvas with entities and their relations](/images/guide/structure-canvas.png)
+
+## Four views
+
+| View | Purpose |
+|---|---|
+| **Kanvas** (Canvas) | A diagram of entities and their relations. Click an entity to manage its fields; double-click to open its records. |
+| **Tabel** (Table) | All fields of all entities in one table, with their rules and **Terisi** (Filled) percentage |
+| **Tampilan teknis** (Technical view) | Table names and SQL types |
+| **Dokumentasi** (Documentation) | A data dictionary and diagrams you can download |
+
+## On the canvas
+
+- **Creating a relation**: drag from the ⊕ mark to the right of an entity's title to another entity. See [Relation](/docs/guide/fields/relation).
+- **Viewing a path**: Shift+click another entity to see the relation path between the two.
+- **Fokus** (Focus): show only the entities around one entity, within a reach of a few hops.
+- **Cari entity atau field…** (Search entity or field…) in the search box.
+- **Rapikan** (Tidy up) rearranges the boxes.
+
+## In the Table view
+
+Filter fields with **Semua** (All), **Wajib** (Required), **Unik** (Unique), **Rumus** (Formula), **Relasi** (Relation) or **Bermasalah** (Problematic).
+
+- **Terisi**: what percentage of records have filled in the field.
+- **Dipakai** (Used): the formulas, views or workflows that use it.
+
+This view is useful for finding fields that are never filled in before archiving them.
+
+## Managing fields
+
+Choose an entity, then use:
+
+- **Tambah field** (Add field)
+- **Ubah field** (Edit field)
+- **Sisipkan di bawah** (Insert below)
+- **Duplikat** (Duplicate)
+- **Jadikan field judul** (Make title field)
+- **Naikkan**/**Turunkan** (Move up/Move down)
+- **Arsipkan field** (Archive field)
+
+Each field is marked **Baru di Draf** (New in Draft), **Berubah di Draf** (Changed in Draft), **Sudah terbit** (Published) or **Diarsipkan** (Archived).
+
+The right panel shows the fields or entities your selection **Mengacu ke** (Refers to) and is **Dipakai oleh** (Used by).
+
+## Structure documentation
+
+The **Dokumentasi** view is generated from the structure currently in effect (without the Draft). Download the data dictionary as Markdown or CSV, the relation diagram as SVG or PNG, or the structure SQL.
+
+## View as organization
+
+An entity can apply only in certain organizations (**Cakupan**, Scope). **Lihat sebagai organisasi** (View as organization) shows the structure as one organization sees it.

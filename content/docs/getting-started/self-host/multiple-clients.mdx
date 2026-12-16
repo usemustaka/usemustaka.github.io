@@ -1,0 +1,149 @@
+---
+title: Beberapa klien dalam satu server
+description: Menjalankan beberapa instance Mustaka di satu VPS dengan satu pintu depan bersama.
+---
+
+Satu instance memakai port 80, 443, 3000, dan 5432. Dua instance tidak muat di satu server dengan cara itu, jadi server dengan beberapa klien memakai **satu pintu depan** yang memegang HTTPS semua domain dan meneruskan tiap domain ke instance-nya.
+
+Satu klien saja tidak perlu halaman ini: `docker compose up -d` tetap cukup.
+
+## Susunan folder
+
+```text
+/srv/edge        pintu depan (HTTPS semua domain)
+/srv/harapan     instance klien pertama: clone repository sendiri
+/srv/nur         instance klien kedua: clone repository sendiri
+```
+
+Tiap klien punya folder, database, rahasia (`storage/secrets`), dan cadangan sendiri, jadi data tidak bercampur. Semua domain mengarah (record A) ke IP server yang sama.
+
+<Steps>
+<Step>
+### Nyalakan pintu depan
+
+Buat `/srv/edge` berisi dua berkas, lalu jalankan `docker compose up -d` di sana.
+
+```yaml title="edge/docker-compose.yml"
+name: edge
+
+services:
+  edge:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data:/data
+    networks:
+      front:
+        aliases: [edge]
+
+networks:
+  front:
+    name: mustaka-edge
+    ipam:
+      config:
+        - subnet: 10.77.0.0/24
+```
+
+```text title="edge/Caddyfile"
+harapan.sekolah.id {
+	reverse_proxy harapan-web:80
+}
+
+nur.id {
+	reverse_proxy nur-web:80
+}
+```
+
+Satu blok per klien: domainnya, lalu `<nama>-web:80`.
+</Step>
+<Step>
+### Pasang klien pertama
+
+Clone repository ke `/srv/harapan`, lalu buat dua berkas di folder itu.
+
+```bash
+git clone https://github.com/usemustaka/mustaka.git /srv/harapan
+```
+
+```bash title="harapan/.env"
+COMPOSE_PROJECT_NAME=harapan
+DOMAIN=harapan.sekolah.id
+APP_URL=https://harapan.sekolah.id
+```
+
+```yaml title="harapan/docker-compose.override.yml"
+services:
+  caddy:
+    ports: !reset []
+    environment:
+      APP_URL: http://${DOMAIN}
+      TRUSTED_PROXIES: 10.77.0.0/24
+    networks:
+      internal: {}
+      front:
+        aliases: ["${COMPOSE_PROJECT_NAME}-web"]
+  worker:
+    environment:
+      CERT_HOST: edge
+    networks: [internal, front]
+  db:
+    ports: !reset []
+
+networks:
+  front:
+    external: true
+    name: mustaka-edge
+```
+
+Jalankan `docker compose up -d` di `/srv/harapan`. Docker Compose membaca `docker-compose.override.yml` sendiri, jadi perintahnya sama dengan satu klien.
+</Step>
+<Step>
+### Tambah klien berikutnya
+
+Clone ke folder baru, salin `docker-compose.override.yml` yang sama persis, dan ganti hanya `.env`:
+
+```bash title="nur/.env"
+COMPOSE_PROJECT_NAME=nur
+DOMAIN=nur.id
+APP_URL=https://nur.id
+```
+
+Tambahkan blok domainnya di `edge/Caddyfile`, lalu muat ulang pintu depan tanpa memutus yang lain:
+
+```bash
+cd /srv/edge && docker compose exec edge caddy reload --config /etc/caddy/Caddyfile
+```
+</Step>
+</Steps>
+
+`COMPOSE_PROJECT_NAME` harus berbeda untuk tiap klien. Nama itu memisahkan container dan image, sehingga memperbarui satu klien tidak mengganti image klien lain.
+
+## Yang dilakukan berkas override
+
+| Baris | Kegunaan |
+|---|---|
+| `ports: !reset []` | Instance tidak membuka port ke luar; hanya pintu depan yang membukanya |
+| `APP_URL: http://${DOMAIN}` pada `caddy` | Server web instance melayani HTTP biasa, karena HTTPS sudah diurus pintu depan. Bagian lain tetap memakai alamat `https` dari `.env` |
+| `TRUSTED_PROXIES` | Hanya pintu depan yang dipercaya menyebut alamat IP pemanggil, jadi Log dan pembatas laju melihat IP orang sebenarnya |
+| `CERT_HOST: edge` | Status sertifikat di Pengaturan dibaca dari pintu depan, tempat sertifikatnya berada |
+
+## Merawat semua klien
+
+Perbarui satu per satu, cadangan semuanya dulu:
+
+```bash
+for d in harapan nur; do (cd /srv/$d && docker compose exec -T worker bun --env-file=/storage/secrets/env apps/api/scripts/backup.ts); done
+for d in harapan nur; do (cd /srv/$d && git pull && docker compose up -d --build && docker compose ps); done
+```
+
+Periksa `/api/health` tiap domain sebelum menganggap selesai. Cadangan di luar server dan salinan `storage/secrets` berlaku per klien, seperti di [Cadangan](/docs/getting-started/self-host/backups).
+
+## Risiko dan ukuran server
+
+- Satu VPS mati berarti semua kliennya mati. Memuat ulang pintu depan memutus semua klien beberapa detik.
+- Kebutuhan memori dan ukuran VPS yang aman untuk beberapa klien: lihat [Kebutuhan server](/docs/getting-started/self-host/requirements).

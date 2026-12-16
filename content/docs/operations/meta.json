@@ -1,0 +1,10 @@
+{
+  "title": "Operasi",
+  "description": "Cadangan dan pemulihan",
+  "icon": "Server",
+  "root": true,
+  "pages": [
+    "index",
+    "backup-and-restore"
+  ]
+}

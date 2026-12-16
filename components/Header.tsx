@@ -106,7 +106,7 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
             <span>{searchLabel}</span>
             <kbd>Ctrl K</kbd>
           </button>
-          <a className={s.link} href={LINKS.docs} data-tone="blue">
+          <a className={s.link} href={href(lang, 'docs/getting-started')} data-tone="blue">
             <Icon name="solar:book-bookmark-bold-duotone" size={18} className={s.docsIcon} />
             Docs
           </a>
@@ -137,7 +137,7 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
                   {productMenu}
                 </details>
                 <a href={href(lang, 'privacy')}>{L(lang, 'Privasi', 'Privacy')}</a>
-                <a href={LINKS.docs}>Docs</a>
+                <a href={href(lang, 'docs/getting-started')}>Docs</a>
               </div>
               <div className={s.sheetFoot}>
                 <LangSwitch lang={lang} page={page} />
