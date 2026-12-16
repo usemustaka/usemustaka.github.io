@@ -58,23 +58,6 @@
   font-size: clamp(1.8rem, 3.4vw, 2.6rem);
 }
 
-.name {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--brand);
-  font-weight: 600;
-}
-
-.nameIcon {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--brand-soft);
-}
-
 .steps {
   display: grid;
   gap: 12px;
@@ -183,11 +166,6 @@
 }
 
 /* tones */
-.nameIcon {
-  background: var(--tone-bg, var(--brand-soft));
-  color: var(--tone-ink, var(--brand));
-}
-
 .jump svg,
 .presetIcon {
   color: var(--tone-ink, var(--brand));

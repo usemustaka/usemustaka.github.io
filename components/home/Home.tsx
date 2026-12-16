@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Icon, type IconName } from '@/components/Icon';
+import { LogoMark } from '@/components/Logo';
 import { AccessMock, AppWindow, AssistantMock, ChartMock, Crew, FlowMock, FormMock, InboxMock, LogMock, TableMock } from '@/components/mocks/Mocks';
 import { L, href, type Lang } from '@/lib/i18n';
 import { LINKS, type Tone } from '@/lib/site';
@@ -21,6 +22,32 @@ export function Home({ lang }: { lang: Lang }) {
       <Questions lang={lang} />
       <Cta lang={lang} />
     </>
+  );
+}
+
+/** One large statement before the laptop: with Mustaka you build the system for your own app. Facts from mustaka.md
+    2.2 and 2.3 ("the app takes the shape of how you work"). Its first word is the brand, with the logo standing in
+    for its M. The words light up one after another as it scrolls through the screen (Home.module.css .statement);
+    without scroll-driven animations, or with reduced motion, it simply reads in full. */
+function Statement({ lang }: { lang: Lang }) {
+  const rest = L(lang,
+    'membantu Anda membangun sistem untuk aplikasi Anda sendiri: buat tabel dan formulir, atur siapa boleh melihat apa, biarkan persetujuan berjalan otomatis, lalu lihat angkanya kapan saja. Bentuk aplikasinya mengikuti cara kerja Anda, dan data tetap milik Anda.',
+    'helps you build the system for your own app: make tables and forms, decide who sees what, let approvals run on their own, and check the numbers whenever you like. The app takes the shape of how you work, and your data stays yours.');
+  const words = rest.split(' ');
+  const place = (i: number) => ({ '--p': (i / words.length).toFixed(3) }) as CSSProperties;
+  return (
+    // data-entrance: the words have their own reveal, so the page's scroll reveal leaves this block alone
+    <div className="container" data-entrance>
+      <p className={s.statement}>
+        <span className={s.brand} style={place(0)}>
+          <LogoMark className={s.brandMark} />
+          <span className="sr-only">M</span>ustaka{' '}
+        </span>
+        {words.map((w, i) => (
+          <span key={i} style={place(i + 1)}>{w} </span>
+        ))}
+      </p>
+    </div>
   );
 }
 
@@ -61,17 +88,9 @@ function Explain({ lang }: { lang: Lang }) {
   ];
   return (
     <section className={`section ${s.about}`} id="about">
+      <Statement lang={lang} />
       <Showcase lang={lang} />
-      <div className={`container ${s.explain}`}>
-        <div className={s.explainHead}>
-          <span className="eyebrow">{L(lang, 'Apa itu Mustaka', 'What Mustaka is')}</span>
-          <h2 className="h-section">{L(lang, 'Satu aplikasi untuk semua yang biasanya tercecer.', 'One app for everything that usually ends up scattered.')}</h2>
-          <p className="lead">
-            {L(lang,
-              'Data di spreadsheet, persetujuan di chat, laporan dibuat ulang tiap bulan. Mustaka menyatukannya, dan Anda bisa mengubah bentuknya sendiri kapan pun.',
-              'Data in spreadsheets, approvals in chat, reports rebuilt every month. Mustaka brings it together, and you can reshape it yourself whenever you need.')}
-          </p>
-        </div>
+      <div className="container">
         <ul className={s.points} data-stagger>
           {points.map((p) => (
             <li key={p.t} data-tone={p.tone}>
@@ -199,7 +218,7 @@ function Pricing({ lang }: { lang: Lang }) {
     <section className="section section--soft" id="pricing">
       <div className="container">
         <div className="head head--center">
-          <span className="eyebrow">{L(lang, 'Harga', 'Pricing')}</span>
+          <span className="eyebrow" data-tone="amber"><Icon name="solar:tag-price-bold-duotone" size={18} /> {L(lang, 'Harga', 'Pricing')}</span>
           <h2 className="h-section">{L(lang, 'Pilih cara memakai Mustaka.', 'Choose how you run Mustaka.')}</h2>
           <p className="lead">{L(lang, 'Semua paket berisi aplikasi yang sama. Bedanya hanya di mana Mustaka berjalan dan siapa yang mengurusnya.', 'Every plan is the same app. The only difference is where Mustaka runs and who looks after it.')}</p>
         </div>

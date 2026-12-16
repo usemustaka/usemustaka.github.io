@@ -19,7 +19,7 @@ Mustaka is a general productivity and data app: easy for anyone, private by defa
 - Fonts via `next/font/google`: **Bricolage Grotesque** for headings, **Figtree** for body, navigation, and UI.
 - **No bold:** headings and everything else stop at semibold (`font-weight: 600`). Never 700 or above.
 - **No blue.** Both themes take their colours from the logo: its dark ink `#0b0c0e` (a near-black, not pure black) and its light `#eef0f3`. Light mode: dark buttons, links, and accents on white. Dark mode: the same pair inverted. Green and amber appear only as status colours inside the product mocks.
-- **Icons are bright, text is not.** Each module has one tone (Data blue, Workflow violet, Forms amber, Tasks green, Dashboards pink, AI Assistant indigo, People orange, Access teal, Log slate), set with `data-tone` and used wherever that module appears; other icons take tones from the same palette. Text, buttons, and lines keep the logo's colours. The product mocks and hero cards may use colour freely, since colours are customisable in the product.
+- **Icons are bright, text is not.** Each module has one tone (Data blue, Workflow violet, Forms amber, Tasks green, Dashboards pink, AI Assistant indigo, People orange, Access teal, Log slate), set with `data-tone` and used wherever that module appears; other icons take tones from the same palette. Text, buttons, and lines keep the logo's colours. The product mocks and hero cards follow their own rules in **Product mocks** below: icons in the app's emerald, colour otherwise only where it carries meaning.
 - **Buttons with an icon:** the icon sits in a contrasting circle at the end (`btn btn--primary btn--icon` + `btn__icon`). Secondary buttons carry no icon.
 - **Hero:** the headline holds an inline locked capsule (lock + running chevrons); the subtext highlights two words with chips (one pastel, one in the logo ink).
 - **Scroll reveal:** blocks start blurred and slightly low, then sharpen into place once, the first time they come into view (`components/Reveal.tsx`); groups marked `data-stagger` reveal their children one after another.
@@ -29,6 +29,17 @@ Mustaka is a general productivity and data app: easy for anyone, private by defa
 - Styling: `app/globals.css` for tokens and base elements, CSS Modules per component. No Tailwind, no scripts in `public/`.
 - No logo in the hero (it is already in the navbar). No folder imagery.
 - Real product screenshots replace the HTML mocks when they arrive; until then the mocks in `components/mocks/` stand in.
+
+## Product mocks
+
+Every decorative component that pictures the product follows the laptop screen in the hero (`AppWindow` in `components/mocks/Mocks.tsx`), the most faithful of them. This covers `components/mocks/`, the hero's corner cards, the art in Questions, the bento cards, and the Features and Privacy illustrations.
+
+- **Buttons are squared, in the logo's colours.** Rounded rectangles with a 0.45em radius, never pills. The main action is filled with the logo ink (`--ink` fill, `--bg` text); the other is the surface with a 1px `--line` border. No button takes a module tone. Inside `Mocks` use the laptop's own classes, `.btn` and `.btnDark`.
+- **Icons wear the app's emerald.** Every icon that stands for a thing in a mock (a step, a plan, a file, a setting, an item in a tile, a card's heading) takes the product's own default accent, `--app` (`#059669` light, `#34d399` dark), never a module tone. Tiles behind them are neutral (surface, 1px `--line` border), not tinted. Three exceptions: the laptop screen keeps its ink icons (that is its chrome), the QR code is drawn in the ink, and status marks keep their status colours (the green check, the shield, the warning). Charts, avatars, chat bubbles, and brand logos keep their own colours. Status chips (Active, Review, Due today) are labels, not buttons: they stay pills. Icons outside the app's own frame, such as the white tiles hanging off the hero cards' corners, are decoration around the product, not part of it, and keep their tones.
+- **One way to highlight a block:** the dotted paper on a tint of its tone (`var(--dots), var(--glow), var(--tone-bg)`), with the page's normal text colours. The assistant's bento card, the featured plan, and the closing call to action all use it; no inverted dark or light panels. Cards set on the tint (plan icon, the three ways) take the plain surface.
+- **Toasts are one shape.** A dark chip in the logo ink, corners at 0.6em (not a pill), a green check, one plain line of text at medium weight, no shadow and no action link: the laptop's "Proposal approved" (`.appToast`) is the model, and `.toast` matches it.
+- **One click is one beat.** A pointer that clicks presses the button with it (same moment, same depth), shows one ripple, and the result crossfades in as the button comes back up; no halo that lingers, no second pulse.
+- **No coloured corner glow.** Cards and stages take `--glow`, a faint gradient of the theme's own ink, so it reads grey on light and soft white on dark. `[data-tone]` no longer tints it, and no surface adds a radial gradient or a shadow in a module tone. Dark panels build the same gradient from their local `--ink`.
 
 ## Structure
 

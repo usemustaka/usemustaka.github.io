@@ -10,7 +10,7 @@
   aspect-ratio: 1000 / 600;
   border: 1px solid var(--line);
   border-radius: 28px;
-  background: var(--dots), radial-gradient(40% 50% at 50% 50%, color-mix(in srgb, var(--tone) 16%, transparent), transparent 70%), var(--glow), var(--bg-soft);
+  background: var(--dots), var(--glow), var(--bg-soft);
   overflow: hidden;
 }
 

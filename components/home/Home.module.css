@@ -9,6 +9,50 @@
   margin-bottom: clamp(64px, 9vw, 112px);
 }
 
+/* the pitch before the laptop: large, centred, its words lit by the scroll. Each word carries --p, its place from
+   0 to 1; it brightens over a short stretch of the paragraph's pass through the screen, so the light runs through
+   the text in reading order and the last word is lit by the time the paragraph is a little past the middle. */
+.statement {
+  max-width: 920px;
+  margin: 0 auto clamp(64px, 9vw, 128px);
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 2.7vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: pretty;
+  view-timeline: --statement block;
+}
+
+/* the brand word: the logo stands in for its M, sized and set on the line like a capital */
+.brand {
+  white-space: nowrap;
+}
+
+.brandMark {
+  display: inline-block;
+  width: 1.34em;
+  height: auto;
+  margin-right: 0.04em;
+  vertical-align: -0.08em;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .statement span {
+      animation: word-lit linear both;
+      animation-timeline: --statement;
+      animation-range: cover calc(8% + var(--p) * 30%) cover calc(13% + var(--p) * 30%);
+    }
+  }
+}
+
+@keyframes word-lit {
+  from { opacity: 0.18; }
+  to { opacity: 1; }
+}
+
 .laptop {
   max-width: 1080px;
   margin-inline: auto;
@@ -59,21 +103,11 @@
   background: rgb(0 0 0 / 0.14);
 }
 
-.explain {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: clamp(40px, 7vw, 96px);
-  align-items: center;
-}
-
-.explainHead {
-  display: grid;
-  gap: 18px;
-}
-
+/* under the laptop, the three benefits side by side (the statement above already says what Mustaka is) */
 .points {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
   list-style: none;
 }
 
@@ -280,39 +314,15 @@
   background: var(--surface);
 }
 
-/* the highlighted plan turns the page's colours round: the logo's dark in light mode, its light in dark mode,
-   with its own dotted paper and corner light. The tokens are redeclared here so everything inside follows. */
+/* the highlighted plan is lit like the assistant's bento card: the dotted paper on a tint of its own tone */
 .plan[data-featured] {
-  --ink: #fff;
-  --muted: rgb(255 255 255 / 0.66);
-  --line: rgb(255 255 255 / 0.14);
-  --surface: #0b0c0e;
-  --brand: #fff;
-  --brand-ink: #0b0c0e;
-  --brand-hover: #e6e8ec;
-  --brand-soft: rgb(255 255 255 / 0.1);
-  --tone-ink: color-mix(in srgb, var(--tone) 62%, #fff);
-  --tone-bg: color-mix(in srgb, var(--tone) 28%, #0b0c0e);
   border-color: transparent;
-  background:
-    radial-gradient(color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px,
-    radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--tone) 42%, transparent), transparent 70%),
-    var(--surface);
-  color: var(--ink);
-  box-shadow: 0 34px 70px -34px color-mix(in srgb, var(--tone) 70%, transparent);
+  background: var(--dots), var(--glow), var(--tone-bg, var(--brand-soft));
 }
 
-[data-theme='dark'] .plan[data-featured] {
-  --ink: #0b0c0e;
-  --muted: rgb(11 12 14 / 0.62);
-  --line: rgb(11 12 14 / 0.12);
-  --surface: #eef0f3;
-  --brand: #0b0c0e;
-  --brand-ink: #fff;
-  --brand-hover: #2a2c31;
-  --brand-soft: rgb(11 12 14 / 0.06);
-  --tone-ink: var(--tone);
-  --tone-bg: color-mix(in srgb, var(--tone) 16%, #eef0f3);
+/* on the tint, the icon's tile turns to the plain surface so it still reads as a tile */
+.plan[data-featured] .planIcon {
+  background: var(--surface);
 }
 
 .plan h3 {
@@ -392,7 +402,7 @@
 }
 
 @media (max-width: 900px) {
-  .explain,
+  .points,
   .split {
     grid-template-columns: 1fr;
   }
@@ -428,6 +438,11 @@
 
   .cell:has(> [data-accent]) > .visual {
     grid-row: auto;
+  }
+
+  /* the card is as tall as its chat here, so it keeps room for the full height of the crew */
+  .visual[data-accent] {
+    padding-bottom: 136px;
   }
 }
 

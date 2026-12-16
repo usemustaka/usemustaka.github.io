@@ -1,3 +1,4 @@
+import { Icon } from '@/components/Icon';
 import { L, href, type Lang } from '@/lib/i18n';
 import { privacy, terms } from '@/lib/legal';
 import s from './LegalPage.module.css';
@@ -12,7 +13,7 @@ export function LegalPage({ lang, doc }: { lang: Lang; doc: 'privacy' | 'terms' 
   return (
     <div className={`container ${s.page}`}>
       <header className={s.head}>
-        <span className="eyebrow">{L(lang, 'Legal', 'Legal')}</span>
+        <span className="eyebrow" data-tone="slate"><Icon name="solar:document-text-bold-duotone" size={18} /> {L(lang, 'Legal', 'Legal')}</span>
         <h1 className="h-section">{d.title}</h1>
         <p className="muted">{L(lang, 'Berlaku sejak', 'Effective')} {d.updated}</p>
         <p className="lead">{d.intro}</p>

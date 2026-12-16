@@ -10,7 +10,7 @@ export function Cta({ lang }: { lang: Lang }) {
   return (
     <section className={`section ${s.wrap}`} aria-labelledby="cta-title">
       <div className="container">
-        <div className={s.panel} data-tone="violet">
+        <div className={s.panel} data-tone="blue">
           <div className={s.copy}>
             <span className={s.badge}>
               <Icon name="solar:shield-keyhole-bold-duotone" size={16} />

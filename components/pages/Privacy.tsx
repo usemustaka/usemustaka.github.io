@@ -31,12 +31,12 @@ function Stage({ lang }: { lang: Lang }) {
     { id: 'enterprise', icon: 'solar:buildings-2-bold-duotone' as IconName, tone: 'orange', name: 'Enterprise' },
   ];
   return (
-    <section className={`section ${s.top}`}>
+    <section className={`section ${s.top}`} data-entrance>
       <div className="container">
         <div className={`${c.stage} ${s.stage}`} data-tone="teal">
           <div className={c.tiles} aria-hidden="true">
             {privacyPoints(lang).map((p, i) => (
-              <span key={p.t} className={c.tile} data-tone={p.tone} style={{ '--x': SPOTS[i][0], '--y': SPOTS[i][1], '--r': SPOTS[i][2], '--d': `${i * -1.3}s` } as CSSProperties}>
+              <span key={p.t} className={c.tile} data-tone={p.tone} style={{ '--x': SPOTS[i][0], '--y': SPOTS[i][1], '--r': SPOTS[i][2], '--d': `${i * -1.3}s`, '--dx': parseFloat(SPOTS[i][0]) < 50 ? '-160px' : '160px', '--i': i } as CSSProperties}>
                 <Icon name={p.icon} size={34} />
               </span>
             ))}

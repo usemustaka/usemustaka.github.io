@@ -20,8 +20,8 @@ export function Search({ hits, icons, text }: { hits: Hit[]; icons: Record<strin
   // every word must appear; a title that starts with the query ranks first, then any title match
   const results = useMemo(() => {
     const q = norm(query.trim());
-    // nothing typed: the pages and the modules, which lead the index
-    if (!q) return hits.slice(0, 18);
+    // nothing typed: just the field, as in the docs search
+    if (!q) return [];
     const words = q.split(/\s+/);
     return hits
       .map((h) => ({ h, t: norm(h.t), all: norm(`${h.t} ${h.s} ${h.k}`) }))
@@ -104,7 +104,7 @@ export function Search({ hits, icons, text }: { hits: Hit[]; icons: Record<strin
           <button type="button" className={s.esc} onClick={() => dialog.current?.close()}>{text.close}</button>
         </div>
 
-        {results.length ? (
+        {!query.trim() ? null : results.length ? (
           <ul ref={list} id="search-results" className={s.results} role="listbox">
             {results.map((h, i) => (
               <li key={`${h.k}${h.t}${h.s}`} id={`hit-${i}`} role="option" aria-selected={i === active} data-active={i === active || undefined}>
@@ -127,7 +127,7 @@ export function Search({ hits, icons, text }: { hits: Hit[]; icons: Record<strin
           <p className={s.empty}>{text.empty}</p>
         )}
 
-        <p className={s.hint}>{text.hint}</p>
+        {query.trim() && <p className={s.hint}>{text.hint}</p>}
       </div>
     </dialog>
   );
