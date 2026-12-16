@@ -12,7 +12,9 @@ Mustaka runs without a `.env`, but on a server set `APP_URL`. Set the rest only 
 | `TZ` | Container time zone and the 02:00 backup time, default `Asia/Jakarta` |
 | `LOG_LEVEL` | Process log detail: `error`, `warn`, `info` (default), `debug` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Sign in with Google |
-| `ANTHROPIC_API_KEY` | Model key for the [Assistant](/docs/guide/more/assistant) |
+| `OPENCODE_GO_API_KEY`, `ANTHROPIC_API_KEY` | Model keys for the [Assistant](/docs/guide/more/assistant), one per provider. Empty keeps the Assistant off |
+| `CADDY_URL` | Only when another proxy in front already handles HTTPS (Nginx Proxy Manager, Cloudflare Tunnel): the address the web server serves, usually `:80`. Empty means the same as `APP_URL`. See [Domain and HTTPS](/docs/getting-started/self-host/domain-and-https) |
+| `TRUSTED_PROXIES` | The IP address or range of that proxy, so the Log and the rate limits see the real person's address. Default: the machine itself only |
 
 ## Secrets
 

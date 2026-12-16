@@ -12,7 +12,9 @@ Mustaka berjalan tanpa `.env`, tetapi di server isi `APP_URL`. Isi yang lain han
 | `TZ` | Zona waktu container dan jam cadangan 02:00, bawaan `Asia/Jakarta` |
 | `LOG_LEVEL` | Detail log proses: `error`, `warn`, `info` (bawaan), `debug` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Masuk dengan Google |
-| `ANTHROPIC_API_KEY` | Kunci model untuk [Asisten](/docs/guide/more/assistant) |
+| `OPENCODE_GO_API_KEY`, `ANTHROPIC_API_KEY` | Kunci model untuk [Asisten](/docs/guide/more/assistant), satu per penyedia. Kosong berarti Asisten mati |
+| `CADDY_URL` | Hanya bila proxy lain di depan sudah mengurus HTTPS (Nginx Proxy Manager, Cloudflare Tunnel): alamat yang dilayani server web, biasanya `:80`. Kosong berarti sama dengan `APP_URL`. Lihat [Domain dan HTTPS](/docs/getting-started/self-host/domain-and-https) |
+| `TRUSTED_PROXIES` | Alamat IP atau rentang proxy itu, supaya Log dan pembatas laju melihat IP orang sebenarnya. Bawaan hanya mesin itu sendiri |
 
 ## Rahasia
 
