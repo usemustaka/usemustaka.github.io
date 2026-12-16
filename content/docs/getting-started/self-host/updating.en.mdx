@@ -19,16 +19,22 @@ Don't update without a fresh backup.
 ### Get the new version
 
 ```bash
-git pull
+git fetch --tags
+git checkout v0.2.0
 ```
 
-Or `git checkout v0.2.0` for a specific version.
-</Step>
-<Step>
-### Rebuild and start
+This updates `docker-compose.yml`. Then set the same version in `.env`:
 
 ```bash
-docker compose up -d --build
+MUSTAKA_TAG=0.2.0
+```
+</Step>
+<Step>
+### Pull the image and start
+
+```bash
+docker compose pull
+docker compose up -d
 ```
 
 Migrations run automatically and only add. Compose restarts only the services that changed.
@@ -44,7 +50,9 @@ Make sure the response is `"status":"ok"` with the expected version.
 </Step>
 </Steps>
 
-Tested with an update rehearsal from 0.1.0 to 0.1.1 carrying one migration: the app did not answer for about 8 seconds, just while the containers were swapped. Building the image takes the longest (a few minutes), but the old version keeps serving meanwhile.
+Tested with an update rehearsal from 0.1.0 to 0.1.1 carrying one migration: the whole update took about 15 seconds, and the app did not answer for about 9 seconds, just while the containers were swapped. Pulling the image happens in the background, and the old version keeps serving meanwhile.
+
+Without access to the registry (your own fork, for example), `docker compose up -d --build` builds the image from the code on the server; that takes a few minutes.
 
 ## Maintenance mode
 
@@ -61,5 +69,5 @@ This mode can also be turned on from **Pengaturan › Umum** (Settings › Gener
 
 There is no automatic rollback. A failed migration is rolled back and the old version keeps running. If the API is unhealthy after the update:
 
-1. `git checkout <versi lama>` then `docker compose up -d --build`. Because migrations only add, the old code usually still runs.
+1. Set `MUSTAKA_TAG` to the old version in `.env`, then `docker compose pull && docker compose up -d`. Because migrations only add, the old version usually still runs. Tested: going back from 0.1.1 to 0.1.0 took about 16 seconds.
 2. If the database is damaged, restore the backup from the first step. See [Backup and restore](/docs/operations/backup-and-restore).
