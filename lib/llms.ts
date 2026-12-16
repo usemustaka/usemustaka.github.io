@@ -22,7 +22,7 @@ Mustaka is a closed-source app to run your data and your work in one place: tabl
 - The AI Assistant is optional. It proposes tables, forms, and flows, and nothing changes until a person approves.
 - Built-in integrations: Email (SMTP, Resend), HTTP Request, and Webhook. Other services connect through HTTP Request or Webhook.
 - Realtime updates, a full log of every change, access per person, two-step verification, and daily backups (7 daily, 4 weekly, 6 monthly) that can be restored.
-- Self-hosted updates: back up, get the new version, rebuild, check. Database changes only add; if an update fails, the change is undone and the old version keeps running. There is no automatic rollback.
+- Self-hosted updates: back up, get the new version, pull the image and start, check. Database changes only add; if an update fails, the change is undone and the old version keeps running. There is no automatic rollback.
 - Ready-made presets: School and HR (Kepegawaian).
 - No public prices. Demos and quotes through ${LINKS.email}.
 
