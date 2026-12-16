@@ -64,6 +64,7 @@
   background: #0b0c0e;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
   vertical-align: -0.12em;
+  overflow: hidden; /* the chevrons slide out of its ends */
 }
 
 .chevrons {
@@ -116,7 +117,7 @@
     animation: knob 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   }
 
-  /* the chevrons ride ahead of the open lock, then step aside to its left when it shuts */
+  /* the chevrons ride ahead of the open lock and slide with it; once it shuts they sit on its left */
   .chevrons {
     animation: chevrons-ride 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   }
@@ -146,11 +147,17 @@
   90%, 100% { left: 0.07em; background: #fbbf24; scale: 1; }
 }
 
+/* the chevrons travel with the lock, never under it: on each slide they move by the lock's own distance
+   (100% - 0.84em) on the same keyframes, run out of the capsule's end, then come back in on the other side.
+   steps(1) makes those jumps instant while they are out of sight. */
 @keyframes chevrons-ride {
-  0%, 14% { left: 0.95em; }
-  44% { left: 0.95em; }
-  52%, 78% { left: 0.42em; }
-  90%, 100% { left: 0.95em; }
+  0%, 14% { left: 0.95em; opacity: 1; }
+  44% { left: calc(100% + 0.11em); opacity: 1; animation-timing-function: steps(1, end); }
+  44.5% { left: calc(1.26em - 100%); opacity: 1; }
+  52%, 78% { left: 0.42em; opacity: 1; }
+  90% { left: calc(1.26em - 100%); opacity: 1; animation-timing-function: steps(1, end); }
+  90.5% { left: 0.95em; opacity: 0; }
+  100% { left: 0.95em; opacity: 1; }
 }
 
 @keyframes lock-open {
