@@ -164,7 +164,7 @@ function Modes({ lang }: { lang: Lang }) {
       items: [
         L(lang, 'Kami menjalankan servernya, Anda tetap yang mengatur siapa melihat apa.', 'We run the servers, and you still decide who sees what.'),
         L(lang, 'Data setiap organisasi terpisah dari organisasi lain.', "Each organisation's data is kept apart from the others."),
-        L(lang, 'Cadangan setiap hari: 7 harian, 4 mingguan, 6 bulanan.', 'Daily backups: 7 daily, 4 weekly, 6 monthly.'),
+        L(lang, 'Cadangan dibuat setiap hari.', 'Backups are made every day.'),
         L(lang, 'Verifikasi dua langkah dan kendali perangkat yang masuk.', 'Two-step verification and control over signed-in devices.'),
       ],
       cta: L(lang, 'Minta demo', 'Request a demo'), url: LINKS.demo, visual: <CloudVisual />,
@@ -176,7 +176,8 @@ function Modes({ lang }: { lang: Lang }) {
       items: [
         L(lang, 'Pasang dengan satu perintah dan installer yang memandu.', 'Install with one command and a guided installer.'),
         L(lang, 'HTTPS otomatis, dengan domain Anda sendiri.', 'Automatic HTTPS, on your own domain.'),
-        L(lang, 'Cadangan harian dengan pemulihan yang sudah diuji.', 'Daily backups with tested restores.'),
+        // docs, self-host/backups: every day at 02:00, keeping 7 daily, 4 weekly and 6 monthly
+        L(lang, 'Cadangan harian (7 harian, 4 mingguan, 6 bulanan) dengan pemulihan yang sudah diuji.', 'Daily backups (7 daily, 4 weekly, 6 monthly) with tested restores.'),
         L(lang, 'Panel kesehatan server: penyimpanan, antrean, cadangan, sertifikat.', 'A server health panel: storage, queues, backups, certificates.'),
       ],
       cta: L(lang, 'Minta penawaran', 'Request a quote'), url: LINKS.demo, visual: <ServerVisual />,
@@ -294,15 +295,14 @@ function Protect({ lang }: { lang: Lang }) {
   );
 }
 
-/** One script updates a self-hosted server, and steps back to the previous version if anything fails. */
+/** Updating a self-hosted server: backed up first, and if it fails the old version keeps running (mustaka.md 6; docs, self-host/updating). */
 function Updates({ lang }: { lang: Lang }) {
+  // the four steps of docs, self-host/updating (maintenance mode is optional there, so it is left out)
   const steps = [
-    L(lang, 'Mode pemeliharaan', 'Maintenance mode'),
-    L(lang, 'Cadangan', 'Backup'),
-    L(lang, 'Tarik versi baru', 'Pull the new version'),
-    L(lang, 'Perbarui database', 'Update the database'),
-    L(lang, 'Cek kesehatan', 'Health check'),
-    L(lang, 'Online lagi', 'Back online'),
+    L(lang, 'Cadangkan dulu', 'Back up first'),
+    L(lang, 'Ambil versi baru', 'Get the new version'),
+    L(lang, 'Bangun ulang dan nyalakan', 'Rebuild and start'),
+    L(lang, 'Periksa kesehatan', 'Check health'),
   ];
   return (
     <section className="section">
@@ -310,8 +310,8 @@ function Updates({ lang }: { lang: Lang }) {
         <div className={s.updates} data-tone="green">
           <div className={s.updatesHead}>
             <span className="eyebrow" data-tone="green"><Icon name="solar:refresh-circle-bold-duotone" size={18} /> Self-host</span>
-            <h2 className="h-section">{L(lang, 'Pembaruan yang kembali ke versi lama bila gagal.', 'Updates that go back to the old version if they fail.')}</h2>
-            <p className="lead">{L(lang, 'Satu skrip menjalankan semua langkahnya. Data dicadangkan dulu sebelum apa pun berubah.', 'One script runs every step. The data is backed up before anything changes.')}</p>
+            <h2 className="h-section">{L(lang, 'Perbarui dengan aman. Bila gagal, versi lama tetap berjalan.', 'Update safely. If it fails, the old version keeps running.')}</h2>
+            <p className="lead">{L(lang, 'Cadangkan dulu, ambil versi baru, lalu periksa. Perubahan database berjalan otomatis dan hanya menambah, jadi versi lama tetap melayani selama pembaruan.', 'Back up first, get the new version, then check. Database changes run on their own and only add, so the old version keeps serving during the update.')}</p>
           </div>
           <ol className={s.steps}>
             {steps.map((t, i) => (
@@ -323,7 +323,8 @@ function Updates({ lang }: { lang: Lang }) {
           </ol>
           <p className={s.rollback}>
             <Icon name="solar:undo-left-round-bold-duotone" size={20} />
-            {L(lang, 'Cek kesehatan gagal? Server kembali ke versi dan cadangan sebelumnya.', 'Health check failed? The server goes back to the previous version and backup.')}
+            {/* docs, self-host/updating: a failed migration is undone and the old version keeps running; nothing restores a backup on its own */}
+            {L(lang, 'Pembaruan gagal? Perubahan database dibatalkan dan versi lama tetap berjalan.', 'Update failed? The database change is undone and the old version keeps running.')}
           </p>
         </div>
       </div>

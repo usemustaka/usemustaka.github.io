@@ -8,8 +8,10 @@ import { LINKS, MODULES } from '@/lib/site';
 import { questionGroups } from './home/Questions';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { ThemeProvider } from './Theme';
+import { ToTop } from './ToTop';
 
 const heading = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' });
 const body = Figtree({ subsets: ['latin'], variable: '--font-figtree', display: 'swap' });
@@ -119,6 +121,7 @@ export function SitePage({ lang, page, children }: { lang: Lang; page: string; c
       <Header lang={lang} page={page} />
       <main id="main">{children}</main>
       <Footer lang={lang} page={page} />
+      <ToTop label={L(lang, 'Kembali ke atas', 'Back to top')} icon={<Icon name="solar:arrow-up-linear" size={20} />} />
       <Reveal />
     </>
   );

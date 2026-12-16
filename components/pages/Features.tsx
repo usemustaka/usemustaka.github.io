@@ -144,7 +144,7 @@ export function Features({ lang }: { lang: Lang }) {
                   {x.presets.map((p) => (
                     <a key={p} className={s.chip} href="#presets" data-tone={p === 'hr' ? 'orange' : 'blue'}><Icon name="solar:widget-add-bold-duotone" size={16} />{presetName[p]}</a>
                   ))}
-                  <a className="link" href={href(lang, 'docs/getting-started')}>{L(lang, 'Baca di Docs', 'Read the docs')} <Icon name="solar:arrow-right-linear" size={16} /></a>
+                  <a className="link" href={href(lang, 'docs/getting-started')}>{L(lang, 'Baca di Docs', 'Read the docs')} <Icon name="solar:arrow-right-linear" size={18} /></a>
                 </div>
               </div>
               <div className={s.visual} data-tone={m.tone}>{x.mock}</div>

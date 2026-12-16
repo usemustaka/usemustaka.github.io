@@ -121,17 +121,6 @@
   color: var(--brand);
 }
 
-.tile b {
-  font-family: var(--font-heading);
-  font-size: 1.35rem;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-
-
-
-
-
 .base {
   display: flex;
   flex-wrap: wrap;

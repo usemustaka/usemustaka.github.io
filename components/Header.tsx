@@ -27,8 +27,8 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
         ))}
       </ul>
       <div className={s.menuFoot}>
-        <a href={features}>{L(lang, 'Semua fitur', 'All features')} <Icon name="solar:arrow-right-linear" size={16} /></a>
-        <a href={`${features}#presets`}>{L(lang, 'Preset siap pakai', 'Ready-made presets')} <Icon name="solar:arrow-right-linear" size={16} /></a>
+        <a className="link" href={features}>{L(lang, 'Semua fitur', 'All features')} <Icon name="solar:arrow-right-linear" size={16} /></a>
+        <a className="link" href={`${features}#presets`}>{L(lang, 'Preset siap pakai', 'Ready-made presets')} <Icon name="solar:arrow-right-linear" size={16} /></a>
       </div>
     </>
   );
