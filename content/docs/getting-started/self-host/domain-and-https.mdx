@@ -25,7 +25,23 @@ Jalankan `docker compose up -d`. Sertifikat terbit dalam beberapa detik setelah 
 
 **Domain milik klien:** klien memasang **CNAME** dari domainnya ke subdomain Anda, dan subdomain Anda yang berisi record A.
 
-`APP_URL` yang berskema `http` (misalnya `http://192.0.2.10:3000`) melayani HTTP biasa. Server di belakang load balancer yang menghentikan HTTPS belum didukung lewat konfigurasi: Caddy akan meminta sertifikat sendiri.
+`APP_URL` yang berskema `http` (misalnya `http://192.0.2.10:3000`) melayani HTTP biasa.
+
+## Di belakang proxy lain
+
+Bila HTTPS sudah diurus proxy lain (Nginx Proxy Manager, Cloudflare Tunnel, load balancer), Mustaka tidak boleh ikut memaksa HTTPS. Kalau tidak, browser mengalami "terlalu banyak pengalihan". Cukup tiga baris di `.env`:
+
+```bash
+APP_URL=https://sekolah.example.id
+CADDY_URL=:80
+TRUSTED_PROXIES=192.168.104.0/24
+```
+
+- `APP_URL` tetap alamat publik berskema `https`: dipakai untuk cookie masuk dan tautan di email.
+- `CADDY_URL=:80` membuat server web melayani HTTP biasa di port 80 untuk host apa pun.
+- `TRUSTED_PROXIES` adalah IP atau rentang IP proxy Anda.
+
+Arahkan proxy ke `http://<IP server>:80`. Bila memakai Cloudflare, mode SSL/TLS harus **Full** atau **Full (strict)**, bukan **Flexible**. Sertifikat milik proxy, jadi status sertifikat di Pengaturan tampil belum ada.
 
 Server mengirim HSTS: setelah dibuka lewat HTTPS, browser menolak HTTP untuk domain itu selama setahun, jadi pastikan HTTPS sudah benar sebelum dibagikan ke pengguna.
 

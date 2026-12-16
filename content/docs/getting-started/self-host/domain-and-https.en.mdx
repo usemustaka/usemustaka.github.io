@@ -25,7 +25,23 @@ Run `docker compose up -d`. The certificate is issued within a few seconds once 
 
 **Client-owned domain:** the client adds a **CNAME** from their domain to your subdomain, and your subdomain holds the A record.
 
-An `APP_URL` with the `http` scheme (for example `http://192.0.2.10:3000`) serves plain HTTP. A server behind a load balancer that ends HTTPS is not supported by configuration yet: Caddy would ask for its own certificate.
+An `APP_URL` with the `http` scheme (for example `http://192.0.2.10:3000`) serves plain HTTP.
+
+## Behind another proxy
+
+When another proxy already handles HTTPS (Nginx Proxy Manager, Cloudflare Tunnel, a load balancer), Mustaka must not force HTTPS too, or the browser reports "too many redirects". Three lines in `.env` are enough:
+
+```bash
+APP_URL=https://sekolah.example.id
+CADDY_URL=:80
+TRUSTED_PROXIES=192.168.104.0/24
+```
+
+- `APP_URL` stays the public `https` address: it is used for sign-in cookies and links in emails.
+- `CADDY_URL=:80` makes the web server speak plain HTTP on port 80 for any host.
+- `TRUSTED_PROXIES` is the IP or IP range of your proxy.
+
+Point the proxy at `http://<server IP>:80`. With Cloudflare, the SSL/TLS mode must be **Full** or **Full (strict)**, not **Flexible**. The certificate belongs to the proxy, so the certificate status in Settings shows none.
 
 The server sends HSTS: once a domain has been opened over HTTPS, browsers refuse plain HTTP for it for a year, so make sure HTTPS works before sharing the address with users.
 
