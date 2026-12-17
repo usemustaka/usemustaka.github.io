@@ -4,7 +4,7 @@ Satu berkas `docker-compose.yml` dan image siap pakai `ghcr.io/usemustaka/mustak
 
 ## Kebutuhan
 
-Linux amd64 dengan Docker dan Docker Compose v2, RAM 2 GB, port 80 dan 443 terbuka. Untuk HTTPS otomatis, arahkan record A domain ke IP server.
+Mesin amd64 atau arm64 (Linux, atau Mac Apple Silicon untuk mencoba) dengan Docker dan Docker Compose v2, RAM 2 GB, port 80 dan 443 terbuka. Untuk HTTPS otomatis, arahkan record A domain ke IP server.
 
 ## Memasang
 
