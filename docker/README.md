@@ -53,6 +53,10 @@ CADDY_URL=:80
 TRUSTED_PROXIES=192.168.104.0/24
 ```
 
+## Lisensi
+
+Functional Source License 1.1 dengan lisensi masa depan Apache 2.0 ([LICENSE](./LICENSE)): bebas dipakai untuk keperluan sendiri, dan tiap versi menjadi Apache 2.0 dua tahun setelah dirilis. Menjual layanan yang bersaing dengan Mustaka tidak diizinkan. Lisensi komponen pihak ketiga ada di `/usr/share/licenses/mustaka/` di dalam image.
+
 ## Selengkapnya
 
 Dokumentasi lengkap (konfigurasi, cadangan dan pemulihan, beberapa klien dalam satu server): https://mustaka.id/docs/getting-started/self-host/install
