@@ -457,7 +457,7 @@
   .deco { scale: 0.8; }
 }
 
-/* below this only the workflow card stays, tucked into the top left corner and cut by the stage's edge */
+/* below this the corner cards have no room beside the words: the stage holds only the centred text */
 @media (max-width: 1100px) {
   .hero {
     --reserve: 0px;
@@ -465,9 +465,7 @@
     min-height: calc(100svh - var(--header-h));
   }
 
-  .tr,
-  .bl,
-  .br {
+  .deco {
     display: none;
   }
 
@@ -476,22 +474,14 @@
     min-height: calc(100svh - var(--header-h) - 24px);
   }
 
-  /* the card's head stays in view; its left edge runs off the stage */
-  .tl {
-    top: 18px;
-    left: -46px;
-    scale: 1;
-    zoom: 0.82;
-  }
-
-  /* the corner peek keeps the three steps; "add a step" would run into the badge */
-  .flow .add,
-  .flow span:nth-child(3)::after {
-    display: none;
-  }
-
   .center {
-    padding-top: 170px;
+    width: 100%;
+    max-width: 720px;
+    padding: 64px 24px;
+  }
+
+  .title {
+    text-wrap: balance;
   }
 }
 
@@ -508,11 +498,8 @@
   }
 
   .center {
-    padding: 124px 12px 40px;
-  }
-
-  .tl {
-    zoom: 0.72;
+    gap: 18px;
+    padding: 48px 16px 40px;
   }
 
   /* two full-width buttons, one above the other */

@@ -1,6 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Icon, type IconName } from '@/components/Icon';
-import { LogoMark } from '@/components/Logo';
 import { AccessMock, AppWindow, AssistantMock, ChartMock, Crew, FlowMock, FormMock, InboxMock, LogMock, TableMock } from '@/components/mocks/Mocks';
 import { L, href, type Lang } from '@/lib/i18n';
 import { LINKS, type Tone } from '@/lib/site';
@@ -26,8 +25,7 @@ export function Home({ lang }: { lang: Lang }) {
 }
 
 /** One large statement before the laptop: with Mustaka you build the system for your own app. Facts from mustaka.md
-    2.2 and 2.3 ("the app takes the shape of how you work"). Its first word is the brand, with the logo standing in
-    for its M. The words light up one after another as it scrolls through the screen (Home.module.css .statement);
+    2.2 and 2.3 ("the app takes the shape of how you work"). Its first word is the brand, in plain type. The words light up one after another as it scrolls through the screen (Home.module.css .statement);
     without scroll-driven animations, or with reduced motion, it simply reads in full. */
 function Statement({ lang }: { lang: Lang }) {
   const rest = L(lang,
@@ -39,10 +37,7 @@ function Statement({ lang }: { lang: Lang }) {
     // data-entrance: the words have their own reveal, so the page's scroll reveal leaves this block alone
     <div className="container" data-entrance>
       <p className={s.statement}>
-        <span className={s.brand} style={place(0)}>
-          <LogoMark className={s.brandMark} />
-          <span className="sr-only">M</span>ustaka{' '}
-        </span>
+        <span style={place(0)}>Mustaka </span>
         {words.map((w, i) => (
           <span key={i} style={place(i + 1)}>{w} </span>
         ))}

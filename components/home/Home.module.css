@@ -25,19 +25,6 @@
   view-timeline: --statement block;
 }
 
-/* the brand word: the logo stands in for its M, sized and set on the line like a capital */
-.brand {
-  white-space: nowrap;
-}
-
-.brandMark {
-  display: inline-block;
-  width: 1.34em;
-  height: auto;
-  margin-right: 0.04em;
-  vertical-align: -0.08em;
-}
-
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .statement span {
