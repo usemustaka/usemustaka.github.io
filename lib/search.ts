@@ -26,7 +26,7 @@ export function searchIndex(lang: Lang): Hit[] {
     { t: L(lang, 'Privasi dan keamanan', 'Privacy and security'), s: L(lang, 'Cloud, server sendiri, Enterprise, siapa melihat apa', 'Cloud, your own server, Enterprise, who sees what'), url: href(lang, 'privacy'), icon: 'solar:shield-keyhole-bold-duotone', tone: 'teal', k: kind.page },
     { t: L(lang, 'Kebijakan Privasi', 'Privacy Policy'), s: L(lang, 'Dokumen hukum', 'Legal document'), url: href(lang, 'privacy-policy'), icon: 'solar:document-text-bold-duotone', tone: 'slate', k: kind.page },
     { t: L(lang, 'Ketentuan Layanan', 'Terms of Service'), s: L(lang, 'Dokumen hukum', 'Legal document'), url: href(lang, 'legal'), icon: 'solar:document-text-bold-duotone', tone: 'slate', k: kind.page },
-    { t: 'Docs', s: L(lang, 'Panduan lengkap memakai Mustaka', 'The full guide to using Mustaka'), url: LINKS.docs, icon: 'solar:book-bookmark-bold-duotone', tone: 'blue', k: kind.page },
+    { t: 'Docs', s: L(lang, 'Panduan lengkap memakai Mustaka', 'The full guide to using Mustaka'), url: href(lang, 'docs/getting-started'), icon: 'solar:book-bookmark-bold-duotone', tone: 'blue', k: kind.page },
     { t: L(lang, 'Minta demo', 'Request a demo'), s: LINKS.email, url: LINKS.demo, icon: 'solar:letter-bold-duotone', tone: 'green', k: kind.page },
   ];
 

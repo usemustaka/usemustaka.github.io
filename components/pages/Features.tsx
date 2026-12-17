@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Icon } from '@/components/Icon';
 import { AccessMock, AssistantMock, ChartMock, FlowMock, FormMock, InboxMock, LogMock, PeopleMock, TableMock } from '@/components/mocks/Mocks';
-import { L, type Lang } from '@/lib/i18n';
-import { LINKS, MODULES } from '@/lib/site';
+import { href, L, type Lang } from '@/lib/i18n';
+import { MODULES } from '@/lib/site';
 import s from './Features.module.css';
 import { Hub, PRESET_MAP } from './Hub';
 import { Integrations } from './Integrations';

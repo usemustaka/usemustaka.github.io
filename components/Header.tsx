@@ -128,7 +128,7 @@ export function Header({ lang, page }: { lang: Lang; page: string }) {
                   {productMenu}
                 </details>
                 <a href={href(lang, 'privacy')}>{L(lang, 'Privasi', 'Privacy')}</a>
-                <a href={LINKS.docs}>Docs</a>
+                <a href={href(lang, 'docs/getting-started')}>Docs</a>
               </div>
               <div className={s.sheetFoot}>
                 <div className={s.sheetLang}>

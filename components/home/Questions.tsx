@@ -147,7 +147,7 @@ export function Questions({ lang }: { lang: Lang }) {
               {L(lang, 'Hubungi kami', 'Contact us')}
               <span className="btn__icon"><Icon name="solar:letter-linear" size={16} /></span>
             </a>
-            <a className="btn btn--secondary" href={LINKS.docs}>Docs</a>
+            <a className="btn btn--secondary" href={href(lang, 'docs/getting-started')}>Docs</a>
           </div>
         </div>
 
