@@ -5,17 +5,20 @@ description: Memasang Mustaka di server dengan satu perintah Docker Compose.
 
 <Steps>
 <Step>
-### Ambil kode
+### Unduh berkasnya
+
+Cukup dua berkas, tanpa kode sumber dan tanpa build di server:
 
 ```bash
-git clone https://github.com/usemustaka/mustaka.git mustaka
-cd mustaka
+mkdir mustaka && cd mustaka
+wget https://raw.githubusercontent.com/usemustaka/usemustaka.github.io/main/docker/docker-compose.yml
+wget -O .env https://raw.githubusercontent.com/usemustaka/usemustaka.github.io/main/docker/.env.example
 ```
 </Step>
 <Step>
 ### Atur alamat
 
-Salin `.env.example` menjadi `.env` dan isi alamat yang akan dibuka orang **sebelum** menyalakan. Domain berskema `https` menyalakan HTTPS otomatis:
+Isi alamat yang akan dibuka orang di `.env` **sebelum** menyalakan. Domain berskema `https` menyalakan HTTPS otomatis:
 
 ```bash
 APP_URL=https://sekolah.example.id
@@ -24,24 +27,13 @@ APP_URL=https://sekolah.example.id
 Tanpa `.env`, alamatnya `http://localhost:3000`, yang hanya terbuka dari mesin itu sendiri (cukup untuk mencoba di laptop). Lihat [Domain dan HTTPS](/docs/getting-started/self-host/domain-and-https).
 </Step>
 <Step>
-### Masuk ke registri image (sekali)
-
-Image Mustaka disimpan di registri privat GitHub (`ghcr.io`). Masuk dengan nama pengguna GitHub dan token baca (`read:packages`) yang diberikan pengelola Mustaka kepada Anda:
-
-```bash
-docker login ghcr.io
-```
-
-Token disimpan Docker di server dan tidak masuk repository atau `.env`.
-</Step>
-<Step>
 ### Nyalakan
 
 ```bash
 docker compose up -d
 ```
 
-Image ditarik dari registri (sekitar 330 MB pada tarikan pertama), tidak dibangun di server. Urutannya otomatis: rahasia dibuat di `storage/secrets/`, database siap, migrasi berjalan, lalu API, worker, dan server web menyala.
+Image ditarik dari registri (±280 MB di disk pada tarikan pertama), tidak dibangun di server. Urutannya otomatis: rahasia dibuat di `storage/secrets/`, database siap, migrasi berjalan, lalu API, worker, dan server web menyala.
 </Step>
 <Step>
 ### Selesaikan setup

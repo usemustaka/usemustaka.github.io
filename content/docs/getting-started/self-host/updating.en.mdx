@@ -3,27 +3,22 @@ title: Updating
 description: Updating to a new version safely.
 ---
 
-Run these in the repository folder on the server:
+Run these in the folder with `docker-compose.yml` on the server:
 
 <Steps>
 <Step>
 ### Back up first
 
 ```bash
-docker compose exec worker bun --env-file=/storage/secrets/env apps/api/scripts/backup.ts
+docker compose exec worker mustaka backup
 ```
 
 Don't update without a fresh backup.
 </Step>
 <Step>
-### Get the new version
+### Choose the new version
 
-```bash
-git fetch --tags
-git checkout v0.2.0
-```
-
-This updates `docker-compose.yml`. Then set the same version in `.env`:
+Set the version you want in `.env`:
 
 ```bash
 MUSTAKA_TAG=0.2.0
@@ -52,15 +47,15 @@ Make sure the response is `"status":"ok"` with the expected version.
 
 Tested with an update rehearsal from 0.1.0 to 0.1.1 carrying one migration: the whole update took about 15 seconds, and the app did not answer for about 9 seconds, just while the containers were swapped. Pulling the image happens in the background, and the old version keeps serving meanwhile.
 
-Without access to the registry (your own fork, for example), `docker compose up -d --build` builds the image from the code on the server; that takes a few minutes.
+A release that changes `docker-compose.yml` says so in its release notes; download the new file from the [docker folder](https://github.com/usemustaka/usemustaka.github.io/tree/main/docker) before pulling.
 
 ## Maintenance mode
 
 Optional, so that only Super Admins can sign in during the update:
 
 ```bash
-docker compose exec worker bun --env-file=/storage/secrets/env apps/api/scripts/maintenance.ts on "Sedang diperbarui"
-docker compose exec worker bun --env-file=/storage/secrets/env apps/api/scripts/maintenance.ts off
+docker compose exec worker mustaka maintenance on "Sedang diperbarui"
+docker compose exec worker mustaka maintenance off
 ```
 
 This mode can also be turned on from **Pengaturan › Umum** (Settings › General).

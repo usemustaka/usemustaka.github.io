@@ -64,10 +64,11 @@ One block per client: its domain, then `<name>-web:80`.
 <Step>
 ### Install the first client
 
-Clone the repository to `/srv/harapan`, then create two files in that folder.
+Download `docker-compose.yml` to `/srv/harapan`, then create two more files in that folder.
 
 ```bash
-git clone https://github.com/usemustaka/mustaka.git /srv/harapan
+mkdir -p /srv/harapan && cd /srv/harapan
+wget https://raw.githubusercontent.com/usemustaka/usemustaka.github.io/main/docker/docker-compose.yml
 ```
 
 ```bash title="harapan/.env"
@@ -137,7 +138,7 @@ cd /srv/edge && docker compose exec edge caddy reload --config /etc/caddy/Caddyf
 Back everyone up first, then update one by one:
 
 ```bash
-for d in harapan nur; do (cd /srv/$d && docker compose exec -T worker bun --env-file=/storage/secrets/env apps/api/scripts/backup.ts); done
+for d in harapan nur; do (cd /srv/$d && docker compose exec -T worker mustaka backup); done
 for d in harapan nur; do (cd /srv/$d && docker compose pull && docker compose up -d && docker compose ps); done
 ```
 

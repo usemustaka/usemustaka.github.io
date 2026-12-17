@@ -64,10 +64,11 @@ Satu blok per klien: domainnya, lalu `<nama>-web:80`.
 <Step>
 ### Pasang klien pertama
 
-Clone repository ke `/srv/harapan`, lalu buat dua berkas di folder itu.
+Unduh `docker-compose.yml` ke `/srv/harapan`, lalu buat dua berkas lagi di folder itu.
 
 ```bash
-git clone https://github.com/usemustaka/mustaka.git /srv/harapan
+mkdir -p /srv/harapan && cd /srv/harapan
+wget https://raw.githubusercontent.com/usemustaka/usemustaka.github.io/main/docker/docker-compose.yml
 ```
 
 ```bash title="harapan/.env"
@@ -137,7 +138,7 @@ cd /srv/edge && docker compose exec edge caddy reload --config /etc/caddy/Caddyf
 Perbarui satu per satu, cadangan semuanya dulu:
 
 ```bash
-for d in harapan nur; do (cd /srv/$d && docker compose exec -T worker bun --env-file=/storage/secrets/env apps/api/scripts/backup.ts); done
+for d in harapan nur; do (cd /srv/$d && docker compose exec -T worker mustaka backup); done
 for d in harapan nur; do (cd /srv/$d && docker compose pull && docker compose up -d && docker compose ps); done
 ```
 

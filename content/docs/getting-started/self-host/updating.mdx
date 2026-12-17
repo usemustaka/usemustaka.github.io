@@ -3,27 +3,22 @@ title: Memperbarui
 description: Memperbarui ke versi baru dengan aman.
 ---
 
-Jalankan di folder repository di server:
+Jalankan di folder `docker-compose.yml` di server:
 
 <Steps>
 <Step>
 ### Cadangkan dulu
 
 ```bash
-docker compose exec worker bun --env-file=/storage/secrets/env apps/api/scripts/backup.ts
+docker compose exec worker mustaka backup
 ```
 
 Jangan memperbarui tanpa cadangan yang baru.
 </Step>
 <Step>
-### Ambil versi baru
+### Pilih versi baru
 
-```bash
-git fetch --tags
-git checkout v0.2.0
-```
-
-Ini memperbarui `docker-compose.yml`. Lalu isi versi yang sama di `.env`:
+Isi versi yang diinginkan di `.env`:
 
 ```bash
 MUSTAKA_TAG=0.2.0
@@ -52,15 +47,15 @@ Pastikan jawabannya `"status":"ok"` dengan versi yang diharapkan.
 
 Diuji dengan latihan pembaruan dari 0.1.0 ke 0.1.1 yang membawa satu migrasi: seluruh pembaruan selesai dalam sekitar 15 detik, dan aplikasi tidak menjawab sekitar 9 detik, tepat saat container diganti. Menarik image berjalan di latar belakang, dan versi lama tetap melayani selama itu.
 
-Tanpa akses ke registri (misalnya fork sendiri), `docker compose up -d --build` membangun image dari kode di server; itu memakan beberapa menit.
+Rilis yang mengubah `docker-compose.yml` menyebutnya di catatan rilis; unduh berkas baru dari [folder docker](https://github.com/usemustaka/usemustaka.github.io/tree/main/docker) sebelum menarik.
 
 ## Mode pemeliharaan
 
 Opsional, agar hanya Super Admin yang bisa masuk selama pembaruan:
 
 ```bash
-docker compose exec worker bun --env-file=/storage/secrets/env apps/api/scripts/maintenance.ts on "Sedang diperbarui"
-docker compose exec worker bun --env-file=/storage/secrets/env apps/api/scripts/maintenance.ts off
+docker compose exec worker mustaka maintenance on "Sedang diperbarui"
+docker compose exec worker mustaka maintenance off
 ```
 
 Mode ini juga bisa dinyalakan dari **Pengaturan › Umum**.

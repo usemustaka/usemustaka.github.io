@@ -1,0 +1,139 @@
+name: mustaka
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "5"
+
+# One image for api, worker, prepare and caddy. It is pulled from the registry (`docker compose pull`); if it is not there and cannot be
+# pulled, `api` builds it from the Dockerfile, and `docker compose up -d --build` always builds it.
+x-api: &api
+  image: ${MUSTAKA_IMAGE:-ghcr.io/usemustaka/mustaka}:${MUSTAKA_TAG:-latest}
+  restart: unless-stopped
+  init: true
+  logging: *logging
+  networks: [internal]
+  volumes:
+    - ./storage:/storage
+  environment: &api-env
+    APP_URL: ${APP_URL:-http://localhost:3000}
+    LOG_LEVEL: ${LOG_LEVEL:-info}
+    GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    OPENCODE_GO_API_KEY: ${OPENCODE_GO_API_KEY:-}
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    TZ: ${TZ:-Asia/Jakarta}
+
+services:
+  init:
+    image: ${MUSTAKA_IMAGE:-ghcr.io/usemustaka/mustaka}:${MUSTAKA_TAG:-latest}
+    restart: "no"
+    logging: *logging
+    user: root
+    command: ["mustaka", "init"]
+    volumes:
+      - ./storage:/storage
+    environment:
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      POSTGRES_DB: ${POSTGRES_DB:-mustaka}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      APP_SECRET: ${APP_SECRET:-}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
+      MUSTAKA_OWNER_PASSWORD: ${MUSTAKA_OWNER_PASSWORD:-}
+      MUSTAKA_APP_PASSWORD: ${MUSTAKA_APP_PASSWORD:-}
+
+  db:
+    image: postgres:18.7-alpine3.25
+    restart: unless-stopped
+    logging: *logging
+    networks: [internal]
+    shm_size: 128mb
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-mustaka}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD_FILE: /secrets/postgres_password
+      TZ: ${TZ:-Asia/Jakarta}
+    volumes:
+      - ./storage/pgdata:/var/lib/postgresql
+      - ./storage/secrets:/secrets:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    depends_on:
+      init:
+        condition: service_completed_successfully
+
+  prepare:
+    <<: *api
+    restart: "no"
+    command: ["mustaka", "prepare"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *api
+    command: ["mustaka", "api"]
+    healthcheck:
+      test: ["CMD", "mustaka", "healthcheck", "api"]
+      interval: 15s
+      timeout: 8s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *api
+    command: ["mustaka", "worker"]
+    environment:
+      <<: *api-env
+      HEALTH_URL: http://api:8000/api/health
+      CERT_HOST: caddy
+      CADDY_URL: ${CADDY_URL:-}
+    healthcheck:
+      test: ["CMD", "mustaka", "healthcheck", "worker"]
+      interval: 30s
+      timeout: 8s
+      retries: 4
+      start_period: 90s
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+
+  caddy:
+    image: ${MUSTAKA_IMAGE:-ghcr.io/usemustaka/mustaka}:${MUSTAKA_TAG:-latest}
+    user: root
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+    restart: unless-stopped
+    logging: *logging
+    networks: [internal]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+      - "3000:3000"
+    environment:
+      APP_URL: ${CADDY_URL:-${APP_URL:-http://localhost:3000}}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.1/32}
+    volumes:
+      - ./storage/caddy:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  internal: {}

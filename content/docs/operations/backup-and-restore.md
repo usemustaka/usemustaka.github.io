@@ -4,7 +4,7 @@ description: "Cadangan harian, pemulihan penuh di mesin kosong, uji pulih, dan d
 source: "docs/operasi/cadangan-dan-pemulihan.md"
 ---
 
-Untuk Rasyid sebagai operator satu instance per klien ([ADR 0017](https://github.com/usemustaka/mustaka/blob/main/docs/adr/0017-pemasangan-dan-cadangan.md)). Jalankan perintah dari folder repo di server (tempat `docker-compose.yml` dan `storage/` berada).
+Untuk Rasyid sebagai operator satu instance per klien ([ADR 0017](https://github.com/usemustaka/mustaka/blob/main/docs/adr/0017-pemasangan-dan-cadangan.md)). Jalankan perintah dari folder di server tempat `docker-compose.yml` dan `storage/` berada.
 
 Cadangan di server yang sama tidak melindungi dari kegagalan disk atau server. Salinan keluar server tetap tugas Rasyid (bagian "Salinan keluar server").
 
@@ -33,7 +33,7 @@ Hasilnya tampil di Pengaturan > Cadangan dan versi (waktu, ukuran, tujuh terakhi
 ## Cadangan sekarang
 
 ```
-docker compose exec worker bun --env-file=/storage/secrets/env apps/api/scripts/backup.ts
+docker compose exec worker mustaka backup
 ```
 
 Di mesin pengembangan: `bun run backup`.
@@ -54,18 +54,18 @@ Cadangan berisi data pribadi: simpan di tempat terenkripsi.
 
 ## Memulihkan penuh di mesin kosong
 
-Bahan: server dengan Docker, repo ini (`git clone`), berkas cadangan (`.tar.zst`), dan salinan `storage/secrets/` yang lama. `app_secret` harus sama dengan yang lama.
+Bahan: server dengan Docker, `docker-compose.yml` dan `.env` (lihat [Memasang](/docs/getting-started/self-host/install)), berkas cadangan (`.tar.zst`), dan salinan `storage/secrets/` yang lama. `app_secret` harus sama dengan yang lama.
 
 1. Letakkan folder `secrets` lama di `storage/secrets/`, dan berkas cadangan di `storage/backups/` (buat folder bila belum ada), misalnya `storage/backups/daily/mustaka-20261209T190012Z.tar.zst`.
 2. Bangun image API (mesin kosong belum punya) dan nyalakan database saja; `--wait` menunggu sampai sehat:
    ```
-   docker compose build api
+   docker compose pull api
    docker compose up -d --wait db
    ```
 3. Pulihkan. Perintah berjalan di layanan `prepare` (satu-satunya yang memegang akses superuser database lewat `storage/secrets/env`):
    ```
    docker compose run --rm --no-deps prepare \
-     bun --env-file=/storage/secrets/env apps/api/scripts/restore.ts /storage/backups/daily/<nama-cadangan>.tar.zst
+     mustaka restore /storage/backups/daily/<nama-cadangan>.tar.zst
    ```
    Skrip:
 
@@ -77,7 +77,7 @@ Bahan: server dengan Docker, repo ini (`git clone`), berkas cadangan (`.tar.zst`
    Semua baris harus `ok`.
 
    - Skrip menolak menimpa database yang sudah berisi tabel atau folder yang tidak kosong. Untuk sengaja menimpa (memulihkan di instance yang berjalan), tambahkan `--replace` setelah nama berkas dan hentikan `api` dan `worker` dulu.
-   - Versi kode (`git checkout`) sebaiknya sama atau lebih baru dari versi yang mencadangkan (`manifest.json` mencatat versinya). Migrasi yang belum ada di cadangan berjalan otomatis di langkah 4.
+   - Versi image (`MUSTAKA_TAG`) sebaiknya sama atau lebih baru dari versi yang mencadangkan (`manifest.json` mencatat versinya). Migrasi yang belum ada di cadangan berjalan otomatis di langkah 4.
 4. Nyalakan semuanya; `prepare` menerapkan migrasi yang tertinggal:
    ```
    docker compose up -d
@@ -93,7 +93,7 @@ Menjalankan cadangan terbaru ke database sementara (`<nama database>_restoretest
 
 ```
 docker compose run --rm --no-deps prepare \
-  bun --env-file=/storage/secrets/env apps/api/scripts/restore-test.ts
+  mustaka restore-test
 ```
 
 Di mesin pengembangan: `bun run restore:test`. Hasilnya `passed` atau `FAILED` dengan baris `ok`/`FAIL` per pemeriksaan. Uji yang gagal tertulis gagal di Pengaturan dengan alasan singkat.
@@ -116,7 +116,7 @@ Ulangi tiap tiga bulan (ADR 0017: cadangan baru dianggap berfungsi bila pernah d
 | "Disk penuh" di Pengaturan | Kosongkan ruang (`docker system df`, cadangan lama, log), lalu jalankan cadangan sekarang. |
 | "Salinan database gagal dibuat" | Database tidak terjangkau atau role `mustaka_backup` belum ada (jalankan `docker compose up -d` agar `prepare` membuatnya). Lihat `docker compose logs worker`. |
 | Uji pulih: `credential FAIL` | `app_secret` di `storage/secrets/` berbeda dari yang dipakai saat Kredensial dibuat. Cari yang benar di salinan luar server; tanpa itu Kredensial tidak bisa dibuka dan harus dibuat ulang. |
-| Uji pulih: `migrations FAIL` | Cadangan berasal dari versi lebih baru dari image yang dipakai. Pakai versi kode (`git checkout`) yang sama atau lebih baru. |
+| Uji pulih: `migrations FAIL` | Cadangan berasal dari versi lebih baru dari image yang dipakai. Pakai versi image (`MUSTAKA_TAG`) yang sama atau lebih baru. |
 | `Another backup is running` | Cadangan lain sedang berjalan (kunci database). Coba lagi setelah selesai. |
 
 ## Catatan teknis
