@@ -1,0 +1,30 @@
+.lang {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  width: fit-content;
+}
+
+.lang a {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.lang a:hover {
+  color: var(--ink);
+}
+
+.lang a[aria-current='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}

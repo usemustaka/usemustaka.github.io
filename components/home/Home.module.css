@@ -1,0 +1,463 @@
+/* ---------- showcase and explanation */
+.about {
+  padding-top: clamp(48px, 7vw, 88px);
+  overflow-x: clip; /* the laptop base is wider than the screen on narrow viewports */
+}
+
+.laptopWrap {
+  position: relative;
+  margin-bottom: clamp(64px, 9vw, 112px);
+}
+
+/* the pitch before the laptop: large, centred, its words lit by the scroll. Each word carries --p, its place from
+   0 to 1; it brightens over a short stretch of the paragraph's pass through the screen, so the light runs through
+   the text in reading order and the last word is lit by the time the paragraph is a little past the middle. */
+.statement {
+  max-width: 920px;
+  margin: 0 auto clamp(64px, 9vw, 128px);
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 2.7vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: pretty;
+  view-timeline: --statement block;
+}
+
+/* the brand word: the logo stands in for its M, sized and set on the line like a capital */
+.brand {
+  white-space: nowrap;
+}
+
+.brandMark {
+  display: inline-block;
+  width: 1.34em;
+  height: auto;
+  margin-right: 0.04em;
+  vertical-align: -0.08em;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .statement span {
+      animation: word-lit linear both;
+      animation-timeline: --statement;
+      animation-range: cover calc(8% + var(--p) * 30%) cover calc(13% + var(--p) * 30%);
+    }
+  }
+}
+
+@keyframes word-lit {
+  from { opacity: 0.18; }
+  to { opacity: 1; }
+}
+
+.laptop {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.lid {
+  padding: 1.4%;
+  border-radius: clamp(10px, 2vw, 22px) clamp(10px, 2vw, 22px) 0 0;
+  background: #0d0f14;
+  box-shadow: 0 0 0 1px #2a2f3a inset, var(--shadow-lg);
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: clamp(4px, 0.8vw, 8px);
+  container-type: inline-size;
+}
+
+/* the app mock is built in em; this makes it scale with the screen width. On narrow screens the text stops
+   shrinking and the mock drops its side columns instead (Mocks.module.css, @container). */
+.screen > * {
+  font-size: max(1.524cqw, 7.5px); /* 16px on the 1050px desktop screen the pointer's path is measured on */
+}
+
+.base {
+  position: relative;
+  height: clamp(10px, 1.8vw, 20px);
+  width: 112%;
+  margin-left: -6%;
+  border-radius: 0 0 clamp(10px, 2vw, 22px) clamp(10px, 2vw, 22px);
+  background: linear-gradient(#e2e5ea, #aeb3bc);
+}
+
+[data-theme='dark'] .base {
+  background: linear-gradient(#3a404c, #20242c);
+}
+
+.base span {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 14%;
+  height: 40%;
+  transform: translateX(-50%);
+  border-radius: 0 0 10px 10px;
+  background: rgb(0 0 0 / 0.14);
+}
+
+/* under the laptop, the three benefits side by side (the statement above already says what Mustaka is) */
+.points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.points h3 {
+  margin-bottom: 4px;
+  font-size: 1.2rem;
+}
+
+.pointIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+/* ---------- bento */
+.bentoSection {
+  padding-block: clamp(48px, 7vw, 88px);
+}
+
+.bento {
+  /* each card owns two rows, its visual and its caption, through subgrid: the visuals of one row end on the same
+     line and the captions start on the same line, whatever the caption length */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(220px, auto) auto);
+  grid-template-areas:
+    'data data flow ai'
+    'data data flow ai'
+    'chart inbox form ai'
+    'chart inbox form ai'
+    'access access log log'
+    'access access log log';
+  column-gap: 20px;
+  row-gap: 14px;
+}
+
+.cell {
+  display: grid;
+  grid-template-rows: subgrid;
+  margin: 0;
+  min-width: 0;
+}
+
+.visual {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--dots), var(--glow), var(--surface);
+  overflow: hidden;
+}
+
+/* the assistant spans two card rows: its visual takes three tracks, its caption the last */
+.cell:has(> [data-accent]) > .visual {
+  grid-row: 1 / span 3;
+}
+
+.visual[data-accent] {
+  position: relative;
+  padding-bottom: 96px;
+  border-color: transparent;
+  background: var(--dots), var(--glow), var(--tone-bg, var(--brand-soft));
+}
+
+.cell figcaption {
+  padding: 0 4px 22px;
+}
+
+.cell h3 {
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+}
+
+.cell figcaption p {
+  margin-top: 2px;
+  font-size: 0.925rem;
+  line-height: 1.45;
+}
+
+.bentoMore {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+
+
+
+
+/* ---------- assistant */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 7vw, 96px);
+  align-items: center;
+}
+
+.list {
+  display: grid;
+  gap: 24px;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  gap: 16px;
+}
+
+.list h3 {
+  font-size: 1.1rem;
+  margin-bottom: 2px;
+}
+
+.listIcon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--brand);
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 460px;
+  padding: clamp(24px, 5vw, 56px);
+  border-radius: 32px;
+  background: var(--dots), var(--glow), var(--bg-soft);
+}
+
+.stageCard {
+  width: min(100%, 400px);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- privacy */
+.privacyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--line);
+  list-style: none;
+}
+
+.privacyGrid li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--bg);
+}
+
+.privacyGrid h3 {
+  margin-top: 8px;
+  font-size: 1.15rem;
+}
+
+.privacyIcon {
+  color: var(--brand);
+}
+
+.privacyMore {
+  margin-top: 32px;
+  text-align: center;
+}
+
+/* ---------- pricing */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+/* the highlighted plan is lit like the assistant's bento card: the dotted paper on a tint of its own tone */
+.plan[data-featured] {
+  border-color: transparent;
+  background: var(--dots), var(--glow), var(--tone-bg, var(--brand-soft));
+}
+
+/* on the tint, the icon's tile turns to the plain surface so it still reads as a tile */
+.plan[data-featured] .planIcon {
+  background: var(--surface);
+}
+
+.plan h3 {
+  font-size: 1.6rem;
+}
+
+.plan ul {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 28px;
+  list-style: none;
+}
+
+.plan li {
+  display: flex;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.plan .btn {
+  margin-top: auto;
+}
+
+.check {
+  flex: none;
+  margin-top: 2px;
+  color: var(--brand);
+}
+
+.planIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.badge {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.planNote {
+  margin-top: 28px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.925rem;
+}
+
+/* ---------- responsive */
+@media (max-width: 1080px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(200px, auto) auto);
+    grid-template-areas:
+      'data data'
+      'data data'
+      'flow ai'
+      'flow ai'
+      'chart ai'
+      'chart ai'
+      'inbox form'
+      'inbox form'
+      'access log'
+      'access log';
+  }
+}
+
+@media (max-width: 900px) {
+  .points,
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .privacyGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .plans {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .privacyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: none;
+  }
+
+  .bento .cell {
+    grid-area: auto !important;
+    grid-row: span 2 !important;
+  }
+
+  .cell:has(> [data-accent]) > .visual {
+    grid-row: auto;
+  }
+
+  /* the card is as tall as its chat here, so it keeps room for the full height of the crew */
+  .visual[data-accent] {
+    padding-bottom: 136px;
+  }
+}
+
+/* tones */
+.pointIcon,
+.planIcon {
+  background: var(--tone-bg, var(--brand-soft));
+  color: var(--tone-ink, var(--brand));
+}
+
+.listIcon,
+.privacyIcon {
+  color: var(--tone-ink, var(--brand));
+}
+
+.check {
+  color: var(--tone-ink, var(--brand));
+}

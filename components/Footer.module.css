@@ -1,0 +1,215 @@
+/* the hero's dotted card again: the closing call to action, a short sitemap, the product's tiles scattered across the middle */
+.footer {
+  padding: 8px 16px 16px;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 24px);
+  padding-top: clamp(48px, 7vw, 88px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--dots), var(--glow), var(--bg-soft);
+  overflow: hidden;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(40px, 6vw, 88px);
+}
+
+.cta {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.cta h2 {
+  max-width: 14ch;
+}
+
+.cta .lead {
+  max-width: 44ch;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.mark {
+  width: 38px;
+  height: auto;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: end;
+  gap: 32px clamp(40px, 6vw, 96px);
+  align-content: start;
+  padding-top: 8px;
+}
+
+.title {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.links ul {
+  display: grid;
+  gap: 2px;
+  list-style: none;
+}
+
+.links a {
+  display: inline-block;
+  padding-block: 4px;
+  font-size: 0.95rem;
+}
+
+.links a:hover {
+  color: var(--brand);
+}
+
+.mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mail svg {
+  color: var(--brand);
+}
+
+.tiles {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  margin-block: 40px 16px;
+}
+
+.tile {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  rotate: var(--r);
+  box-shadow: 0 22px 30px -16px rgb(12 15 22 / 0.32), 0 2px 4px rgb(12 15 22 / 0.06);
+  color: var(--brand);
+}
+
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 20px 28px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.base a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  .top {
+    grid-template-columns: 1fr;
+  }
+
+  /* one column: the links line up under the text above, two equal columns from the left edge */
+  .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+  }
+
+  .tile {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+  }
+
+  .tile svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer {
+    padding: 6px 8px 8px;
+  }
+
+  .board {
+    border-radius: 22px;
+  }
+
+  /* phones: the scatter becomes an even 4 × 2 grid, every other tile dropped a little, so it fills the width */
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    gap: 14px 8px;
+    flex: none;
+    min-height: 0;
+    margin-block: 40px 28px;
+    padding-bottom: 20px;
+  }
+
+  .tile {
+    position: static;
+  }
+
+  /* margin, not translate: the scroll reveal owns translate */
+  .tile:nth-child(even) {
+    margin-top: 20px;
+  }
+
+  .tile:nth-child(n + 9) {
+    display: none;
+  }
+
+  .links {
+    gap: 28px 20px;
+  }
+
+  .base {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+/* tones */
+.tile {
+  color: var(--tone-ink, var(--brand));
+}
+
+.tagline {
+  max-width: 36ch;
+}

@@ -1,109 +1,115 @@
-import { L, href, type Lang } from '@/lib/i18n';
+import { Icon, type IconName } from '@/components/Icon';
+import { href, L, type Lang } from '@/lib/i18n';
+import { LINKS } from '@/lib/site';
+import s from './Hero.module.css';
 
+const APPS: { icon: IconName; name: string }[] = [
+  { icon: 'brand:google-docs', name: 'Google Docs' },
+  { icon: 'brand:google-sheets', name: 'Google Sheets' },
+  { icon: 'logos:whatsapp-icon', name: 'WhatsApp' },
+  { icon: 'logos:telegram', name: 'Telegram' },
+];
+
+/** A dotted stage that opens from the centre; four product cards land from the sides, then the words rise.
+    The cards show real parts of Mustaka (a workflow, an approval, the assistant, the integrations), not decoration. */
 export function Hero({ lang }: { lang: Lang }) {
   return (
-    <section className="hero hero--stage" aria-labelledby="hero-h">
-      <div className="stage-card">
-        <div className="deco deco--tl" aria-hidden="true">
-          <span className="sheet" />
-          <div className="note">
-            <svg className="pin" viewBox="0 0 18 30">
-              <path d="M9 14v15" stroke="#8a8f98" strokeWidth="1.6" strokeLinecap="round" />
-              <circle cx="9" cy="8" r="7" fill="#e5484d" />
-              <circle cx="6.6" cy="5.6" r="2.2" fill="#fff" opacity=".55" />
-            </svg>
-            <p>
-              {L(lang, "Kalau prosesnya bisa ditulis di kertas, kemungkinan besar bisa dirakit di Mustaka.", "If you can sketch the process on paper, you can probably assemble it in Mustaka.")}
-            </p>
+    <section className={s.hero} aria-labelledby="hero-title">
+      <div className={s.stage} data-tone="green">
+        <div className={`${s.deco} ${s.tl}`} aria-hidden="true">
+          <div className={s.card} data-tone="violet">
+            <p className={s.cardHead} data-tone="violet"><Icon name="solar:routing-2-bold-duotone" size={16} />Workflow</p>
+            {/* a flow the user builds themselves: steps in a chain, and room for one more */}
+            <div className={`${s.rows} ${s.flow}`}>
+              <span><Icon name="solar:clipboard-list-bold-duotone" size={18} />{L(lang, 'Formulir dikirim', 'Form submitted')}</span>
+              <span><Icon name="solar:check-circle-bold-duotone" size={18} />{L(lang, 'Minta persetujuan', 'Ask for approval')}</span>
+              <span><Icon name="solar:bell-bold-duotone" size={18} />{L(lang, 'Beri tahu tim', 'Notify the team')}</span>
+              <span className={s.add}><Icon name="solar:add-circle-linear" size={16} />{L(lang, 'Tambah langkah', 'Add a step')}</span>
+            </div>
           </div>
-          <span className="htile htile--check">
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="3" width="18" height="18" rx="5" fill="var(--action)" />
-              <path d="m7.5 12.3 3 3 6-6.4" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
+          <span className={`${s.tile} ${s.tileCheck}`} data-tone="green"><Icon name="solar:check-circle-bold" size={36} /></span>
         </div>
-        <div className="deco deco--tr" aria-hidden="true">
-          <span className="htile htile--clock">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><circle cx="12" cy="13.5" r="7.5" /><path d="M12 9.5v4l2.6 1.6M10 3h4M12 3v3" /></svg>
+
+        <div className={`${s.deco} ${s.tr}`} aria-hidden="true">
+          <span className={`${s.tile} ${s.tileClock}`} data-tone="amber"><Icon name="solar:clock-circle-bold-duotone" size={36} /></span>
+          <div className={s.card} data-tone="green">
+            <p className={`${s.cardHead} ${s.padLeft}`}>{L(lang, 'Persetujuan', 'Approval')}</p>
+            <div className={s.inner}>
+              <b>{L(lang, 'Pengajuan cuti 3 hari', '3 days of leave')}</b>
+              <small>Arif Rahman</small>
+              <span className={s.chip}><Icon name="solar:clock-circle-linear" size={13} />{L(lang, 'Tenggat hari ini, 12.00', 'Due today, 12:00')}</span>
+              <span className={s.actions}><b>{L(lang, 'Setujui', 'Approve')}</b><u>{L(lang, 'Tolak', 'Reject')}</u></span>
+            </div>
+          </div>
+        </div>
+
+        <div className={`${s.deco} ${s.bl}`} aria-hidden="true">
+          <div className={s.card} data-tone="indigo">
+            <p className={s.cardHead} data-tone="indigo"><Icon name="solar:magic-stick-3-bold-duotone" size={16} />{L(lang, 'Asisten AI', 'AI Assistant')}</p>
+            <p className={s.ask}>{L(lang, 'Buatkan formulir pengajuan cuti.', 'Make a leave request form.')}</p>
+            <div className={s.inner}>
+              <small>{L(lang, 'Draf siap: 5 pertanyaan.', 'Draft ready: 5 questions.')}</small>
+              <span className={s.actions}><b>{L(lang, 'Setujui', 'Approve')}</b><u>{L(lang, 'Ubah', 'Edit')}</u></span>
+            </div>
+          </div>
+        </div>
+
+        <div className={`${s.deco} ${s.br}`} aria-hidden="true">
+          <div className={s.card} data-tone="blue">
+            <p className={`${s.cardHead} ${s.padLeft}`}>{L(lang, 'Integrasi', 'Integrations')}</p>
+            <div className={s.apps}>
+              {APPS.map((a) => <span key={a.name} title={a.name}><Icon name={a.icon} size={28} /></span>)}
+            </div>
+            {/* mustaka.md section 6: these connect through HTTP Request or Webhook, never claimed as built in */}
+            <small className={s.via}>{L(lang, 'Lewat HTTP Request atau Webhook', 'Through HTTP Request or Webhook')}</small>
+          </div>
+          <span className={`${s.tile} ${s.tileLock}`} data-tone="blue"><Icon name="solar:plug-circle-bold-duotone" size={36} /></span>
+        </div>
+
+        <div className={s.center}>
+          <span className={s.badge}>
+            <Icon name="solar:shield-keyhole-bold-duotone" size={16} />
+            {L(lang, 'Data milik Anda, sepenuhnya', 'Your data, fully yours')}
           </span>
-          <div className="dcard dcard--tab-r">
-            <p className="dcard__title">{L(lang, "Persetujuan", "Approvals")}</p>
-            <div className="dcard__row">
-              <b>{L(lang, "Izin siswa", "Student leave")}</b>
-              <span>{L(lang, "Aisyah Nur, kelas 7A", "Aisyah Nur, class 7A")}</span>
-              <span className="chip">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><circle cx="8" cy="8" r="5.5" /><path d="M8 5v3l2 1.4" /></svg>
-                {L(lang, "Tenggat hari ini, 12.00", "Due today, 12:00")}
+          <h1 id="hero-title" className={s.title}>
+            {L(lang, 'Data dan pekerjaan Anda,', 'Your data and your work,')}
+            <span className={s.line}>
+              {/* a locked capsule: the data goes in and stays private */}
+              {/* the lock opens on the left, slides right along the capsule, and shuts: your data, locked in */}
+              <span className={s.pill} aria-hidden="true">
+                <span className={s.chevrons}>
+                  <Icon name="solar:alt-arrow-right-bold" size={40} />
+                  <Icon name="solar:alt-arrow-right-bold" size={40} />
+                  <Icon name="solar:alt-arrow-right-bold" size={40} />
+                </span>
+                <span className={s.knob}>
+                  <span className={s.lockOpen}><Icon name="solar:lock-keyhole-minimalistic-unlocked-bold" size={40} /></span>
+                  <span className={s.lockShut}><Icon name="solar:lock-keyhole-minimalistic-bold" size={40} /></span>
+                </span>
               </span>
-            </div>
-          </div>
-        </div>
-        <div className="deco deco--bl" aria-hidden="true">
-          <div className="dcard dcard--wide">
-            <p className="dcard__title">{L(lang, "Tugas hari ini", "Today’s tasks")}</p>
-            <div className="dtask">
-              <span className="dtask__n" style={{ "--c": "#e5484d" }}>3</span>
-              <b>{L(lang, "Tinjau Draf: Siswa", "Review draft: Students")}</b>
-              <span className="avs"><i style={{ "--a": "#f3c98b" }}>RW</i><i style={{ "--a": "#a9c4f0" }}>DK</i></span>
-              <small>{L(lang, "14 Des", "Dec 14")}</small>
-              <span className="dtask__bar"><i style={{ "--k": ".6" }} /></span>
-              <em>60%</em>
-            </div>
-            <div className="dtask">
-              <span className="dtask__n" style={{ "--c": "#30a46c" }}>5</span>
-              <b>{L(lang, "Terbitkan Draf: Kelas", "Publish draft: Classes")}</b>
-              <span className="avs"><i style={{ "--a": "#9fd3b5" }}>YS</i><i style={{ "--a": "#f3c98b" }}>RW</i></span>
-              <small>{L(lang, "12 Des", "Dec 12")}</small>
-              <span className="dtask__bar dtask__bar--late"><i style={{ "--k": "1" }} /></span>
-              <em className="is-late">{L(lang, "+1 hari", "+1 day")}</em>
-            </div>
-          </div>
-        </div>
-        <div className="deco deco--br" aria-hidden="true">
-          <div className="dcard dcard--wide">
-            <p className="dcard__title">{L(lang, "Integrasi", "Integrations")}</p>
-            <div className="icons">
-              <span className="itile"><img data-icon="ui:mail" src="/assets/icons/ui-mail.svg" alt="" /></span>
-              {' '}
-              <span className="itile"><img data-icon="resend" src="/assets/icons/resend.svg" alt="" /></span>
-              {' '}
-              <span className="itile"><img data-icon="ui:globe" src="/assets/icons/ui-globe.svg" alt="" /></span>
-              {' '}
-              <span className="itile"><img data-icon="ui:webhook" src="/assets/icons/ui-webhook.svg" alt="" /></span>
-            </div>
-          </div>
-        </div>
-        <div className="hero-center">
-          <span className="app-icon" aria-hidden="true">
-            <svg className="app-icon__mark" viewBox="0 0 364.51 202.79" fill="currentColor" aria-hidden="true">
-              <path d="M272.4,101.79l-88.69,94.6c-12.46,13.3-34.78,4.48-34.78-13.75V101L237.62,6.4C250.09-6.9,272.4,1.92,272.4,20.15Z" />
-              <path d="M334.14,121.42V86c0-18.23-22.31-27-34.78-13.75L272.4,101v81.64c0,18.23,22.32,27.05,34.78,13.75L320.66,182l13.48-14.38,28.8-30.72a5.78,5.78,0,0,0-4.21-9.73H339.92A5.77,5.77,0,0,1,334.14,121.42Z" />
-              <path d="M114.15,6.4h0L25.46,101h0L1.57,126.48a5.78,5.78,0,0,0,4.22,9.73H19.68A5.78,5.78,0,0,1,25.46,142v40.65c0,18.23,22.31,27.05,34.78,13.75l88.69-94.6v-81C148.93,2.65,127-6.44,114.15,6.4Z" />
-            </svg>
-          </span>
-          <h1 id="hero-h">
-            <span className="sr-only">{L(lang, "Rakit, jalankan, dan ubah sistem administrasi Anda", "Build, run, and change your admin system")}</span>
-            <span className="type" aria-hidden="true">
-              <span className="type__line" data-type="">{L(lang, "Rakit, jalankan, dan ubah", "Build, run, and change")}</span>
-              {' '}
-              <span className="type__line type__line--muted" data-type="">{L(lang, "sistem administrasi Anda", "your admin system")}</span>
+              {L(lang, ' rapi di satu tempat.', ' neatly in one place.')}
             </span>
           </h1>
-          <p className="hero-sub">
-            {L(lang, "Platform low-code untuk sekolah, yayasan, klinik, dan lembaga lain. Tanpa koding, data tetap di server Anda.", "The low-code platform for schools, foundations, clinics, and every other institution. No code, and your data stays on your server.")}
+          <p className={s.sub}>
+            {L(lang, 'Catat, atur, dan pakai data Anda sendiri: ', 'Record, organise, and use your own data: ')}
+            <mark className={s.markSoft}>{L(lang, 'tabel', 'tables')}</mark>
+            {L(lang, ', formulir, persetujuan, tugas, dan ', ', forms, approvals, tasks, and ')}
+            <mark className={s.markDark}>{L(lang, 'laporan', 'reports')}</mark>
+            {L(lang,
+              ' dalam satu aplikasi. Anda yang memegang datanya, Anda yang menentukan siapa boleh melihat.',
+              ' in one app. You hold the data, and you decide who gets to see it.')}
           </p>
-          <div className="btn-row">
-            <a className="btn btn--primary" href={L(lang, "mailto:info@sekeco.id?subject=Minta%20demo%20Mustaka", "mailto:info@sekeco.id?subject=Mustaka%20demo%20request")}>
-              {L(lang, "Minta demo", "Request a demo")}
-              <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8" /><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg>
+          <div className={`btn-row ${s.ctas}`}>
+            <a className="btn btn--primary btn--lg btn--icon" href={LINKS.demo}>
+              {L(lang, 'Minta demo', 'Request a demo')}
+              <span className="btn__icon"><Icon name="solar:arrow-right-up-linear" size={18} /></span>
             </a>
-            <a className="btn btn--secondary" href={href(lang, "fitur")}>{L(lang, "Jelajahi fitur", "Explore capabilities")}</a>
+            <a className="btn btn--secondary btn--lg" href={href(lang, 'features')}>{L(lang, 'Semua fitur', 'All features')}</a>
           </div>
-          <ul className="hero-points">
-            <li>{L(lang, "Untuk lembaga apa pun", "Ready for any institution")}</li>
-            <li>{L(lang, "Sistem sekolah termasuk sebagai Preset", "School system included as a Preset")}</li>
-            <li>{L(lang, "Closed-source, dipasang di server Anda", "Closed-source, deployed on your server")}</li>
+          <ul className={s.points}>
+            <li>{L(lang, 'Untuk kebutuhan apa pun', 'For any kind of work')}</li>
+            <li>{L(lang, 'Di server sendiri atau Mustaka Cloud', 'Your server or Mustaka Cloud')}</li>
+            <li>{L(lang, 'Asisten AI opsional', 'Optional AI assistant')}</li>
           </ul>
         </div>
       </div>

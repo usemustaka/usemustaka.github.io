@@ -1,64 +1,128 @@
-import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
-import path from 'node:path';
 import type { Metadata, Viewport } from 'next';
+import { Bricolage_Grotesque, Figtree } from 'next/font/google';
 import type { ReactNode } from 'react';
-import type { Lang } from '@/lib/i18n';
-import { Behaviours } from './Behaviours';
+import '@/app/globals.css';
+import { href, L, type Lang } from '@/lib/i18n';
+import { ogImage, PAGES, SITE } from '@/lib/meta';
+import { LINKS, MODULES } from '@/lib/site';
+import { questionGroups } from './home/Questions';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { Icon } from './Icon';
+import { Reveal } from './Reveal';
+import { ThemeProvider } from './Theme';
+import { ToTop } from './ToTop';
 
-const CSS = [
-  'system.css', 'ui/cards.css', 'motion/motion.css', 'backgrounds/backgrounds.css', 'layout/layout.css', 'icons/icon.css',
-  'ui/base.css', 'ui/window/fragment.css', 'ui/checklist/fragment.css', 'ui/notify/fragment.css', 'ui/stat/fragment.css',
-  'ui/toggles/fragment.css', 'diagrams/diagram.css',
-];
-// Classes on <html> before the first paint: entrance, hero animation (unless reduced motion), motion safety net.
-const BOOT = "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);"
-  + "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('hero-anim')";
-const BOOT_AFTER = "document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)";
+const heading = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' });
+const body = Figtree({ subsets: ['latin'], variable: '--font-figtree', display: 'swap' });
 
-// content hash of a file in public/assets, so browsers never keep an old copy after a deploy
-const hash = (file: string) => createHash('sha1').update(readFileSync(path.join(process.cwd(), 'public/assets', file))).digest('hex').slice(0, 8);
-
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#eef0f3' };
-
-export const siteMetadata: Metadata = {
-  icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
-  other: { 'site-kind': 'software', 'page-type': 'software' },
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0c0e' },
+  ],
 };
 
+export const siteMetadata: Metadata = {
+  metadataBase: new URL(SITE),
+  applicationName: 'Mustaka',
+  creator: 'Mustaka',
+  publisher: 'Mustaka',
+  category: 'technology',
+  icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
+};
+
+/** The root layout of one language: fonts, theme, and the page. */
 export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
-    <html lang={lang} data-type="software" data-radius="soft" data-buttons="tonal" data-motion="" suppressHydrationWarning>
+    <html lang={lang} className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&family=Caveat:wght@500&family=DM+Mono:wght@400;500&display=swap" />
-        {CSS.map((f) => <link key={f} rel="stylesheet" href={`/assets/${f}`} />)}
-        <script dangerouslySetInnerHTML={{ __html: BOOT }} />
-        <script src="/assets/backgrounds/backgrounds.js" />
-        <script dangerouslySetInnerHTML={{ __html: BOOT_AFTER }} />
-        <link rel="modulepreload" href="/assets/moments/moments.js" />
-        <link rel="modulepreload" href="/assets/moments/lib.js" />
-        <link rel="modulepreload" href="/assets/moments/liquid-type/moment.js" />
-        <link rel="stylesheet" href={`/assets/site.css?v=${hash('site.css')}`} />
+        {/* turns the scroll reveal on before the first paint (see globals.css); no JS, no reveal, nothing hidden */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('reveal')" }} />
       </head>
       <body>
-        {children}
-        <Behaviours version={hash('site.js')} />
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );
 }
 
-/** Header, the page's main content, and the footer with the closing call to action. */
+/** What search engines and answer engines read about a page. Every page: itself (WebPage) and, below home, where it
+    sits (BreadcrumbList). Home adds the company, the site, the product with its modules, and the questions and
+    answers (FAQPage), so an assistant can quote them. */
+function StructuredData({ lang, page }: { lang: Lang; page: string }) {
+  const c = PAGES[page] ?? PAGES.index;
+  const url = SITE + href(lang, page);
+  const name = L(lang, c.title.id, c.title.en);
+  const crumbs = page === 'index' ? null : {
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Mustaka', item: SITE + href(lang, 'index') },
+      { '@type': 'ListItem', position: 2, name: L(lang, c.headline.id, c.headline.en), item: url },
+    ],
+  };
+  const graph: object[] = [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#page`,
+      url,
+      name,
+      description: L(lang, c.description.id, c.description.en),
+      inLanguage: lang,
+      isPartOf: { '@id': `${SITE}/#site` },
+      about: { '@id': `${SITE}/#app` },
+      primaryImageOfPage: SITE + ogImage(lang, page),
+      ...(crumbs && { breadcrumb: { '@id': crumbs['@id'] } }),
+    },
+    ...(crumbs ? [crumbs] : []),
+  ];
+  if (page === 'index') {
+    const home = PAGES.index;
+    graph.push(
+      { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Mustaka', url: `${SITE}/`, logo: `${SITE}/favicon.svg`, email: LINKS.email },
+      { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Mustaka', url: `${SITE}/`, inLanguage: ['id', 'en'], publisher: { '@id': `${SITE}/#org` } },
+      {
+        '@type': 'SoftwareApplication',
+        '@id': `${SITE}/#app`,
+        name: 'Mustaka',
+        url,
+        description: L(lang, home.description.id, home.description.en),
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        // the modules, each with its one-line promise (lib/site.ts); no prices, the brief claims none
+        featureList: MODULES.map((m) => `${L(lang, m.name.id, m.name.en)}: ${L(lang, m.short.id, m.short.en)}`),
+        image: SITE + ogImage(lang, 'index'),
+        publisher: { '@id': `${SITE}/#org` },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#questions`,
+        mainEntity: questionGroups(lang).flatMap((g) => g.items).map((i) => ({
+          '@type': 'Question',
+          name: i.q,
+          acceptedAnswer: { '@type': 'Answer', text: i.a.replaceAll('\n\n', ' ') },
+        })),
+      },
+    );
+  }
+  const data = { '@context': 'https://schema.org', '@graph': graph };
+  // JSON in a script tag: escape "<" so no text in it can close the tag
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
+}
+
+/** Header, the page's main content, and the footer. */
 export function SitePage({ lang, page, children }: { lang: Lang; page: string; children: ReactNode }) {
   return (
     <>
+      <StructuredData lang={lang} page={page} />
       <Header lang={lang} page={page} />
-      <main id="top">{children}</main>
-      <Footer lang={lang} />
+      <main id="main">{children}</main>
+      <Footer lang={lang} page={page} />
+      <ToTop label={L(lang, 'Kembali ke atas', 'Back to top')} icon={<Icon name="solar:arrow-up-linear" size={20} />} />
+      <Reveal />
     </>
   );
 }

@@ -1,112 +1,162 @@
+import type { CSSProperties } from 'react';
 import { L, href, type Lang } from '@/lib/i18n';
+import { searchIndex } from '@/lib/search';
+import { CONNECTED, LINKS, MODULES } from '@/lib/site';
+import s from './Header.module.css';
+import { Icon } from './Icon';
 import { LangSwitch } from './LangSwitch';
+import { LogoMark } from './Logo';
+import { Search } from './Search';
+import { ThemeToggle } from './Theme';
 
 export function Header({ lang, page }: { lang: Lang; page: string }) {
+  const features = href(lang, 'features');
+  const productMenu = (
+    <>
+      <ul className={s.modules}>
+        {MODULES.map((m, i) => (
+          <li key={m.slug} style={{ '--i': i } as CSSProperties}>
+            <a className={s.module} href={`${features}#${m.slug}`}>
+              <span className={s.moduleIcon} data-tone={m.tone}><Icon name={m.icon} size={20} /></span>
+              <span>
+                <b>{L(lang, m.name.id, m.name.en)}</b>
+                <small>{L(lang, m.short.id, m.short.en)}</small>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className={s.menuFoot}>
+        <a className="link" href={features}>{L(lang, 'Semua fitur', 'All features')} <Icon name="solar:arrow-right-linear" size={16} /></a>
+        <a className="link" href={`${features}#presets`}>{L(lang, 'Preset siap pakai', 'Ready-made presets')} <Icon name="solar:arrow-right-linear" size={16} /></a>
+      </div>
+    </>
+  );
+  const toggle = (
+    <ThemeToggle
+      className={s.iconBtn}
+      label={L(lang, 'Ganti tema terang atau gelap', 'Switch light or dark theme')}
+      sun={<Icon name="solar:sun-2-linear" size={20} />}
+      moon={<Icon name="solar:moon-linear" size={20} />}
+      rain={[
+        ...MODULES.map((m) => ({ tone: m.tone, icon: <Icon name={m.icon} size={24} /> })),
+        { tone: 'amber', icon: <Icon name="solar:sun-2-bold-duotone" size={24} /> },
+        { tone: 'indigo', icon: <Icon name="solar:moon-stars-bold-duotone" size={24} /> },
+      ]}
+    />
+  );
+
+  const hits = searchIndex(lang);
+  // one copy of each icon the results use, so the index stays plain text
+  const icons = Object.fromEntries([...new Set(hits.map((h) => h.icon))].map((n) => [n, <Icon key={n} name={n} size={18} />]));
+  icons.search = <Icon name="solar:magnifier-linear" size={20} />;
+  const searchLabel = L(lang, 'Cari', 'Search');
+
   return (
-    <header className="nav">
-      <div className="wrap nav__bar">
-        <a className="skip-link" href="#top">{L(lang, "Langsung ke konten", "Skip to content")}</a>
-        {' '}
-        <a className="nav__logo" href="#top">
-          <svg className="brand-mark" viewBox="0 0 364.51 202.79" fill="currentColor" aria-hidden="true">
-            <path d="M272.4,101.79l-88.69,94.6c-12.46,13.3-34.78,4.48-34.78-13.75V101L237.62,6.4C250.09-6.9,272.4,1.92,272.4,20.15Z" />
-            <path d="M334.14,121.42V86c0-18.23-22.31-27-34.78-13.75L272.4,101v81.64c0,18.23,22.32,27.05,34.78,13.75L320.66,182l13.48-14.38,28.8-30.72a5.78,5.78,0,0,0-4.21-9.73H339.92A5.77,5.77,0,0,1,334.14,121.42Z" />
-            <path d="M114.15,6.4h0L25.46,101h0L1.57,126.48a5.78,5.78,0,0,0,4.22,9.73H19.68A5.78,5.78,0,0,1,25.46,142v40.65c0,18.23,22.31,27.05,34.78,13.75l88.69-94.6v-81C148.93,2.65,127-6.44,114.15,6.4Z" />
-          </svg>
+    <header className={s.header}>
+      <a className="skip-link" href="#main">{L(lang, 'Langsung ke konten', 'Skip to content')}</a>
+      <div className={`container ${s.bar}`}>
+        <a className={s.logo} href={href(lang, 'index')} aria-label={L(lang, 'Mustaka, beranda', 'Mustaka, home')}>
+          <LogoMark className={s.mark} />
           Mustaka
         </a>
-        <nav className="nav__links" aria-label={L(lang, "Utama", "Main")}>
-          <div className="nav__item">
-            <a className="nav__link" href={href(lang, "index", "#produk")}>
-              {L(lang, "Produk ", "Product ")}
-              <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
-                <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+
+        <nav className={s.nav} aria-label={L(lang, 'Utama', 'Main')}>
+          <div className={s.item}>
+            <a className={s.link} href={features} aria-current={page === 'features' ? 'page' : undefined}>
+              {L(lang, 'Produk', 'Product')}
+              <Icon name="solar:alt-arrow-down-linear" size={16} className={s.chev} />
             </a>
-            <div className="nav__menu">
-              <div className="wrap grid">
-                <div className="menu-col span-3">
-                  <p className="t-label">{L(lang, "Merakit", "Build")}</p>
-                  <a href={href(lang, "index", "#cara-kerja")}>Entity<span>{L(lang, "Data dengan relasi dan rumus", "Data with relations and formulas")}</span></a>
-                  {' '}
-                  <a href={href(lang, "index", "#cara-kerja")}>Workflow<span>{L(lang, "Persetujuan di kanvas", "Approvals on a canvas")}</span></a>
-                  {' '}
-                  <a href={href(lang, "index", "#cara-kerja")}>{L(lang, "Dasbor", "Dashboards")}<span>{L(lang, "Angka tanpa SQL", "Numbers without SQL")}</span></a>
+            {/* full-width panel under the bar: every module on the left, integrations to discover on the right */}
+            <div className={s.menu}>
+              <div className={`container ${s.menuGrid}`}>
+                <div>
+                  <p className={s.menuLabel}>{L(lang, 'Fitur', 'Features')}</p>
+                  {productMenu}
                 </div>
-                <div className="menu-col span-3">
-                  <p className="t-label">{L(lang, "Menjalankan", "Run")}</p>
-                  <a href={href(lang, "index", "#produk")}>{L(lang, "Tugas", "Tasks")}<span>{L(lang, "Satu kotak masuk persetujuan", "One inbox for approvals")}</span></a>
-                  {' '}
-                  <a href={href(lang, "index", "#akses")}>{L(lang, "Orang", "People")}<span>{L(lang, "Satu orang, satu catatan", "One person, one record")}</span></a>
-                  {' '}
-                  <a href={href(lang, "index", "#akses")}>Log<span>{L(lang, "Semua perubahan tercatat", "Every change recorded")}</span></a>
-                  {' '}
-                  <a href={href(lang, "fitur")}>
-                    {L(lang, "Katalog fitur", "Feature catalogue")}
-                    <span>{L(lang, "Semua fitur dan statusnya", "Every feature and its status")}</span>
+                <div>
+                  <p className={s.menuLabel}>{L(lang, 'Jelajahi', 'Discover')}</p>
+                  <a className={s.discover} href={`${features}#integrations`} data-tone="blue">
+                    <span className={s.strip} aria-hidden="true">
+                      <span className={s.track}>
+                        {[...CONNECTED, ...CONNECTED].map((c, i) => <Icon key={i} name={c.icon} size={30} />)}
+                      </span>
+                    </span>
+                    <span className={s.discoverText}>
+                      <b>{L(lang, 'Integrasi', 'Integrations')}</b>
+                      <small>{L(lang, 'Hubungkan email, webhook, dan layanan yang Anda pakai', 'Connect email, webhooks, and the tools you use')}</small>
+                    </span>
                   </a>
                 </div>
-                <div className="menu-col span-3">
-                  <p className="t-label">{L(lang, "Untuk lembaga", "By institution")}</p>
-                  <a href={href(lang, "preset-sekolah")}>
-                    {L(lang, "Preset Sekolah", "School preset")}
-                    <span>{L(lang, "Siswa, kelas, izin siswa", "Students, classes, leave")}</span>
-                  </a>
-                  {' '}
-                  <a href={href(lang, "preset-kepegawaian")}>
-                    {L(lang, "Preset Kepegawaian", "HR preset")}
-                    <span>{L(lang, "Pegawai, cuti, absensi", "Employees, leave, attendance")}</span>
-                  </a>
-                  {' '}
-                  <a href={href(lang, "untuk-pesantren")}>
-                    {L(lang, "Untuk pesantren", "For pesantren")}
-                    <span>{L(lang, "Santri, halaqah, perizinan", "Students, halaqah, permits")}</span>
-                  </a>
-                  {' '}
-                  <a href={href(lang, "untuk-yayasan")}>
-                    {L(lang, "Untuk yayasan dan NGO", "For foundations and NGOs")}
-                    <span>{L(lang, "Program, donasi, relawan", "Programmes, donations, volunteers")}</span>
-                  </a>
-                </div>
-                <a className="menu-card span-3 start-10" href={href(lang, "preset-sekolah")}>
-                  <div className="panel">
-                    <div className="stage stage--fade-br">
-                      <div className="at-corner" style={{ "--ax": "24px", "--ay": "24px" }}>
-                        <div className="ui ui-notify" data-ui="notify" data-ui-still="">
-                          <ul className="ui-notify__list" data-notify-list="">
-                            <li className="ui-note">
-                              <span className="ui-agent ui-note__av" aria-hidden="true" />
-                              <span className="ui-note__text">
-                                <span className="ui-note__title">{L(lang, "Preset Sekolah terpasang", "School preset terpasang")}<time>baru</time></span>
-                                <span className="ui-note__body">Siswa, Pegawai, Kelas, Mapel, Izin siswa</span>
-                              </span>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <span className="t-card">{L(lang, "Preset Sekolah", "School preset")}</span>
-                  {' '}
-                  <span className="t-small muted">{L(lang, "Siap dipasang, bebas diubah", "Ready to install, free to change")}</span>
-                </a>
               </div>
             </div>
           </div>
-          <div className="nav__item"><a className="nav__link" href={href(lang, "fitur")}>{L(lang, "Fitur", "Features")}</a></div>
-          <div className="nav__item"><a className="nav__link" href={href(lang, "keamanan")}>{L(lang, "Keamanan", "Security")}</a></div>
-          <div className="nav__item"><a className="nav__link" href={href(lang, "preset-sekolah")}>{L(lang, "Preset", "Presets")}</a></div>
-          <div className="nav__item"><a className="nav__link" href={href(lang, "index", "#faq")}>FAQ</a></div>
-          <div className="nav__item"><a className="nav__link" href={href(lang, "docs/getting-started")}>{L(lang, "Dokumentasi", "Docs")}</a></div>
+          <a className={s.link} href={href(lang, 'privacy')} aria-current={page === 'privacy' ? 'page' : undefined}>{L(lang, 'Privasi', 'Privacy')}</a>
+          <a className={s.link} href={href(lang, 'docs/getting-started')}>Docs</a>
         </nav>
-        <div className="nav__actions">
+
+        <div className={s.actions}>
+          <button type="button" className={s.searchBtn} data-search-open aria-label={L(lang, 'Cari di situs (Ctrl K)', 'Search the site (Ctrl K)')}>
+            <Icon name="solar:magnifier-linear" size={18} />
+            <span>{searchLabel}</span>
+            <kbd>Ctrl K</kbd>
+          </button>
           <LangSwitch lang={lang} page={page} />
-          <a className="btn btn--secondary btn--nav" href={L(lang, "mailto:info@sekeco.id?subject=Minta%20demo%20Mustaka", "mailto:info@sekeco.id?subject=Mustaka%20demo%20request")}>{L(lang, "Minta demo", "Request a demo")}</a>
+          {toggle}
+          <a className="btn btn--ghost btn--sm" href={LINKS.login}>{L(lang, 'Masuk', 'Log in')}</a>
+          <a className="btn btn--primary btn--sm" href={LINKS.demo}>{L(lang, 'Minta demo', 'Request a demo')}</a>
         </div>
-        <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-        </button>
+
+        <div className={s.mobileBar}>
+          <button type="button" className={s.iconBtn} data-search-open aria-label={L(lang, 'Cari di situs', 'Search the site')}>
+            <Icon name="solar:magnifier-linear" size={20} />
+          </button>
+          {toggle}
+          <details className={s.mobile}>
+            <summary className={s.iconBtn} aria-label={L(lang, 'Buka menu', 'Open menu')}>
+              <Icon name="solar:hamburger-menu-linear" size={22} className={s.open} />
+              <Icon name="solar:close-linear" size={22} className={s.close} />
+            </summary>
+            <div className={s.sheet}>
+              <div className={s.sheetLinks}>
+                {/* closed at first, so every link of the sheet fits on one screen */}
+                <details className={s.sheetGroup}>
+                  <summary>
+                    {L(lang, 'Produk', 'Product')}
+                    <Icon name="solar:alt-arrow-down-linear" size={20} className={s.chev} />
+                  </summary>
+                  {productMenu}
+                </details>
+                <a href={href(lang, 'privacy')}>{L(lang, 'Privasi', 'Privacy')}</a>
+                <a href={href(lang, 'docs/getting-started')}>Docs</a>
+              </div>
+              <div className={s.sheetFoot}>
+                <div className={s.sheetLang}>
+                  {L(lang, 'Bahasa', 'Language')}
+                  <LangSwitch lang={lang} page={page} />
+                </div>
+                {/* the same pair as the page's calls to action: the demo first, log in under it */}
+                <a className="btn btn--primary btn--lg btn--icon" href={LINKS.demo}>
+                  {L(lang, 'Minta demo', 'Request a demo')}
+                  <span className="btn__icon"><Icon name="solar:arrow-right-up-linear" size={18} /></span>
+                </a>
+                <a className="btn btn--secondary btn--lg" href={LINKS.login}>{L(lang, 'Masuk', 'Log in')}</a>
+              </div>
+            </div>
+          </details>
+        </div>
       </div>
+      <Search
+        hits={hits}
+        icons={icons}
+        text={{
+          label: L(lang, 'Pencarian situs', 'Site search'),
+          placeholder: L(lang, 'Cari fitur, preset, integrasi, pertanyaan...', 'Search features, presets, integrations, questions...'),
+          empty: L(lang, 'Tidak ada yang cocok. Coba kata lain.', 'Nothing matches. Try another word.'),
+          hint: L(lang, '↑ ↓ untuk memilih, Enter untuk membuka, Esc untuk menutup', '↑ ↓ to move, Enter to open, Esc to close'),
+          close: 'Esc',
+        }}
+      />
     </header>
   );
 }

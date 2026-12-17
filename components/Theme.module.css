@@ -1,0 +1,76 @@
+/* the icons that fall while the theme changes; their own view-transition name keeps them live above the new
+   theme, whose edge follows them (components/Theme.tsx) */
+.rain {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: none;
+  view-transition-name: theme-rain;
+}
+
+/* a lane falls straight down; its origin is the icon's centre, where the new theme's edge sits */
+.lane {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  translate: 0 -80px;
+}
+
+.rain[data-go] .lane {
+  animation: fall var(--t) cubic-bezier(0.3, 0, 0.7, 1) var(--d) forwards;
+}
+
+/* the colour each icon carries: a soft glow in its tone, fading up into the new theme; neighbouring tones blend
+   into one band, so the edge reads as colour, not a line */
+.trail {
+  position: absolute;
+  bottom: -14px;
+  left: 0;
+  width: calc(240vw / 28);
+  height: 42vh;
+  border-radius: 50% 50% 46% 46% / 30% 30% 22% 22%;
+  background:
+    radial-gradient(60% 18% at 50% 92%, color-mix(in srgb, var(--tone) 80%, transparent), transparent),
+    linear-gradient(to bottom, transparent, color-mix(in srgb, var(--tone) 45%, transparent) 78%, color-mix(in srgb, var(--tone) 70%, transparent));
+  filter: blur(18px) saturate(1.3);
+  opacity: 0.85;
+  translate: -50% 0;
+}
+
+.drop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: 0 14px 28px -14px rgb(12 15 22 / 0.45), 0 0 26px -4px color-mix(in srgb, var(--tone) 60%, transparent);
+  color: var(--tone-ink, var(--brand));
+  scale: var(--z);
+  translate: -50% -50%;
+}
+
+.rain[data-go] .drop {
+  animation: spin var(--t) cubic-bezier(0.3, 0, 0.7, 1) var(--d) forwards;
+}
+
+.drop > * {
+  display: grid;
+}
+
+@keyframes fall {
+  to {
+    translate: 0 calc(100vh + 80px);
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: var(--r);
+  }
+}

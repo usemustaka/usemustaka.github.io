@@ -1,0 +1,267 @@
+/* a mind map on dotted paper: the core in the logo's dark, the branches in their tones, data flowing out along the lines */
+.hub {
+  display: grid;
+  gap: 16px;
+  margin: 0 0 40px;
+}
+
+.board {
+  position: relative;
+  aspect-ratio: 1000 / 600;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--dots), var(--glow), var(--bg-soft);
+  overflow: hidden;
+}
+
+.caption {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+
+.lines path {
+  stroke: color-mix(in srgb, var(--tone) 45%, transparent);
+  stroke-width: 1.6;
+}
+
+.lines .flow {
+  stroke: var(--tone);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 10 200;
+  stroke-dashoffset: 10;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lines .flow {
+    animation: flow 2.8s cubic-bezier(0.45, 0, 0.55, 1) var(--d, 0s) infinite;
+  }
+
+  /* the branch's own data lights up once the stroke has reached the branch */
+  .lines g g .flow {
+    animation-delay: calc(var(--d, 0s) + 1.1s);
+  }
+}
+
+/* a short bright stroke travels from the core outwards */
+@keyframes flow {
+  0% { stroke-dashoffset: 10; opacity: 1; }
+  80% { opacity: 1; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+.core,
+.node {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  translate: -50% -50%;
+  white-space: nowrap;
+}
+
+.core {
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: 18px;
+  background: #0b0c0e;
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--tone) 14%, transparent), 0 20px 40px -18px rgb(12 15 22 / 0.6);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  font-weight: 600;
+}
+
+.mark {
+  width: 28px;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .core {
+    animation: pulse 2.8s ease-out infinite;
+  }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone) 30%, transparent), 0 20px 40px -18px rgb(12 15 22 / 0.6); }
+  100% { box-shadow: 0 0 0 18px transparent, 0 20px 40px -18px rgb(12 15 22 / 0.6); }
+}
+
+.node {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 10px 24px -16px rgb(12 15 22 / 0.4);
+  font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+  font-weight: 500;
+}
+
+.node svg {
+  flex: none; /* a node near the edge must not squeeze its icon away */
+  color: var(--tone-ink, var(--brand));
+}
+
+.spoke {
+  border-color: color-mix(in srgb, var(--tone) 40%, var(--line));
+  box-shadow: 0 0 0 4px var(--tone-bg), 0 10px 24px -16px rgb(12 15 22 / 0.4);
+  font-weight: 600;
+}
+
+/* brand logos keep their own colours, so on the dark board they sit on a small white plate */
+:global([data-theme='dark']) .node svg[data-logo] {
+  box-sizing: content-box;
+  padding: 3px;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.tag {
+  margin-left: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tone-bg);
+  color: var(--ink);
+  font-size: 0.72em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* on a phone the map becomes a tree: a trunk drops from Mustaka, an elbow runs into each branch card,
+   and a short line leads to its data. A bright pulse still travels outwards along every line. */
+@media (max-width: 760px) {
+  .board {
+    --trunk: 28px; /* the trunk's x inside the board */
+    --elbow: 33px; /* the spoke's centre inside its card */
+    --gap: 14px;
+    display: grid;
+    gap: var(--gap);
+    aspect-ratio: auto;
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .lines {
+    display: none;
+  }
+
+  .core,
+  .node {
+    position: static;
+    translate: none;
+  }
+
+  .core {
+    justify-self: start;
+  }
+
+  .branch {
+    position: relative;
+    display: grid;
+    gap: 10px;
+    margin-left: 26px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+  }
+
+  /* trunk: from the box above down past this card; the last one stops at its own elbow */
+  .branch::before,
+  .branch::after,
+  .kids::before {
+    content: '';
+    position: absolute;
+    background:
+      linear-gradient(var(--dir, 180deg), transparent, var(--tone), transparent) no-repeat,
+      color-mix(in srgb, var(--tone) 45%, transparent);
+    background-size: var(--pulse, 2px 36px);
+    background-position: var(--from, 0 -36px);
+  }
+
+  .branch::before {
+    top: calc(-1 * var(--gap) - 1px);
+    bottom: -1px;
+    left: calc(var(--trunk) - 42px - 1px); /* 16 board padding + 26 margin */
+    width: 2px;
+  }
+
+  .branch:last-child::before {
+    bottom: auto;
+    height: calc(var(--gap) + var(--elbow) + 2px);
+  }
+
+  .branch::after {
+    --dir: 90deg;
+    --pulse: 24px 2px;
+    --from: -24px 0;
+    top: var(--elbow);
+    left: calc(var(--trunk) - 42px);
+    width: calc(42px - var(--trunk) + 13px); /* through the card's padding, up to the spoke */
+    height: 2px;
+  }
+
+  .spoke {
+    justify-self: start;
+  }
+
+  /* the branch's data hangs off a short line under the spoke */
+  .kids {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-left: 18px;
+  }
+
+  .kids::before {
+    top: -10px;
+    bottom: 18px;
+    left: 6px;
+    width: 2px;
+  }
+
+  .kids .node {
+    box-shadow: none;
+    background: var(--surface-2);
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .branch::before,
+  .kids::before {
+    animation: drop 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  .branch::after {
+    animation: across 2.8s cubic-bezier(0.45, 0, 0.55, 1) 0.9s infinite;
+  }
+
+  .kids::before {
+    animation-delay: 1.4s;
+  }
+}
+
+@keyframes drop {
+  0% { background-position: 0 -36px, 0 0; }
+  60%, 100% { background-position: 0 calc(100% + 36px), 0 0; }
+}
+
+@keyframes across {
+  0% { background-position: -24px 0, 0 0; }
+  50%, 100% { background-position: calc(100% + 24px) 0, 0 0; }
+}

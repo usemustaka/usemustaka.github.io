@@ -1,0 +1,580 @@
+/* logos sit on a white plate in both themes so every brand keeps its own colours */
+.tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+/* each part of the section opens with a small heading of its own */
+.sub {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  max-width: 760px;
+  margin: clamp(56px, 7vw, 88px) 0 24px;
+}
+
+.sub h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  list-style: none;
+}
+
+.grid li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.grid .tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* the closing tile: not a service, just "and more" */
+.grid .more {
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+}
+
+.grid .more .tile {
+  border-style: dashed;
+  background: transparent;
+}
+
+.legal {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* ---------- how to connect: three screens, each showing where its step happens, with the words under them. They light up in turn on a
+   9 s loop (3 s each; --d phases a card into its turn) and its screen plays the step; still, each shows it done. */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+/* the screen is its own card; the number, title and text sit under it, outside the frame */
+.steps li {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 18px;
+}
+
+.stepArt {
+  display: grid;
+  place-items: center;
+  height: 232px;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--dots), var(--bg-soft);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.stepText {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 0 4px;
+}
+
+.stepText h4 {
+  font-size: 1.15rem;
+}
+
+.stepNo {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* the arrow between two cards, on the line where their screens sit */
+.stepArrow {
+  position: absolute;
+  top: 116px;
+  right: -21px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  translate: 0 -50%;
+}
+
+/* the panels inside the screens: the app's own surfaces, icons in its emerald */
+.vault,
+.pick,
+.run {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 260px);
+}
+
+.vault,
+.run {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 12px 24px -18px rgb(12 15 22 / 0.4);
+}
+
+.vaultHead,
+.runHead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.vaultHead em,
+.runHead em {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.secret {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.secret svg,
+.pick svg,
+.runHead svg {
+  flex: none;
+  color: var(--app);
+}
+
+.secret i {
+  font-style: normal;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.secret b {
+  font-weight: 600;
+}
+
+.sealed {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pickNode,
+.pickMenu span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.pickNode {
+  justify-self: center;
+  box-shadow: 0 10px 20px -16px rgb(12 15 22 / 0.4);
+}
+
+/* the + on the link under the node, which opens the step menu */
+.pickAdd {
+  position: relative;
+  display: grid;
+  justify-self: center;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.pickAdd::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  left: 50%;
+  z-index: -1;
+  border-left: 1.5px dashed var(--line-strong);
+}
+
+.pickMenu {
+  display: grid;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 16px 30px -18px rgb(12 15 22 / 0.45);
+}
+
+.pickMenu span {
+  border-color: transparent;
+  font-weight: 500;
+}
+
+.pickMenu span[data-on] {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 5%, var(--surface));
+  font-weight: 600;
+}
+
+.runRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.runRow svg {
+  flex: none;
+  color: var(--ok);
+}
+
+.runRow em {
+  margin-left: auto;
+  color: var(--ok);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* the switch that puts the flow live */
+.runSwitch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+  font-weight: 600;
+}
+
+.runSwitch i {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--ok);
+}
+
+.runSwitch i::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(12 15 22 / 0.3);
+  translate: 14px 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stepArt {
+    animation: step-on 9s ease-in-out var(--d, 0s) infinite;
+  }
+
+  .stepNo {
+    animation: step-no 9s ease-in-out var(--d, 0s) infinite;
+  }
+
+  /* 1: the key is pasted dot by dot, the lock closes, it is sealed */
+  .secret i {
+    animation: key-type 9s var(--d, 0s) infinite;
+  }
+
+  .secret b {
+    animation: key-tail 9s ease-out var(--d, 0s) infinite;
+  }
+
+  .secret svg {
+    animation: key-lock 9s ease-in-out var(--d, 0s) infinite;
+  }
+
+  .sealed {
+    animation: key-sealed 9s cubic-bezier(0.3, 1.45, 0.55, 1) var(--d, 0s) infinite;
+  }
+
+  /* 2: the + is pressed, the menu opens, the pointer of light walks to HTTP Request and picks it */
+  .pickAdd {
+    animation: add-press 9s ease-in-out var(--d, 0s) infinite;
+  }
+
+  .pickMenu {
+    transform-origin: top center;
+    animation: menu-open 9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) infinite;
+  }
+
+  .pickMenu span:first-child {
+    animation: menu-pass 9s ease-in-out var(--d, 0s) infinite;
+  }
+
+  .pickMenu span[data-on] {
+    animation: menu-pick 9s ease-in-out var(--d, 0s) infinite;
+  }
+
+  /* 3: the test runs step by step, both pass, then the switch goes on */
+  .runRow {
+    animation: run-row 9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) infinite;
+  }
+
+  .runRow + .runRow {
+    animation-name: run-row-2;
+  }
+
+  .runSwitch i {
+    animation: switch-track 9s ease-in-out var(--d, 0s) infinite;
+  }
+
+  .runSwitch i::after {
+    animation: switch-knob 9s cubic-bezier(0.3, 1.3, 0.55, 1) var(--d, 0s) infinite;
+  }
+}
+
+/* a card's turn is the first third of its loop. Its screen only moves then: it starts over the moment the turn
+   begins, plays the step, and holds the finished screen, still, through the other two turns. */
+@keyframes step-on {
+  0%, 30% { border-color: color-mix(in srgb, var(--ink) 30%, transparent); box-shadow: 0 22px 44px -28px rgb(12 15 22 / 0.5); }
+  36%, 100% { border-color: var(--line); box-shadow: 0 0 0 transparent; }
+}
+
+@keyframes step-no {
+  0%, 30% { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+  36%, 100% { border-color: var(--line-strong); background: transparent; color: var(--ink); }
+}
+
+@keyframes key-type {
+  0%, 3% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(14, end); }
+  14%, 100% { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes key-tail {
+  0%, 14% { opacity: 0; }
+  16%, 100% { opacity: 1; }
+}
+
+@keyframes key-lock {
+  0%, 17% { color: var(--muted); scale: 1; }
+  20% { color: var(--app); scale: 1.25; }
+  23%, 100% { color: var(--app); scale: 1; }
+}
+
+@keyframes key-sealed {
+  0%, 21% { opacity: 0; scale: 0.7; }
+  26%, 100% { opacity: 1; scale: 1; }
+}
+
+@keyframes add-press {
+  0%, 2% { scale: 1; }
+  4% { scale: 0.85; }
+  6%, 100% { scale: 1; }
+}
+
+@keyframes menu-open {
+  0%, 6% { opacity: 0; scale: 0.96 0.9; }
+  10%, 100% { opacity: 1; scale: 1; }
+}
+
+@keyframes menu-pass {
+  0%, 10% { background: transparent; }
+  12%, 16% { background: color-mix(in srgb, var(--ink) 5%, var(--surface)); }
+  18%, 100% { background: transparent; }
+}
+
+@keyframes menu-pick {
+  0%, 17% { border-color: transparent; background: transparent; }
+  19% { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, var(--surface)); scale: 0.97; }
+  22%, 100% { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, var(--surface)); scale: 1; }
+}
+
+@keyframes run-row {
+  0%, 5% { opacity: 0; translate: 0 6px; }
+  9%, 100% { opacity: 1; translate: 0 0; }
+}
+
+@keyframes run-row-2 {
+  0%, 11% { opacity: 0; translate: 0 6px; }
+  15%, 100% { opacity: 1; translate: 0 0; }
+}
+
+@keyframes switch-track {
+  0%, 19% { background: var(--line-strong); }
+  23%, 100% { background: var(--ok); }
+}
+
+@keyframes switch-knob {
+  0%, 19% { translate: 0 0; }
+  24%, 100% { translate: 14px 0; }
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.foot p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 680px;
+  font-size: 0.925rem;
+}
+
+.foot p svg {
+  flex: none;
+  color: var(--ok);
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* the toggle only matters on phones */
+.expand {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .stepArrow {
+    top: auto;
+    right: 50%;
+    bottom: -21px;
+    translate: 50% 0;
+    rotate: 90deg;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .connected {
+    position: relative;
+    display: grid;
+    justify-items: center;
+  }
+
+  /* collapsed: eight tiles in full, the fifth row peeks out under a blur that fades into the section */
+  .connected:not(:has(.toggle:checked)) .grid li:nth-child(n + 11) {
+    display: none;
+  }
+
+  .connected:not(:has(.toggle:checked)) .grid::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--bg-soft) 85%);
+    backdrop-filter: blur(6px);
+    mask-image: linear-gradient(to bottom, transparent, #000 45%);
+    pointer-events: none;
+  }
+
+  .connected:not(:has(.toggle:checked)) .grid {
+    position: relative;
+  }
+
+  .expand {
+    display: inline-flex;
+    gap: 6px;
+    margin-top: -28px;
+    z-index: 1;
+    cursor: pointer;
+  }
+
+  .connected:has(.toggle:checked) .expand {
+    margin-top: 16px;
+  }
+
+  .expand svg {
+    transition: rotate 0.2s;
+  }
+
+  .connected:has(.toggle:checked) .expand svg {
+    rotate: 180deg;
+  }
+
+  .connected:has(.toggle:focus-visible) .expand {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .open,
+  .connected:has(.toggle:checked) .closed {
+    display: none;
+  }
+
+  .connected:has(.toggle:checked) .open {
+    display: inline;
+  }
+}
+
+
